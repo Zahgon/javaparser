@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.stmt;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -68,79 +67,64 @@ public class LocalRecordDeclarationStmt extends Statement {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public RecordDeclaration getRecordDeclaration() {
-        return recordDeclaration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public LocalRecordDeclarationStmt setRecordDeclaration(final RecordDeclaration recordDeclaration) {
-        assertNotNull(recordDeclaration);
-        if (recordDeclaration == this.recordDeclaration) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.RECORD_DECLARATION, this.recordDeclaration, recordDeclaration);
-        if (this.recordDeclaration != null) this.recordDeclaration.setParentNode(null);
-        this.recordDeclaration = recordDeclaration;
-        setAsParentNodeOf(recordDeclaration);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public LocalRecordDeclarationStmt clone() {
-        return (LocalRecordDeclarationStmt) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public LocalRecordDeclarationStmtMetaModel getMetaModel() {
-        return JavaParserMetaModel.localRecordDeclarationStmtMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == recordDeclaration) {
-            setRecordDeclaration((RecordDeclaration) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isLocalRecordDeclarationStmt() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public LocalRecordDeclarationStmt asLocalRecordDeclarationStmt() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifLocalRecordDeclarationStmt(Consumer<LocalRecordDeclarationStmt> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<LocalRecordDeclarationStmt> toLocalRecordDeclarationStmt() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

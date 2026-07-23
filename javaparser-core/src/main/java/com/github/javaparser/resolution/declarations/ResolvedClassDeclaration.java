@@ -32,15 +32,11 @@ import java.util.Optional;
  *
  * @author Federico Tomassetti
  */
-public interface ResolvedClassDeclaration
-        extends ResolvedReferenceTypeDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
+public interface ResolvedClassDeclaration extends ResolvedReferenceTypeDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
 
-    /**
-     * This method should always return true.
-     */
     @Override
     default boolean isClass() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

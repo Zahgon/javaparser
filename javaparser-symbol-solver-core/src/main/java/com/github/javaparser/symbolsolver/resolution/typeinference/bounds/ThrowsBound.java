@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference.bounds;
 
 import com.github.javaparser.symbolsolver.resolution.typeinference.Bound;
@@ -36,6 +35,7 @@ import java.util.Set;
  * @author Federico Tomassetti
  */
 public class ThrowsBound extends Bound {
+
     private InferenceVariable inferenceVariable;
 
     public ThrowsBound(InferenceVariable inferenceVariable) {
@@ -44,37 +44,30 @@ public class ThrowsBound extends Bound {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        ThrowsBound that = (ThrowsBound) o;
-
-        return inferenceVariable.equals(that.inferenceVariable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ThrowsBound{" + "inferenceVariable=" + inferenceVariable + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return inferenceVariable.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<InferenceVariable> usedInferenceVariables() {
-        Set<InferenceVariable> variables = new HashSet<>();
-        variables.add(inferenceVariable);
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSatisfied(InferenceVariableSubstitution inferenceVariableSubstitution) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isThrowsBoundOn(InferenceVariable inferenceVariable) {
-        return inferenceVariable.equals(this.inferenceVariable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

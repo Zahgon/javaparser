@@ -20,7 +20,6 @@
 package com.github.javaparser.printer.configuration.imports;
 
 import static java.util.Comparator.comparingInt;
-
 import com.github.javaparser.ast.ImportDeclaration;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.nodeTypes.NodeWithName;
@@ -35,21 +34,16 @@ public class DefaultImportOrderingStrategy implements ImportOrderingStrategy {
 
     @Override
     public List<NodeList<ImportDeclaration>> sortImports(NodeList<ImportDeclaration> nodes) {
-        if (sortImportsAlphabetically) {
-            Comparator<ImportDeclaration> sortLogic = comparingInt((ImportDeclaration i) -> i.isStatic() ? 0 : 1)
-                    .thenComparing(NodeWithName::getNameAsString);
-            nodes.sort(sortLogic);
-        }
-        return Collections.singletonList(nodes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSortImportsAlphabetically(boolean sortImportsAlphabetically) {
-        this.sortImportsAlphabetically = sortImportsAlphabetically;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSortImportsAlphabetically() {
-        return sortImportsAlphabetically;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

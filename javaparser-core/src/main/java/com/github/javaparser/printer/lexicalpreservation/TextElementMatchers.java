@@ -25,21 +25,10 @@ import com.github.javaparser.ast.Node;
 class TextElementMatchers {
 
     static TextElementMatcher byTokenType(int tokenType) {
-        return textElement -> textElement.isToken(tokenType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static TextElementMatcher byNode(final Node node) {
-        return new TextElementMatcher() {
-
-            @Override
-            public boolean match(TextElement textElement) {
-                return textElement.isNode(node);
-            }
-
-            @Override
-            public String toString() {
-                return "match node " + node;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -44,107 +44,104 @@ public class TokenTextElement extends TextElement {
 
     @Override
     public String expand() {
-        return token.getText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Visible for testing
     public String getText() {
-        return token.getText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTokenKind() {
-        return token.getKind();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavaToken getToken() {
-        return token;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TokenTextElement that = (TokenTextElement) o;
-        return token.equals(that.token);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return token.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return token.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     boolean isToken(int tokenKind) {
-        return token.getKind() == tokenKind;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     boolean isNode(Node node) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isWhiteSpace() {
-        return token.getCategory().isWhitespace();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSpaceOrTab() {
-        return token.getCategory().isWhitespaceButNotEndOfLine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isComment() {
-        return token.getCategory().isComment();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSeparator() {
-        return token.getCategory().isSeparator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNewline() {
-        return token.getCategory().isEndOfLine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isChildOfClass(Class<? extends Node> nodeClass) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isIdentifier() {
-        return getToken().getCategory().isIdentifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isKeyword() {
-        return getToken().getCategory().isKeyword();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLiteral() {
-        return getToken().getCategory().isLiteral();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPrimitive() {
-        return Kind.valueOf(getTokenKind()).isPrimitive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     Optional<Range> getRange() {
-        return token.getRange();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(LexicalPreservingVisitor visitor) {
-        visitor.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,11 +29,11 @@ public interface ResolvedEnumConstantDeclaration extends ResolvedValueDeclaratio
 
     @Override
     default boolean isEnumConstant() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ResolvedEnumConstantDeclaration asEnumConstant() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

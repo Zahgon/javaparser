@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import com.github.javaparser.resolution.types.ResolvedType;
@@ -27,7 +26,9 @@ import com.github.javaparser.resolution.types.ResolvedType;
  * @author Federico Tomassetti
  */
 public class ProperLowerBound {
+
     private InferenceVariable inferenceVariable;
+
     private ResolvedType properType;
 
     public ProperLowerBound(InferenceVariable inferenceVariable, ResolvedType properType) {
@@ -37,32 +38,24 @@ public class ProperLowerBound {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        ProperLowerBound that = (ProperLowerBound) o;
-
-        if (!inferenceVariable.equals(that.inferenceVariable)) return false;
-        return properType.equals(that.properType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = inferenceVariable.hashCode();
-        result = 31 * result + properType.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ProperLowerBound{" + "inferenceVariable=" + inferenceVariable + ", properType=" + properType + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InferenceVariable getInferenceVariable() {
-        return inferenceVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getProperType() {
-        return properType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

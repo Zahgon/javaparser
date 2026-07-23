@@ -45,144 +45,63 @@ public final class Navigator {
     }
 
     public static ClassOrInterfaceDeclaration demandClass(CompilationUnit cu, String qualifiedName) {
-        ClassOrInterfaceDeclaration cd = demandClassOrInterface(cu, qualifiedName);
-        if (cd.isInterface()) {
-            throw new IllegalStateException("Type is not a class");
-        }
-        return cd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static ClassOrInterfaceDeclaration demandClassOrInterface(
-            CompilationUnit compilationUnit, String qualifiedName) {
-        return findType(compilationUnit, qualifiedName)
-                .map(res -> res.toClassOrInterfaceDeclaration()
-                        .orElseThrow(() -> new IllegalStateException("Type is not a class or an interface, it is "
-                                + res.getClass().getCanonicalName())))
-                .orElseThrow(() -> new IllegalStateException("No type named '" + qualifiedName + "'found"));
+    public static ClassOrInterfaceDeclaration demandClassOrInterface(CompilationUnit compilationUnit, String qualifiedName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@code (i+1)}'th constructor of the given type declaration, in textual order. The constructor that
-     * appears first has the index 0, the second one the index 1, and so on.
-     *
-     * @param td    The type declaration to search in. Note that only classes and enums have constructors.
-     * @param index The index of the desired constructor.
-     * @return The desired ConstructorDeclaration if it was found, else an exception is thrown.
-     */
     public static ConstructorDeclaration demandConstructor(TypeDeclaration<?> td, int index) {
-        // TODO: Refactor to use `td.findAll(ConstructorDeclaration.class);` - potential difference re: searching only
-        // immediate children?
-        ConstructorDeclaration found = null;
-        int i = 0;
-        for (BodyDeclaration<?> bd : td.getMembers()) {
-            if (bd instanceof ConstructorDeclaration) {
-                ConstructorDeclaration cd = (ConstructorDeclaration) bd;
-                if (i == index) {
-                    found = cd;
-                    break;
-                }
-                i++;
-            }
-        }
-        if (found == null) {
-            throw new IllegalStateException("No constructor with index " + index);
-        }
-        return found;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static EnumDeclaration demandEnum(CompilationUnit cu, String qualifiedName) {
-        Optional<TypeDeclaration<?>> res = findType(cu, qualifiedName);
-        if (!res.isPresent()) {
-            throw new IllegalStateException("No type found");
-        }
-        if (!(res.get() instanceof EnumDeclaration)) {
-            throw new IllegalStateException("Type is not an enum");
-        }
-        return (EnumDeclaration) res.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static VariableDeclarator demandField(ClassOrInterfaceDeclaration cd, String name) {
-        for (BodyDeclaration<?> bd : cd.getMembers()) {
-            if (bd instanceof FieldDeclaration) {
-                FieldDeclaration fd = (FieldDeclaration) bd;
-                for (VariableDeclarator vd : fd.getVariables()) {
-                    if (vd.getName().getId().equals(name)) {
-                        return vd;
-                    }
-                }
-            }
-        }
-        throw new IllegalStateException("No field with given name");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ClassOrInterfaceDeclaration demandInterface(CompilationUnit cu, String qualifiedName) {
-        ClassOrInterfaceDeclaration cd = demandClassOrInterface(cu, qualifiedName);
-        if (!cd.isInterface()) {
-            throw new IllegalStateException("Type is not an interface");
-        }
-        return cd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MethodDeclaration demandMethod(TypeDeclaration<?> cd, String name) {
-        MethodDeclaration found = null;
-        for (BodyDeclaration<?> bd : cd.getMembers()) {
-            if (bd instanceof MethodDeclaration) {
-                MethodDeclaration md = (MethodDeclaration) bd;
-                if (md.getNameAsString().equals(name)) {
-                    if (found != null) {
-                        throw new IllegalStateException("Ambiguous getName");
-                    }
-                    found = md;
-                }
-            }
-        }
-        if (found == null) {
-            throw new IllegalStateException("No method called " + name);
-        }
-        return found;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <N extends Node> N demandNodeOfGivenClass(Node node, Class<N> clazz) {
-        return node.findFirst(clazz).orElseThrow(IllegalArgumentException::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Node demandParentNode(Node node) {
-        return node.getParentNode()
-                .orElseThrow(() -> new IllegalStateException(
-                        "Parent not found, the node does not appear to be inserted in a correct AST"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Traverses the parent chain starting at {@code node} and returns the
-     * first Node that returns make {@code isAcceptedParentNode} evaluate to
-     * {@code true}.
-     */
     public static Node demandParentNode(Node node, Predicate<Node> isAcceptedParentNode) {
-        Node parent = node;
-        do {
-            parent = demandParentNode(parent);
-        } while (!isAcceptedParentNode.test(parent));
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ReturnStmt demandReturnStmt(MethodDeclaration method) {
-        return demandNodeOfGivenClass(method, ReturnStmt.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SwitchStmt demandSwitch(Node node) {
-        return findSwitchHelper(node).orElseThrow(IllegalArgumentException::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Optional<VariableDeclarator> demandVariableDeclaration(Node node, String name) {
-        return node.findFirst(VariableDeclarator.class, n -> n.getNameAsString().equals(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Optional<MethodCallExpr> findMethodCall(Node node, String methodName) {
-        return node.findFirst(MethodCallExpr.class, n -> n.getNameAsString().equals(methodName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Optional<NameExpr> findNameExpression(Node node, String name) {
-        return node.findFirst(NameExpr.class, n -> n.getNameAsString().equals(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +121,7 @@ public final class Navigator {
     }
 
     public static Optional<SimpleName> findSimpleName(Node node, String name) {
-        return node.findFirst(SimpleName.class, n -> n.asString().equals(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,48 +139,12 @@ public final class Navigator {
         return node.findFirst(SwitchStmt.class);
     }
 
-    /**
-     * Looks among the type declared in the Compilation Unit for one having the specified name.
-     * The name can be qualified with respect to the compilation unit. For example, if the compilation
-     * unit is in package a.b; and it contains two top level classes named C and D, with class E being defined inside D
-     * then the qualifiedName that can be resolved are "C", "D", and "D.E".
-     */
     public static Optional<TypeDeclaration<?>> findType(CompilationUnit cu, String qualifiedName) {
-        if (cu.getTypes().isEmpty()) {
-            return Optional.empty();
-        }
-        final String typeName = getOuterTypeName(qualifiedName);
-        Optional<TypeDeclaration<?>> type = cu.getTypes().stream()
-                .filter((t) -> t.getName().getId().equals(typeName))
-                .findFirst();
-        final String innerTypeName = getInnerTypeName(qualifiedName);
-        if (type.isPresent() && !innerTypeName.isEmpty()) {
-            return findType(type.get(), innerTypeName);
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Looks among the type declared in the TypeDeclaration for one having the specified name.
-     * The name can be qualified with respect to the TypeDeclaration. For example, if the class declaration defines
-     * class D and class D contains an internal class named E then the qualifiedName that can be resolved are "D", and
-     * "D.E".
-     */
     public static Optional<TypeDeclaration<?>> findType(TypeDeclaration<?> td, String qualifiedName) {
-        final String typeName = getOuterTypeName(qualifiedName);
-        Optional<TypeDeclaration<?>> type = Optional.empty();
-        for (Node n : td.getMembers()) {
-            if (n instanceof TypeDeclaration
-                    && ((TypeDeclaration<?>) n).getName().getId().equals(typeName)) {
-                type = Optional.of((TypeDeclaration<?>) n);
-                break;
-            }
-        }
-        final String innerTypeName = getInnerTypeName(qualifiedName);
-        if (type.isPresent() && !innerTypeName.isEmpty()) {
-            return findType(type.get(), innerTypeName);
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getInnerTypeName(String qualifiedName) {

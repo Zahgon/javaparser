@@ -41,16 +41,16 @@ public class CsmSequence implements CsmElement {
     }
 
     public List<CsmElement> getElements() {
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        elements.forEach(e -> e.prettyPrint(node, printer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return elements.stream().map(e -> e.toString()).collect(Collectors.joining(",", "CsmSequence[", "]"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

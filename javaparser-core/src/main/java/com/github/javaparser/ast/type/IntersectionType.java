@@ -22,7 +22,6 @@ package com.github.javaparser.ast.type;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import static java.util.stream.Collectors.joining;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -78,116 +77,90 @@ public class IntersectionType extends Type implements NodeWithAnnotations<Inters
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<ReferenceType> getElements() {
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public IntersectionType setElements(final NodeList<ReferenceType> elements) {
-        assertNotNull(elements);
-        if (elements == this.elements) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ELEMENTS, this.elements, elements);
-        if (this.elements != null) this.elements.setParentNode(null);
-        this.elements = elements;
-        setAsParentNodeOf(elements);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntersectionType setAnnotations(NodeList<AnnotationExpr> annotations) {
-        return (IntersectionType) super.setAnnotations(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < elements.size(); i++) {
-            if (elements.get(i) == node) {
-                elements.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        return elements.stream().map(Type::asString).collect(joining("&"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public IntersectionType clone() {
-        return (IntersectionType) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public IntersectionTypeMetaModel getMetaModel() {
-        return JavaParserMetaModel.intersectionTypeMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < elements.size(); i++) {
-            if (elements.get(i) == node) {
-                elements.set(i, (ReferenceType) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isIntersectionType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public IntersectionType asIntersectionType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifIntersectionType(Consumer<IntersectionType> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedIntersectionType resolve() {
-        return getSymbolResolver().toResolvedType(this, ResolvedIntersectionType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<IntersectionType> toIntersectionType() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType convertToUsage(Context context) {
-        throw new UnsupportedOperationException(getClass().getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

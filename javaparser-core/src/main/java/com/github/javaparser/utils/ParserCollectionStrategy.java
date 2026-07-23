@@ -21,7 +21,6 @@
 package com.github.javaparser.utils;
 
 import static java.nio.file.FileVisitResult.*;
-
 import com.github.javaparser.ParserConfiguration;
 import java.io.IOException;
 import java.nio.file.*;
@@ -50,55 +49,11 @@ public class ParserCollectionStrategy implements CollectionStrategy {
 
     @Override
     public ParserConfiguration getParserConfiguration() {
-        return parserConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProjectRoot collect(Path path) {
-        ProjectRoot projectRoot = new ProjectRoot(path, parserConfiguration);
-        try {
-            Files.walkFileTree(path, new SimpleFileVisitor<Path>() {
-
-                Path current_root;
-
-                final PathMatcher javaMatcher = getPathMatcher("glob:**.java");
-
-                @Override
-                public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
-                    if ("module-info.java".equals(file.getFileName().toString())) {
-                        // module-info.java is useless for finding the source root, since it can be placed within any
-                        // directory.
-                        return CONTINUE;
-                    }
-                    if (javaMatcher.matches(file)) {
-                        current_root = getRoot(file).orElse(null);
-                        if (current_root != null) {
-                            return SKIP_SIBLINGS;
-                        }
-                    }
-                    return CONTINUE;
-                }
-
-                @Override
-                public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
-                    if (Files.isHidden(dir) || (current_root != null && dir.startsWith(current_root))) {
-                        return SKIP_SUBTREE;
-                    }
-                    return CONTINUE;
-                }
-
-                @Override
-                public FileVisitResult postVisitDirectory(Path dir, IOException e) throws IOException {
-                    if (current_root != null && Files.isSameFile(dir, current_root)) {
-                        projectRoot.addSourceRoot(dir);
-                        current_root = null;
-                    }
-                    return CONTINUE;
-                }
-            });
-        } catch (IOException e) {
-            Log.error(e, "Unable to walk %s", () -> path);
-        }
-        return projectRoot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

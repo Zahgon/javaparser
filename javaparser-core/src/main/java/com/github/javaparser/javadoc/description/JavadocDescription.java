@@ -34,20 +34,7 @@ public class JavadocDescription {
     private List<JavadocDescriptionElement> elements;
 
     public static JavadocDescription parseText(String text) {
-        JavadocDescription instance = new JavadocDescription();
-        int index = 0;
-        Pair<Integer, Integer> nextInlineTagPos;
-        while ((nextInlineTagPos = indexOfNextInlineTag(text, index)) != null) {
-            if (nextInlineTagPos.a != index) {
-                instance.addElement(new JavadocSnippet(text.substring(index, nextInlineTagPos.a)));
-            }
-            instance.addElement(JavadocInlineTag.fromText(text.substring(nextInlineTagPos.a, nextInlineTagPos.b + 1)));
-            index = nextInlineTagPos.b + 1;
-        }
-        if (index < text.length()) {
-            instance.addElement(new JavadocSnippet(text.substring(index)));
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Pair<Integer, Integer> indexOfNextInlineTag(String text, int start) {
@@ -73,38 +60,33 @@ public class JavadocDescription {
     }
 
     public boolean addElement(JavadocDescriptionElement element) {
-        return this.elements.add(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<JavadocDescriptionElement> getElements() {
-        return this.elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toText() {
-        StringBuilder sb = new StringBuilder();
-        elements.forEach(e -> sb.append(e.toText()));
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return toText().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        JavadocDescription that = (JavadocDescription) o;
-        return elements.equals(that.elements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return elements.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "JavadocDescription{" + "elements=" + elements + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

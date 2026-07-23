@@ -31,17 +31,7 @@ import static com.github.javaparser.utils.Utils.screamingToCamelCase;
 public class JavadocInlineTag implements JavadocDescriptionElement {
 
     public static JavadocDescriptionElement fromText(String text) {
-        if (!text.startsWith("{@")) {
-            throw new IllegalArgumentException(String.format("Expected to start with '{@'. Text '%s'", text));
-        }
-        if (!text.endsWith("}")) {
-            throw new IllegalArgumentException(String.format("Expected to end with '}'. Text '%s'", text));
-        }
-        text = text.substring(2, text.length() - 1);
-        String tagName = nextWord(text);
-        Type type = Type.fromName(tagName);
-        String content = text.substring(tagName.length());
-        return new JavadocInlineTag(tagName, type, content);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,6 +39,7 @@ public class JavadocInlineTag implements JavadocDescriptionElement {
      * an unknown tag.
      */
     public enum Type {
+
         CODE,
         DOC_ROOT,
         INHERIT_DOC,
@@ -66,12 +57,7 @@ public class JavadocInlineTag implements JavadocDescriptionElement {
         private String keyword;
 
         static JavadocInlineTag.Type fromName(String tagName) {
-            for (JavadocInlineTag.Type t : JavadocInlineTag.Type.values()) {
-                if (t.keyword.equals(tagName)) {
-                    return t;
-                }
-            }
-            return UNKNOWN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -88,43 +74,34 @@ public class JavadocInlineTag implements JavadocDescriptionElement {
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return tagName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toText() {
-        return "{@" + tagName + this.content + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        JavadocInlineTag that = (JavadocInlineTag) o;
-        if (tagName != null ? !tagName.equals(that.tagName) : that.tagName != null) return false;
-        if (type != that.type) return false;
-        return content != null ? content.equals(that.content) : that.content == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = tagName != null ? tagName.hashCode() : 0;
-        result = 31 * result + (type != null ? type.hashCode() : 0);
-        result = 31 * result + (content != null ? content.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "JavadocInlineTag{" + "tagName='" + tagName + '\'' + ", type=" + type + ", content='" + content + '\''
-                + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

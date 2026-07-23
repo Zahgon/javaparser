@@ -34,6 +34,6 @@ public interface NodeWithScope<N extends Node> extends NodeWithTraversableScope 
     N setScope(Expression scope);
 
     default Optional<Expression> traverseScope() {
-        return Optional.of(getScope());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

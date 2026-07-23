@@ -63,58 +63,58 @@ public class BlockComment extends Comment {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BlockComment clone() {
-        return (BlockComment) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public BlockCommentMetaModel getMetaModel() {
-        return JavaParserMetaModel.blockCommentMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isBlockComment() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public BlockComment asBlockComment() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifBlockComment(Consumer<BlockComment> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<BlockComment> toBlockComment() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHeader() {
-        return "/*";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFooter() {
-        return "*/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

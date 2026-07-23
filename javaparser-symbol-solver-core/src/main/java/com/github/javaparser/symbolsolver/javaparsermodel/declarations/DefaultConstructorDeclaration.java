@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -36,8 +35,7 @@ import java.util.List;
  *
  * @author Federico Tomassetti
  */
-public class DefaultConstructorDeclaration<N extends ResolvedReferenceTypeDeclaration>
-        implements ResolvedConstructorDeclaration {
+public class DefaultConstructorDeclaration<N extends ResolvedReferenceTypeDeclaration> implements ResolvedConstructorDeclaration {
 
     private N declaringType;
 
@@ -47,41 +45,41 @@ public class DefaultConstructorDeclaration<N extends ResolvedReferenceTypeDeclar
 
     @Override
     public N declaringType() {
-        return declaringType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfParams() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedParameterDeclaration getParam(int i) {
-        throw new UnsupportedOperationException("The default constructor has no parameters");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return declaringType.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return AccessSpecifier.PUBLIC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfSpecifiedExceptions() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getSpecifiedException(int index) {
-        throw new UnsupportedOperationException("The default constructor does not throw exceptions");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

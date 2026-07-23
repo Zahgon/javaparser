@@ -20,7 +20,6 @@
 package com.github.javaparser.printer.lexicalpreservation;
 
 import static com.github.javaparser.printer.lexicalpreservation.IndentationConstants.STANDARD_INDENTATION_SIZE;
-
 import com.github.javaparser.GeneratedJavaParserConstants;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -61,79 +60,42 @@ public class IndentationContext {
         this.elements = new ArrayList<>(initialIndentation);
     }
 
-    /**
-     * Increases indentation by one level.
-     * Adds STANDARD_INDENTATION_SIZE space characters to the current indentation.
-     */
     public void increase() {
-        for (int i = 0; i < STANDARD_INDENTATION_SIZE; i++) {
-            elements.add(new TokenTextElement(GeneratedJavaParserConstants.SPACE, " "));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decreases indentation by one level.
-     * Removes up to STANDARD_INDENTATION_SIZE characters from the end of the current indentation.
-     * Does nothing if the current indentation has fewer elements than STANDARD_INDENTATION_SIZE.
-     */
     public void decrease() {
-        for (int i = 0; i < STANDARD_INDENTATION_SIZE && !elements.isEmpty(); i++) {
-            elements.remove(elements.size() - 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a copy of the current indentation elements.
-     * The returned list is unmodifiable to prevent accidental modifications.
-     *
-     * @return unmodifiable view of current indentation elements
-     */
     public List<TextElement> getCurrent() {
-        return Collections.unmodifiableList(new ArrayList<>(elements));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of indentation characters currently stored.
-     *
-     * @return count of indentation elements
-     */
     public int size() {
-        return elements.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Clears all indentation, resetting to zero indentation.
-     */
     public void clear() {
-        elements.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replaces the current indentation with the specified elements.
-     * The provided list is copied to prevent external modifications.
-     *
-     * @param newIndentation the new indentation elements (will be copied)
-     */
     public void set(List<TextElement> newIndentation) {
-        elements.clear();
-        elements.addAll(newIndentation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "IndentationContext{size=" + elements.size() + ", elements=" + elements + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        IndentationContext that = (IndentationContext) o;
-        return elements.equals(that.elements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return elements.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

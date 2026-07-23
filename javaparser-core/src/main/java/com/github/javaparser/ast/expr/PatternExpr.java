@@ -20,7 +20,6 @@
 package com.github.javaparser.ast.expr;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -49,7 +48,8 @@ public abstract class PatternExpr extends ComponentPatternExpr implements NodeWi
     private Type type;
 
     @AllFieldsConstructor
-    public PatternExpr(Type type) {}
+    public PatternExpr(Type type) {
+    }
 
     /**
      * This constructor is used by the parser and is considered private.
@@ -63,76 +63,63 @@ public abstract class PatternExpr extends ComponentPatternExpr implements NodeWi
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public PatternExpr setType(final Type type) {
-        assertNotNull(type);
-        if (type == this.type) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
-        if (this.type != null) this.type.setParentNode(null);
-        this.type = type;
-        setAsParentNodeOf(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R, A> R accept(GenericVisitor<R, A> v, A arg) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <A> void accept(VoidVisitor<A> v, A arg) {}
+    public <A> void accept(VoidVisitor<A> v, A arg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isPatternExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public PatternExpr asPatternExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<PatternExpr> toPatternExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifPatternExpr(Consumer<PatternExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == type) {
-            setType((Type) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public PatternExpr clone() {
-        return (PatternExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public PatternExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.patternExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

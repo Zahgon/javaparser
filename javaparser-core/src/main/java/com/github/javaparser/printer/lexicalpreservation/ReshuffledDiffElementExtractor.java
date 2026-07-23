@@ -29,11 +29,8 @@ public class ReshuffledDiffElementExtractor {
     private final NodeText nodeText;
 
     private enum MatchClassification {
-        ALL(1),
-        PREVIOUS_AND_SAME(2),
-        NEXT_AND_SAME(3),
-        SAME_ONLY(4),
-        ALMOST(5);
+
+        ALL(1), PREVIOUS_AND_SAME(2), NEXT_AND_SAME(3), SAME_ONLY(4), ALMOST(5);
 
         private final int priority;
 
@@ -42,12 +39,12 @@ public class ReshuffledDiffElementExtractor {
         }
 
         int getPriority() {
-            return priority;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static ReshuffledDiffElementExtractor of(NodeText nodeText) {
-        return new ReshuffledDiffElementExtractor(nodeText);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ReshuffledDiffElementExtractor(NodeText nodeText) {
@@ -55,101 +52,7 @@ public class ReshuffledDiffElementExtractor {
     }
 
     public void extract(List<DifferenceElement> diffElements) {
-        IndexTrackingIterator<DifferenceElement> iterator = new IndexTrackingIterator<>(diffElements);
-        while (iterator.hasNext()) {
-            DifferenceElement diffElement = iterator.next();
-            if (diffElement instanceof Reshuffled) {
-                Reshuffled reshuffled = (Reshuffled) diffElement;
-                // First, let's see how many tokens we need to attribute to the previous version of the of the CsmMix
-                CsmMix elementsFromPreviousOrder = reshuffled.getPreviousOrder();
-                CsmMix elementsFromNextOrder = reshuffled.getNextOrder();
-                // This contains indexes from elementsFromNextOrder to indexes from elementsFromPreviousOrder
-                Map<Integer, Integer> correspondanceBetweenNextOrderAndPreviousOrder =
-                        getCorrespondanceBetweenNextOrderAndPreviousOrder(
-                                elementsFromPreviousOrder, elementsFromNextOrder);
-                // We now find out which Node Text elements corresponds to the elements in the original CSM
-                List<Integer> nodeTextIndexOfPreviousElements =
-                        findIndexOfCorrespondingNodeTextElement(elementsFromPreviousOrder.getElements(), nodeText);
-                PeekingIterator<Integer> nodeTextIndexOfPreviousElementsIterator =
-                        new PeekingIterator<>(nodeTextIndexOfPreviousElements);
-                Map<Integer, Integer> nodeTextIndexToPreviousCSMIndex = new HashMap<>();
-                while (nodeTextIndexOfPreviousElementsIterator.hasNext()) {
-                    int value = nodeTextIndexOfPreviousElementsIterator.next();
-                    if (value != -1) {
-                        nodeTextIndexToPreviousCSMIndex.put(
-                                value, nodeTextIndexOfPreviousElementsIterator.currentIndex());
-                    }
-                }
-                int lastNodeTextIndex = nodeTextIndexOfPreviousElements.stream()
-                        .max(Integer::compareTo)
-                        .orElse(-1);
-                // Elements to be added at the end
-                List<CsmElement> elementsToBeAddedAtTheEnd = new LinkedList<>();
-                List<CsmElement> nextOrderElements = elementsFromNextOrder.getElements();
-                Map<Integer, List<CsmElement>> elementsToAddBeforeGivenOriginalCSMElement = new HashMap<>();
-                for (int ni = 0; ni < nextOrderElements.size(); ni++) {
-                    // If it has a mapping, then it is kept
-                    if (!correspondanceBetweenNextOrderAndPreviousOrder.containsKey(ni)) {
-                        // Ok, it is something new. Where to put it? Let's see what is the first following
-                        // element that has a mapping
-                        int originalCsmIndex = -1;
-                        for (int nj = ni + 1; nj < nextOrderElements.size() && originalCsmIndex == -1; nj++) {
-                            if (correspondanceBetweenNextOrderAndPreviousOrder.containsKey(nj)) {
-                                originalCsmIndex = correspondanceBetweenNextOrderAndPreviousOrder.get(nj);
-                                if (!elementsToAddBeforeGivenOriginalCSMElement.containsKey(originalCsmIndex)) {
-                                    elementsToAddBeforeGivenOriginalCSMElement.put(
-                                            originalCsmIndex, new LinkedList<>());
-                                }
-                                elementsToAddBeforeGivenOriginalCSMElement
-                                        .get(originalCsmIndex)
-                                        .add(nextOrderElements.get(ni));
-                            }
-                        }
-                        // it does not preceed anything, so it goes at the end
-                        if (originalCsmIndex == -1) {
-                            elementsToBeAddedAtTheEnd.add(nextOrderElements.get(ni));
-                        }
-                    }
-                }
-                // We go over the original node text elements, in the order they appear in the NodeText.
-                // Considering an original node text element (ONE)
-                // * we verify if it corresponds to a CSM element. If it does not we just move on, otherwise
-                // we find the correspond OCE (Original CSM Element)
-                // * we first add new elements that are marked to be added before OCE
-                // * if OCE is marked to be present also in the "after" CSM we add a kept element,
-                // otherwise we add a removed element
-                // Remove the whole Reshuffled element
-                iterator.remove();
-                if (lastNodeTextIndex != -1) {
-                    for (int ntIndex = 0; ntIndex <= lastNodeTextIndex; ntIndex++) {
-                        if (nodeTextIndexToPreviousCSMIndex.containsKey(ntIndex)) {
-                            int indexOfOriginalCSMElement = nodeTextIndexToPreviousCSMIndex.get(ntIndex);
-                            if (elementsToAddBeforeGivenOriginalCSMElement.containsKey(indexOfOriginalCSMElement)) {
-                                for (CsmElement elementToAdd :
-                                        elementsToAddBeforeGivenOriginalCSMElement.get(indexOfOriginalCSMElement)) {
-                                    iterator.add(new Added(elementToAdd));
-                                }
-                            }
-                            CsmElement originalCSMElement =
-                                    elementsFromPreviousOrder.getElements().get(indexOfOriginalCSMElement);
-                            boolean toBeKept = correspondanceBetweenNextOrderAndPreviousOrder.containsValue(
-                                    indexOfOriginalCSMElement);
-                            if (toBeKept) {
-                                iterator.add(new Kept(originalCSMElement));
-                            } else {
-                                iterator.add(new Removed(originalCSMElement));
-                            }
-                        }
-                        // else we have a simple node text element, without associated csm element, just keep ignore it
-                    }
-                }
-                // Finally we look for the remaining new elements that were not yet added and
-                // add all of them
-                for (CsmElement elementToAdd : elementsToBeAddedAtTheEnd) {
-                    iterator.add(new Added(elementToAdd));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -166,24 +69,17 @@ public class ReshuffledDiffElementExtractor {
      * case the search for the next element of the list L1 must start from the
      * position of the last element kept {@code syncNextIndex}.
      */
-    private Map<Integer, Integer> getCorrespondanceBetweenNextOrderAndPreviousOrder(
-            CsmMix elementsFromPreviousOrder, CsmMix elementsFromNextOrder) {
+    private Map<Integer, Integer> getCorrespondanceBetweenNextOrderAndPreviousOrder(CsmMix elementsFromPreviousOrder, CsmMix elementsFromNextOrder) {
         Map<Integer, Integer> correspondanceBetweenNextOrderAndPreviousOrder = new HashMap<>();
-        IndexTrackingIterator<CsmElement> previousOrderElementsIterator =
-                new IndexTrackingIterator<>(elementsFromPreviousOrder.getElements());
+        IndexTrackingIterator<CsmElement> previousOrderElementsIterator = new IndexTrackingIterator<>(elementsFromPreviousOrder.getElements());
         int syncNextIndex = 0;
         while (previousOrderElementsIterator.hasNext()) {
             CsmElement pe = previousOrderElementsIterator.next();
-            IndexTrackingIterator<CsmElement> nextOrderElementsIterator =
-                    new IndexTrackingIterator<>(elementsFromNextOrder.getElements(), syncNextIndex);
+            IndexTrackingIterator<CsmElement> nextOrderElementsIterator = new IndexTrackingIterator<>(elementsFromNextOrder.getElements(), syncNextIndex);
             while (nextOrderElementsIterator.hasNext()) {
                 CsmElement ne = nextOrderElementsIterator.next();
-                if (!correspondanceBetweenNextOrderAndPreviousOrder
-                                .values()
-                                .contains(previousOrderElementsIterator.currentIndex())
-                        && DifferenceElementCalculator.matching(ne, pe)) {
-                    correspondanceBetweenNextOrderAndPreviousOrder.put(
-                            nextOrderElementsIterator.currentIndex(), previousOrderElementsIterator.currentIndex());
+                if (!correspondanceBetweenNextOrderAndPreviousOrder.values().contains(previousOrderElementsIterator.currentIndex()) && DifferenceElementCalculator.matching(ne, pe)) {
+                    correspondanceBetweenNextOrderAndPreviousOrder.put(nextOrderElementsIterator.currentIndex(), previousOrderElementsIterator.currentIndex());
                     // set the position to start on the next {@code nextOrderElementsIterator} iteration
                     syncNextIndex = nextOrderElementsIterator.nextIndex();
                     break;
@@ -212,20 +108,17 @@ public class ReshuffledDiffElementExtractor {
                         boolean hasSamePreviousElement = false;
                         if (!isFirstIterationOnNodeTextElements && !isFirstIterationOnCsmElements) {
                             TextElement previousTextElement = nodeText.getTextElement(currentTextElementIndex - 1);
-                            hasSamePreviousElement =
-                                    elements.get(previousCsmElementIndex).isCorrespondingElement(previousTextElement);
+                            hasSamePreviousElement = elements.get(previousCsmElementIndex).isCorrespondingElement(previousTextElement);
                         }
                         boolean hasSameNextElement = false;
                         if (csmElementListIterator.hasNext()) {
                             TextElement nextTextElement = nodeTextListIterator.peek();
-                            hasSameNextElement = elements.get(csmElementListIterator.nextIndex())
-                                    .isCorrespondingElement(nextTextElement);
+                            hasSameNextElement = elements.get(csmElementListIterator.nextIndex()).isCorrespondingElement(nextTextElement);
                         }
                         if (hasSamePreviousElement && hasSameNextElement) {
                             potentialMatches.putIfAbsent(MatchClassification.ALL, currentTextElementIndex);
                         } else if (hasSamePreviousElement) {
-                            potentialMatches.putIfAbsent(
-                                    MatchClassification.PREVIOUS_AND_SAME, currentTextElementIndex);
+                            potentialMatches.putIfAbsent(MatchClassification.PREVIOUS_AND_SAME, currentTextElementIndex);
                         } else if (hasSameNextElement) {
                             potentialMatches.putIfAbsent(MatchClassification.NEXT_AND_SAME, currentTextElementIndex);
                         } else {
@@ -237,8 +130,7 @@ public class ReshuffledDiffElementExtractor {
                 }
             }
             // Prioritize the matches from best to worst
-            Optional<MatchClassification> bestMatchKey =
-                    potentialMatches.keySet().stream().min(Comparator.comparing(MatchClassification::getPriority));
+            Optional<MatchClassification> bestMatchKey = potentialMatches.keySet().stream().min(Comparator.comparing(MatchClassification::getPriority));
             if (bestMatchKey.isPresent()) {
                 correspondingIndices.add(potentialMatches.get(bestMatchKey.get()));
             } else {

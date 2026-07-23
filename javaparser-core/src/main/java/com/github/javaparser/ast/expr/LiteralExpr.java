@@ -53,36 +53,36 @@ public abstract class LiteralExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public LiteralExpr clone() {
-        return (LiteralExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public LiteralExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.literalExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isLiteralExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public LiteralExpr asLiteralExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifLiteralExpr(Consumer<LiteralExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<LiteralExpr> toLiteralExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

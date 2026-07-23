@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.body;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -49,10 +48,7 @@ import com.github.javaparser.metamodel.ReceiverParameterMetaModel;
  *
  * @author Julio Vilmar Gesser
  */
-public class ReceiverParameter extends Node
-        implements NodeWithType<ReceiverParameter, Type>,
-                NodeWithAnnotations<ReceiverParameter>,
-                NodeWithName<ReceiverParameter> {
+public class ReceiverParameter extends Node implements NodeWithType<ReceiverParameter, Type>, NodeWithAnnotations<ReceiverParameter>, NodeWithName<ReceiverParameter> {
 
     private Type type;
 
@@ -98,123 +94,66 @@ public class ReceiverParameter extends Node
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ReceiverParameter setType(final Type type) {
-        assertNotNull(type);
-        if (type == this.type) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
-        if (this.type != null) this.type.setParentNode(null);
-        this.type = type;
-        setAsParentNodeOf(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the list returned could be immutable (in that case it will be empty)
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<AnnotationExpr> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param annotations a null value is currently treated as an empty list. This behavior could change in the future,
-     * so please avoid passing null
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ReceiverParameter setAnnotations(final NodeList<AnnotationExpr> annotations) {
-        assertNotNull(annotations);
-        if (annotations == this.annotations) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ANNOTATIONS, this.annotations, annotations);
-        if (this.annotations != null) this.annotations.setParentNode(null);
-        this.annotations = annotations;
-        setAsParentNodeOf(annotations);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ReceiverParameter clone() {
-        return (ReceiverParameter) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ReceiverParameterMetaModel getMetaModel() {
-        return JavaParserMetaModel.receiverParameterMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Name getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ReceiverParameter setName(final Name name) {
-        assertNotNull(name);
-        if (name == this.name) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.NAME, this.name, name);
-        if (this.name != null) this.name.setParentNode(null);
-        this.name = name;
-        setAsParentNodeOf(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < annotations.size(); i++) {
-            if (annotations.get(i) == node) {
-                annotations.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < annotations.size(); i++) {
-            if (annotations.get(i) == node) {
-                annotations.set(i, (AnnotationExpr) replacementNode);
-                return true;
-            }
-        }
-        if (node == name) {
-            setName((Name) replacementNode);
-            return true;
-        }
-        if (node == type) {
-            setType((Type) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

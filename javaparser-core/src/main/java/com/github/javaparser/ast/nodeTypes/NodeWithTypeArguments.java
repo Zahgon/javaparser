@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.ast.NodeList.nodeList;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.type.Type;
@@ -53,32 +52,23 @@ public interface NodeWithTypeArguments<N extends Node> {
      */
     N setTypeArguments(NodeList<Type> typeArguments);
 
-    /**
-     * @return whether the type arguments look like {@code <>}.
-     */
     @DerivedProperty
     default boolean isUsingDiamondOperator() {
-        return getTypeArguments().isPresent() && getTypeArguments().get().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the type arguments to {@code <>}.
-     */
     @SuppressWarnings("unchecked")
     default N setDiamondOperator() {
-        return setTypeArguments(new NodeList<>());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes all type arguments, including the surrounding {@code <>}.
-     */
     @SuppressWarnings("unchecked")
     default N removeTypeArguments() {
-        return setTypeArguments((NodeList<Type>) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setTypeArguments(Type... typeArguments) {
-        return setTypeArguments(nodeList(typeArguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

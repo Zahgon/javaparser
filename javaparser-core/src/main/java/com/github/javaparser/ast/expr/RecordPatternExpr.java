@@ -20,7 +20,6 @@
 package com.github.javaparser.ast.expr;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -87,155 +86,100 @@ public class RecordPatternExpr extends PatternExpr implements NodeWithFinalModif
     }
 
     @AllFieldsConstructor
-    public RecordPatternExpr(
-            final NodeList<Modifier> modifiers, final Type type, final NodeList<ComponentPatternExpr> patternList) {
+    public RecordPatternExpr(final NodeList<Modifier> modifiers, final Type type, final NodeList<ComponentPatternExpr> patternList) {
         this(null, modifiers, type, patternList);
     }
 
-    /**
-     * The type of RecordPatternExpr must always be a reference type. Only nested TypePatternExprs may have primitive
-     * types.
-     */
     @Override
     public ReferenceType getType() {
-        return super.getType().asReferenceType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Modifier> getModifiers() {
-        return modifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public RecordPatternExpr setModifiers(final NodeList<Modifier> modifiers) {
-        assertNotNull(modifiers);
-        if (modifiers == this.modifiers) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.MODIFIERS, this.modifiers, modifiers);
-        if (this.modifiers != null) this.modifiers.setParentNode(null);
-        this.modifiers = modifiers;
-        setAsParentNodeOf(modifiers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isRecordPatternExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public RecordPatternExpr asRecordPatternExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<RecordPatternExpr> toRecordPatternExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifRecordPatternExpr(Consumer<RecordPatternExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<ComponentPatternExpr> getPatternList() {
-        return patternList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public RecordPatternExpr setPatternList(final NodeList<ComponentPatternExpr> patternList) {
-        assertNotNull(patternList);
-        if (patternList == this.patternList) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.PATTERN_LIST, this.patternList, patternList);
-        if (this.patternList != null) this.patternList.setParentNode(null);
-        this.patternList = patternList;
-        setAsParentNodeOf(patternList);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < modifiers.size(); i++) {
-            if (modifiers.get(i) == node) {
-                modifiers.remove(i);
-                return true;
-            }
-        }
-        for (int i = 0; i < patternList.size(); i++) {
-            if (patternList.get(i) == node) {
-                patternList.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < modifiers.size(); i++) {
-            if (modifiers.get(i) == node) {
-                modifiers.set(i, (Modifier) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < patternList.size(); i++) {
-            if (patternList.get(i) == node) {
-                patternList.set(i, (ComponentPatternExpr) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RecordPatternExpr clone() {
-        return (RecordPatternExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public RecordPatternExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.recordPatternExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public RecordPatternExpr(
-            TokenRange tokenRange,
-            NodeList<Modifier> modifiers,
-            Type type,
-            NodeList<ComponentPatternExpr> patternList) {
+    public RecordPatternExpr(TokenRange tokenRange, NodeList<Modifier> modifiers, Type type, NodeList<ComponentPatternExpr> patternList) {
         super(tokenRange, type);
         setModifiers(modifiers);
         setPatternList(patternList);

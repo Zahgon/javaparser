@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.body.EnumConstantDeclaration;
@@ -43,44 +42,27 @@ public class EnumDeclarationContext extends AbstractJavaParserContext<EnumDeclar
 
     public EnumDeclarationContext(EnumDeclaration wrappedNode, TypeSolver typeSolver) {
         super(wrappedNode, typeSolver);
-        this.javaParserTypeDeclarationAdapter =
-                new JavaParserTypeDeclarationAdapter(wrappedNode, typeSolver, getDeclaration(), this);
+        this.javaParserTypeDeclarationAdapter = new JavaParserTypeDeclarationAdapter(wrappedNode, typeSolver, getDeclaration(), this);
     }
 
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name) {
-        if (typeSolver == null) throw new IllegalArgumentException();
-
-        // among constants
-        for (EnumConstantDeclaration constant : wrappedNode.getEntries()) {
-            if (constant.getName().getId().equals(name)) {
-                return SymbolReference.solved(new JavaParserEnumConstantDeclaration(constant, typeSolver));
-            }
-        }
-
-        if (this.getDeclaration().hasField(name)) {
-            return SymbolReference.solved(this.getDeclaration().getField(name));
-        }
-
-        // then to parent
-        return solveSymbolInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<ResolvedTypeDeclaration> solveType(String name, List<ResolvedType> resolvedTypes) {
-        return javaParserTypeDeclarationAdapter.solveType(name, resolvedTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
-        return javaParserTypeDeclarationAdapter.solveMethod(name, argumentsTypes, staticOnly);
+    public SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ///
     /// Private methods
     ///
-
     private ResolvedReferenceTypeDeclaration getDeclaration() {
         return new JavaParserEnumDeclaration(this.wrappedNode, typeSolver);
     }

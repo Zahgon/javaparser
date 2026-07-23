@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.StaticJavaParser.parseClassOrInterfaceType;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.type.ClassOrInterfaceType;
@@ -42,21 +41,19 @@ public interface NodeWithExtends<N extends Node> {
     void tryAddImportToParentCompilationUnit(Class<?> clazz);
 
     default ClassOrInterfaceType getExtendedTypes(int i) {
-        return getExtendedTypes().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     N setExtendedTypes(NodeList<ClassOrInterfaceType> extendsList);
 
     @SuppressWarnings("unchecked")
     default N setExtendedType(int i, ClassOrInterfaceType extend) {
-        getExtendedTypes().set(i, extend);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N addExtendedType(ClassOrInterfaceType extend) {
-        getExtendedTypes().add(extend);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,26 +72,12 @@ public interface NodeWithExtends<N extends Node> {
         return addExtendedType(name);
     }
 
-    /**
-     * Add an "extends" to this and automatically add the import
-     *
-     * @param clazz the class to extend from
-     * @return this
-     */
     default N addExtendedType(Class<?> clazz) {
-        tryAddImportToParentCompilationUnit(clazz);
-        return addExtendedType(clazz.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an "extends" to this
-     *
-     * @param name the name of the type to extends from
-     * @return this
-     */
     @SuppressWarnings("unchecked")
     default N addExtendedType(String name) {
-        getExtendedTypes().add(parseClassOrInterfaceType(name));
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

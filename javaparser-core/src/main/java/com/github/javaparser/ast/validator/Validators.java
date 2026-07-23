@@ -37,29 +37,23 @@ public class Validators implements Validator {
     }
 
     public List<Validator> getValidators() {
-        return validators;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Validators remove(Validator validator) {
-        if (!validators.remove(validator)) {
-            throw new AssertionError("Trying to remove a validator that isn't there.");
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Validators replace(Validator oldValidator, Validator newValidator) {
-        remove(oldValidator);
-        add(newValidator);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Validators add(Validator newValidator) {
-        validators.add(newValidator);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(Node node, ProblemReporter problemReporter) {
-        validators.forEach(v -> v.accept(node, problemReporter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

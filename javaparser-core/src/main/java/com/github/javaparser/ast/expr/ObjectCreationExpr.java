@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.expr;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -58,12 +57,7 @@ import java.util.function.Consumer;
  *
  * @author Julio Vilmar Gesser
  */
-public class ObjectCreationExpr extends Expression
-        implements NodeWithTypeArguments<ObjectCreationExpr>,
-                NodeWithType<ObjectCreationExpr, ClassOrInterfaceType>,
-                NodeWithArguments<ObjectCreationExpr>,
-                NodeWithOptionalScope<ObjectCreationExpr>,
-                Resolvable<ResolvedConstructorDeclaration> {
+public class ObjectCreationExpr extends Expression implements NodeWithTypeArguments<ObjectCreationExpr>, NodeWithType<ObjectCreationExpr, ClassOrInterfaceType>, NodeWithArguments<ObjectCreationExpr>, NodeWithOptionalScope<ObjectCreationExpr>, Resolvable<ResolvedConstructorDeclaration> {
 
     @OptionalProperty
     private Expression scope;
@@ -89,18 +83,12 @@ public class ObjectCreationExpr extends Expression
      * @param type this is the class that the constructor is being called for.
      * @param arguments Any arguments to pass to the constructor
      */
-    public ObjectCreationExpr(
-            final Expression scope, final ClassOrInterfaceType type, final NodeList<Expression> arguments) {
+    public ObjectCreationExpr(final Expression scope, final ClassOrInterfaceType type, final NodeList<Expression> arguments) {
         this(null, scope, type, null, arguments, null);
     }
 
     @AllFieldsConstructor
-    public ObjectCreationExpr(
-            final Expression scope,
-            final ClassOrInterfaceType type,
-            final NodeList<Type> typeArguments,
-            final NodeList<Expression> arguments,
-            final NodeList<BodyDeclaration<?>> anonymousClassBody) {
+    public ObjectCreationExpr(final Expression scope, final ClassOrInterfaceType type, final NodeList<Type> typeArguments, final NodeList<Expression> arguments, final NodeList<BodyDeclaration<?>> anonymousClassBody) {
         this(null, scope, type, typeArguments, arguments, anonymousClassBody);
     }
 
@@ -108,13 +96,7 @@ public class ObjectCreationExpr extends Expression
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public ObjectCreationExpr(
-            TokenRange tokenRange,
-            Expression scope,
-            ClassOrInterfaceType type,
-            NodeList<Type> typeArguments,
-            NodeList<Expression> arguments,
-            NodeList<BodyDeclaration<?>> anonymousClassBody) {
+    public ObjectCreationExpr(TokenRange tokenRange, Expression scope, ClassOrInterfaceType type, NodeList<Type> typeArguments, NodeList<Expression> arguments, NodeList<BodyDeclaration<?>> anonymousClassBody) {
         super(tokenRange);
         setScope(scope);
         setType(type);
@@ -127,262 +109,125 @@ public class ObjectCreationExpr extends Expression
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<NodeList<BodyDeclaration<?>>> getAnonymousClassBody() {
-        return Optional.ofNullable(anonymousClassBody);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAnonymousClassBody(BodyDeclaration<?> body) {
-        if (anonymousClassBody == null) anonymousClassBody = new NodeList<>();
-        anonymousClassBody.add(body);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Expression> getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<Expression> getScope() {
-        return Optional.ofNullable(scope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the anonymousClassBody<br>
-     * Null means no class body<br>
-     * Empty NodeList means new ClassName(){ }
-     *
-     * @param anonymousClassBody the anonymousClassBody, can be null or empty
-     * @return this, the ObjectCreationExpr
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ObjectCreationExpr setAnonymousClassBody(final NodeList<BodyDeclaration<?>> anonymousClassBody) {
-        if (anonymousClassBody == this.anonymousClassBody) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ANONYMOUS_CLASS_BODY, this.anonymousClassBody, anonymousClassBody);
-        if (this.anonymousClassBody != null) this.anonymousClassBody.setParentNode(null);
-        this.anonymousClassBody = anonymousClassBody;
-        setAsParentNodeOf(anonymousClassBody);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ObjectCreationExpr setArguments(final NodeList<Expression> arguments) {
-        assertNotNull(arguments);
-        if (arguments == this.arguments) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ARGUMENTS, this.arguments, arguments);
-        if (this.arguments != null) this.arguments.setParentNode(null);
-        this.arguments = arguments;
-        setAsParentNodeOf(arguments);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the scope
-     *
-     * @param scope the scope, can be null
-     * @return this, the ObjectCreationExpr
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ObjectCreationExpr setScope(final Expression scope) {
-        if (scope == this.scope) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.SCOPE, this.scope, scope);
-        if (this.scope != null) this.scope.setParentNode(null);
-        this.scope = scope;
-        setAsParentNodeOf(scope);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ObjectCreationExpr setType(final ClassOrInterfaceType type) {
-        assertNotNull(type);
-        if (type == this.type) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
-        if (this.type != null) this.type.setParentNode(null);
-        this.type = type;
-        setAsParentNodeOf(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<NodeList<Type>> getTypeArguments() {
-        return Optional.ofNullable(typeArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the typeArguments
-     *
-     * @param typeArguments the typeArguments, can be null
-     * @return this, the ObjectCreationExpr
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ObjectCreationExpr setTypeArguments(final NodeList<Type> typeArguments) {
-        if (typeArguments == this.typeArguments) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE_ARGUMENTS, this.typeArguments, typeArguments);
-        if (this.typeArguments != null) this.typeArguments.setParentNode(null);
-        this.typeArguments = typeArguments;
-        setAsParentNodeOf(typeArguments);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (anonymousClassBody != null) {
-            for (int i = 0; i < anonymousClassBody.size(); i++) {
-                if (anonymousClassBody.get(i) == node) {
-                    anonymousClassBody.remove(i);
-                    return true;
-                }
-            }
-        }
-        for (int i = 0; i < arguments.size(); i++) {
-            if (arguments.get(i) == node) {
-                arguments.remove(i);
-                return true;
-            }
-        }
-        if (scope != null) {
-            if (node == scope) {
-                removeScope();
-                return true;
-            }
-        }
-        if (typeArguments != null) {
-            for (int i = 0; i < typeArguments.size(); i++) {
-                if (typeArguments.get(i) == node) {
-                    typeArguments.remove(i);
-                    return true;
-                }
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public ObjectCreationExpr removeScope() {
-        return setScope((Expression) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ObjectCreationExpr clone() {
-        return (ObjectCreationExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ObjectCreationExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.objectCreationExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (anonymousClassBody != null) {
-            for (int i = 0; i < anonymousClassBody.size(); i++) {
-                if (anonymousClassBody.get(i) == node) {
-                    anonymousClassBody.set(i, (BodyDeclaration) replacementNode);
-                    return true;
-                }
-            }
-        }
-        for (int i = 0; i < arguments.size(); i++) {
-            if (arguments.get(i) == node) {
-                arguments.set(i, (Expression) replacementNode);
-                return true;
-            }
-        }
-        if (scope != null) {
-            if (node == scope) {
-                setScope((Expression) replacementNode);
-                return true;
-            }
-        }
-        if (node == type) {
-            setType((ClassOrInterfaceType) replacementNode);
-            return true;
-        }
-        if (typeArguments != null) {
-            for (int i = 0; i < typeArguments.size(); i++) {
-                if (typeArguments.get(i) == node) {
-                    typeArguments.set(i, (Type) replacementNode);
-                    return true;
-                }
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isObjectCreationExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ObjectCreationExpr asObjectCreationExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifObjectCreationExpr(Consumer<ObjectCreationExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Attempts to resolve the declaration corresponding to the invoked constructor. If successful, a
-     * {@link ResolvedConstructorDeclaration} representing the declaration of the constructor invoked by this
-     * {@code ObjectCreationExpr} is returned. Otherwise, an {@link UnsolvedSymbolException} is thrown.
-     *
-     * @return a {@link ResolvedConstructorDeclaration} representing the declaration of the invoked constructor.
-     * @throws UnsolvedSymbolException if the declaration corresponding to the object creation expression could not be
-     *                                 resolved.
-     * @see NameExpr#resolve()
-     * @see FieldAccessExpr#resolve()
-     * @see MethodCallExpr#resolve()
-     * @see ExplicitConstructorInvocationStmt#resolve()
-     */
     @Override
     public ResolvedConstructorDeclaration resolve() {
-        return getSymbolResolver().resolveDeclaration(this, ResolvedConstructorDeclaration.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ObjectCreationExpr> toObjectCreationExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -392,6 +237,6 @@ public class ObjectCreationExpr extends Expression
      */
     @Override
     public boolean isPolyExpression() {
-        return isUsingDiamondOperator() && (appearsInInvocationContext() || appearsInAssignmentContext());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

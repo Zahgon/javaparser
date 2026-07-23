@@ -22,7 +22,6 @@ package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.StaticJavaParser.parseType;
 import static com.github.javaparser.utils.Utils.assertNonEmpty;
-
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.type.Type;
@@ -54,25 +53,17 @@ public interface NodeWithType<N extends Node, T extends Type> {
 
     void tryAddImportToParentCompilationUnit(Class<?> clazz);
 
-    /**
-     * Sets this type to this class and try to import it to the {@link CompilationUnit} if needed
-     *
-     * @param typeClass the type
-     * @return this
-     */
     @SuppressWarnings("unchecked")
     default N setType(Class<?> typeClass) {
-        tryAddImportToParentCompilationUnit(typeClass);
-        return setType((T) parseType(typeClass.getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setType(final String typeString) {
-        assertNonEmpty(typeString);
-        return setType((T) parseType(typeString));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String getTypeAsString() {
-        return getType().asString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

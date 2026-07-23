@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
@@ -35,18 +34,13 @@ import java.util.List;
  * extends and implements part of declaration.
  */
 public class ClassOrInterfaceDeclarationExtendsContext extends AbstractJavaParserContext<ClassOrInterfaceDeclaration> {
+
     public ClassOrInterfaceDeclarationExtendsContext(ClassOrInterfaceDeclaration wrappedNode, TypeSolver typeSolver) {
         super(wrappedNode, typeSolver);
     }
 
     @Override
     public SymbolReference<ResolvedTypeDeclaration> solveType(String name, List<ResolvedType> typeArguments) {
-        for (TypeParameter typeParameter : wrappedNode.getTypeParameters()) {
-            if (typeParameter.getName().getId().equals(name)) {
-                return SymbolReference.solved(new JavaParserTypeParameter(typeParameter, typeSolver));
-            }
-        }
-
-        return super.solveType(name, typeArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

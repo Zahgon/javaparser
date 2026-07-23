@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarators;
 
 import com.github.javaparser.ast.Node;
@@ -38,6 +37,6 @@ public class NoSymbolDeclarator<N extends Node> extends AbstractSymbolDeclarator
 
     @Override
     public List<ResolvedValueDeclaration> getSymbolDeclarations() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

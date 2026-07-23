@@ -29,7 +29,7 @@ public class CsmIndent implements CsmElement {
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        printer.indent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -37,16 +37,16 @@ public class CsmIndent implements CsmElement {
      */
     @Override
     public boolean isCorrespondingElement(TextElement textElement) {
-        return (textElement instanceof TokenTextElement) && ((TokenTextElement) textElement).isSpaceOrTab();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        return obj instanceof CsmIndent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

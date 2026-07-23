@@ -21,7 +21,6 @@
 package com.github.javaparser.printer.concretesyntaxmodel;
 
 import static com.github.javaparser.utils.PositionUtils.sortByBeginPosition;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.comments.Comment;
 import com.github.javaparser.printer.SourcePrinter;
@@ -32,24 +31,6 @@ public class CsmOrphanCommentsEnding implements CsmElement {
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        List<Node> everything = new LinkedList<>();
-        everything.addAll(node.getChildNodes());
-        sortByBeginPosition(everything);
-        if (everything.isEmpty()) {
-            return;
-        }
-        int commentsAtEnd = 0;
-        boolean findingComments = true;
-        while (findingComments && commentsAtEnd < everything.size()) {
-            Node last = everything.get(everything.size() - 1 - commentsAtEnd);
-            findingComments = (last instanceof Comment);
-            if (findingComments) {
-                commentsAtEnd++;
-            }
-        }
-        for (int i = 0; i < commentsAtEnd; i++) {
-            Comment c = (Comment) everything.get(everything.size() - commentsAtEnd + i);
-            CsmComment.process(c, printer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

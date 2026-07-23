@@ -18,13 +18,11 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typesolvers;
 
 import static com.github.javaparser.ParseStart.COMPILATION_UNIT;
 import static com.github.javaparser.ParserConfiguration.LanguageLevel.BLEEDING_EDGE;
 import static com.github.javaparser.Providers.provider;
-
 import com.github.javaparser.JavaParser;
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.ast.CompilationUnit;
@@ -58,14 +56,19 @@ import java.util.stream.Stream;
 public class JavaParserTypeSolver implements TypeSolver {
 
     private final Path srcDir;
+
     private final JavaParser javaParser;
 
     private TypeSolver parent;
 
     private final Cache<Path, Optional<CompilationUnit>> parsedFiles;
+
     private final Cache<Path, List<CompilationUnit>> parsedDirectories;
+
     private final Cache<String, SymbolReference<ResolvedReferenceTypeDeclaration>> foundTypes;
+
     private final HashMap<String, List<String>> modulesToExportedPackages;
+
     private static final int CACHE_SIZE_UNSET = -1;
 
     public JavaParserTypeSolver(File srcDir) {
@@ -122,18 +125,12 @@ public class JavaParserTypeSolver implements TypeSolver {
 
     private void populateModuleInfoCache(Path srcDir) {
         try (Stream<Path> files = Files.walk(srcDir)) {
-            List<ModuleDeclaration> modules = files.filter(path -> path.endsWith("module-info.java"))
-                    .map(this::parse)
-                    .filter(cu -> cu.isPresent() && cu.get().getModule().isPresent())
-                    .map(cu -> cu.get().getModule().get())
-                    .collect(Collectors.toList());
-
+            List<ModuleDeclaration> modules = files.filter(path -> path.endsWith("module-info.java")).map(this::parse).filter(cu -> cu.isPresent() && cu.get().getModule().isPresent()).map(cu -> cu.get().getModule().get()).collect(Collectors.toList());
             for (ModuleDeclaration module : modules) {
                 ArrayList<String> exportedPackages = new ArrayList<>();
                 for (ModuleDirective directive : module.getDirectives()) {
                     if (directive.isModuleExportsDirective()) {
-                        exportedPackages.add(
-                                directive.asModuleExportsDirective().getNameAsString());
+                        exportedPackages.add(directive.asModuleExportsDirective().getNameAsString());
                     }
                 }
                 modulesToExportedPackages.put(module.getNameAsString(), exportedPackages);
@@ -153,22 +150,15 @@ public class JavaParserTypeSolver implements TypeSolver {
      * @param parsedDirectoriesCache    The cache to store the list of {@link CompilationUnit} in a given directory.
      * @param foundTypesCache           The cache that associated a qualified name to its {@link SymbolReference}.
      */
-    public JavaParserTypeSolver(
-            Path srcDir,
-            JavaParser javaParser,
-            Cache<Path, Optional<CompilationUnit>> parsedFilesCache,
-            Cache<Path, List<CompilationUnit>> parsedDirectoriesCache,
-            Cache<String, SymbolReference<ResolvedReferenceTypeDeclaration>> foundTypesCache) {
+    public JavaParserTypeSolver(Path srcDir, JavaParser javaParser, Cache<Path, Optional<CompilationUnit>> parsedFilesCache, Cache<Path, List<CompilationUnit>> parsedDirectoriesCache, Cache<String, SymbolReference<ResolvedReferenceTypeDeclaration>> foundTypesCache) {
         Objects.requireNonNull(srcDir, "The srcDir can't be null.");
         Objects.requireNonNull(javaParser, "The javaParser can't be null.");
         Objects.requireNonNull(parsedFilesCache, "The parsedFilesCache can't be null.");
         Objects.requireNonNull(parsedDirectoriesCache, "The parsedDirectoriesCache can't be null.");
         Objects.requireNonNull(foundTypesCache, "The foundTypesCache can't be null.");
-
         if (!Files.exists(srcDir) || !Files.isDirectory(srcDir)) {
             throw new IllegalStateException("SrcDir does not exist or is not a directory: " + srcDir);
         }
-
         this.srcDir = srcDir;
         this.javaParser = javaParser;
         this.parsedFiles = parsedFilesCache;
@@ -180,24 +170,17 @@ public class JavaParserTypeSolver implements TypeSolver {
 
     @Override
     public String toString() {
-        return "JavaParserTypeSolver{" + "srcDir=" + srcDir + ", parent=" + parent + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeSolver getParent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setParent(TypeSolver parent) {
-        Objects.requireNonNull(parent);
-        if (this.parent != null) {
-            throw new IllegalStateException("This TypeSolver already has a parent.");
-        }
-        if (parent == this) {
-            throw new IllegalStateException("The parent of this TypeSolver cannot be itself.");
-        }
-        this.parent = parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<CompilationUnit> parse(Path srcFile) {
@@ -207,23 +190,14 @@ public class JavaParserTypeSolver implements TypeSolver {
             if (cachedParsedFile.isPresent()) {
                 return cachedParsedFile.get();
             }
-
             // Otherwise load it
             if (!Files.exists(srcFile) || !Files.isRegularFile(srcFile)) {
                 parsedFiles.put(srcFile.toAbsolutePath(), Optional.empty());
                 return Optional.empty();
             }
-
             // JavaParser only allow one parse at time.
             synchronized (javaParser) {
-                Optional<CompilationUnit> compilationUnit = javaParser
-                        .parse(
-                                COMPILATION_UNIT,
-                                provider(
-                                        srcFile,
-                                        javaParser.getParserConfiguration().getCharacterEncoding()))
-                        .getResult()
-                        .map(cu -> cu.setStorage(srcFile));
+                Optional<CompilationUnit> compilationUnit = javaParser.parse(COMPILATION_UNIT, provider(srcFile, javaParser.getParserConfiguration().getCharacterEncoding())).getResult().map(cu -> cu.setStorage(srcFile));
                 parsedFiles.put(srcFile.toAbsolutePath(), compilationUnit);
                 return compilationUnit;
             }
@@ -250,7 +224,6 @@ public class JavaParserTypeSolver implements TypeSolver {
             if (cachedValue.isPresent()) {
                 return cachedValue.get();
             }
-
             // If not cached, we need to load it
             List<CompilationUnit> units = new ArrayList<>();
             if (Files.exists(srcDirectory)) {
@@ -267,34 +240,23 @@ public class JavaParserTypeSolver implements TypeSolver {
             parsedDirectories.put(srcDirectory.toAbsolutePath(), units);
             return units;
         } catch (IOException e) {
-            throw new RuntimeException(
-                    "Unable to parse directory due to an exception. Directory:" + srcDirectory.toAbsolutePath(), e);
+            throw new RuntimeException("Unable to parse directory due to an exception. Directory:" + srcDirectory.toAbsolutePath(), e);
         }
     }
 
     @Override
     public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveType(String name) {
-        Optional<SymbolReference<ResolvedReferenceTypeDeclaration>> cachedValue = foundTypes.get(name);
-        if (cachedValue.isPresent()) {
-            return cachedValue.get();
-        }
-
-        // Otherwise load it
-        SymbolReference<ResolvedReferenceTypeDeclaration> result = tryToSolveTypeUncached(name);
-        foundTypes.put(name, result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeUncached(String name) {
         String[] nameElements = name.split("\\.");
-
         for (int i = nameElements.length; i > 0; i--) {
             StringBuilder filePath = new StringBuilder(srcDir.toAbsolutePath().toString());
             for (int j = 0; j < i; j++) {
                 filePath.append(File.separator).append(nameElements[j]);
             }
             filePath.append(".java");
-
             StringBuilder typeName = new StringBuilder();
             for (int j = i - 1; j < nameElements.length; j++) {
                 if (j != i - 1) {
@@ -302,55 +264,38 @@ public class JavaParserTypeSolver implements TypeSolver {
                 }
                 typeName.append(nameElements[j]);
             }
-
             String dirToParse = null;
             // As an optimization we first try to look in the canonical position where we expect to find the file
             if (FileUtils.isValidPath(filePath.toString())) {
                 Path srcFile = Paths.get(filePath.toString());
                 Optional<CompilationUnit> compilationUnit = parse(srcFile);
                 if (compilationUnit.isPresent()) {
-                    Optional<com.github.javaparser.ast.body.TypeDeclaration<?>> astTypeDeclaration =
-                            Navigator.findType(compilationUnit.get(), typeName.toString());
+                    Optional<com.github.javaparser.ast.body.TypeDeclaration<?>> astTypeDeclaration = Navigator.findType(compilationUnit.get(), typeName.toString());
                     if (astTypeDeclaration.isPresent()) {
-                        return SymbolReference.solved(
-                                JavaParserFacade.get(this).getTypeDeclaration(astTypeDeclaration.get()));
+                        return SymbolReference.solved(JavaParserFacade.get(this).getTypeDeclaration(astTypeDeclaration.get()));
                     }
                 }
                 dirToParse = srcFile.getParent().normalize().toString();
             } else {
                 dirToParse = FileUtils.getParentPath(filePath.toString());
             }
-
             // If this is not possible we parse all files
             // We try just in the same package, for classes defined in a file not named as the class itself
             if (FileUtils.isValidPath(dirToParse)) {
                 List<CompilationUnit> compilationUnits = parseDirectory(Paths.get(dirToParse));
                 for (CompilationUnit compilationUnit : compilationUnits) {
-                    Optional<com.github.javaparser.ast.body.TypeDeclaration<?>> astTypeDeclaration =
-                            Navigator.findType(compilationUnit, typeName.toString());
+                    Optional<com.github.javaparser.ast.body.TypeDeclaration<?>> astTypeDeclaration = Navigator.findType(compilationUnit, typeName.toString());
                     if (astTypeDeclaration.isPresent()) {
-                        return SymbolReference.solved(
-                                JavaParserFacade.get(this).getTypeDeclaration(astTypeDeclaration.get()));
+                        return SymbolReference.solved(JavaParserFacade.get(this).getTypeDeclaration(astTypeDeclaration.get()));
                     }
                 }
             }
         }
-
         return SymbolReference.unsolved();
     }
 
     @Override
-    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(
-            String qualifiedModuleName, String simpleTypeName) {
-        if (modulesToExportedPackages.containsKey(qualifiedModuleName)) {
-            for (String packageCandidate : modulesToExportedPackages.get(qualifiedModuleName)) {
-                SymbolReference<ResolvedReferenceTypeDeclaration> maybeType =
-                        tryToSolveType(packageCandidate + "." + simpleTypeName);
-                if (maybeType.isSolved()) {
-                    return maybeType;
-                }
-            }
-        }
-        return SymbolReference.unsolved();
+    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(String qualifiedModuleName, String simpleTypeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

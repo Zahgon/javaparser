@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.comments;
 
 import static com.github.javaparser.StaticJavaParser.parseJavadoc;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -62,63 +61,63 @@ public class TraditionalJavadocComment extends JavadocComment {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Javadoc parse() {
-        return parseJavadoc(getContent(), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TraditionalJavadocComment clone() {
-        return (TraditionalJavadocComment) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public TraditionalJavadocCommentMetaModel getMetaModel() {
-        return JavaParserMetaModel.traditionalJavadocCommentMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTraditionalJavadocComment() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TraditionalJavadocComment asTraditionalJavadocComment() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTraditionalJavadocComment(Consumer<TraditionalJavadocComment> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TraditionalJavadocComment> toTraditionalJavadocComment() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHeader() {
-        return "/**";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFooter() {
-        return "*/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

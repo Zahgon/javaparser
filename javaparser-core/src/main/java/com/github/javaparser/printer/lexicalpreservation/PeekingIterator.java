@@ -56,23 +56,8 @@ public class PeekingIterator<E> implements ListIterator<E>, LookaheadIterator<E>
      */
     private E slot;
 
-    /**
-     * Decorates the specified iterator to support one-element lookahead.
-     * <p>
-     * If the iterator is already a {@link PeekingIterator} it is returned directly.
-     *
-     * @param <E>  the element type
-     * @param iterator  the iterator to decorate
-     * @return a new peeking iterator
-     * @throws NullPointerException if the iterator is null
-     */
     public <E> PeekingIterator<E> peekingIterator(final ListIterator<E> iterator) {
-        Objects.requireNonNull(iterator, "iterator");
-        if (iterator instanceof PeekingIterator<?>) {
-            final PeekingIterator<E> it = (PeekingIterator<E>) iterator;
-            return it;
-        }
-        return new PeekingIterator<>(iterator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,85 +94,42 @@ public class PeekingIterator<E> implements ListIterator<E>, LookaheadIterator<E>
 
     @Override
     public boolean hasNext() {
-        if (exhausted) {
-            return false;
-        }
-        return slotFilled || iterator.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the next element in iteration without advancing the underlying iterator.
-     * If the iterator is already exhausted, null will be returned.
-     * <p>
-     * Note: this method does not throw a {@link NoSuchElementException} if the iterator
-     * is already exhausted. If you want such a behavior, use {@link #element()} instead.
-     * <p>
-     * The rationale behind this is to follow the {@link java.util.Queue} interface
-     * which uses the same terminology.
-     *
-     * @return the next element from the iterator
-     */
     @Override
     public E peek() {
-        fill();
-        return exhausted ? null : slot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the next element in iteration without advancing the underlying iterator.
-     * If the iterator is already exhausted, null will be returned.
-     *
-     * @return the next element from the iterator
-     * @throws NoSuchElementException if the iterator is already exhausted according to {@link #hasNext()}
-     */
     @Override
     public E element() {
-        fill();
-        if (exhausted) {
-            throw new NoSuchElementException();
-        }
-        return slot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public E next() {
-        if (!hasNext()) {
-            throw new NoSuchElementException();
-        }
-        final E x = slotFilled ? slot : iterator.next();
-        // reset the lookahead slot
-        slot = null;
-        slotFilled = false;
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * @throws IllegalStateException if {@link #peek()} or {@link #element()} has been called
-     *   prior to the call to {@link #remove()}
-     */
     @Override
     public void remove() {
-        if (slotFilled) {
-            throw new IllegalStateException("peek() or element() called before remove()");
-        }
-        iterator.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasPrevious() {
-        return iterator.hasPrevious();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public E previous() {
-        return iterator.previous();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int nextIndex() {
-        return iterator.nextIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -196,28 +138,21 @@ public class PeekingIterator<E> implements ListIterator<E>, LookaheadIterator<E>
      * Returns -1 if the listiterator is at the beginning of the list.
      */
     public int currentIndex() {
-        if (!hasPrevious()) return previousIndex();
-        return nextIndex() - 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int previousIndex() {
-        return iterator.previousIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(E e) {
-        if (slotFilled) {
-            throw new IllegalStateException("peek() or element() called before set()");
-        }
-        iterator.set(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(E e) {
-        if (slotFilled) {
-            throw new IllegalStateException("peek() or element() called before add()");
-        }
-        iterator.add(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

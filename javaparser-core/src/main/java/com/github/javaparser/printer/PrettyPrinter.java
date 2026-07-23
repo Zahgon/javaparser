@@ -47,9 +47,7 @@ public class PrettyPrinter implements ConfigurablePrinter {
         this(configuration, PrettyPrintVisitor::new);
     }
 
-    public PrettyPrinter(
-            PrettyPrinterConfiguration configuration,
-            Function<PrettyPrinterConfiguration, VoidVisitor<Void>> visitorFactory) {
+    public PrettyPrinter(PrettyPrinterConfiguration configuration, Function<PrettyPrinterConfiguration, VoidVisitor<Void>> visitorFactory) {
         this.configuration = configuration;
         this.visitorFactory = visitorFactory;
     }
@@ -58,24 +56,18 @@ public class PrettyPrinter implements ConfigurablePrinter {
      * Returns the PrettyPrinter configuration
      */
     public PrinterConfiguration getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * set or update the PrettyPrinter configuration
      */
     public Printer setConfiguration(PrinterConfiguration configuration) {
-        if (!(configuration instanceof PrettyPrinterConfiguration))
-            throw new IllegalArgumentException(
-                    "PrettyPrinter must be configured with a PrettyPrinterConfiguration class");
-        this.configuration = configuration;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String print(Node node) {
-        final VoidVisitor<Void> visitor = visitorFactory.apply((PrettyPrinterConfiguration) configuration);
-        node.accept(visitor, null);
-        return visitor.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

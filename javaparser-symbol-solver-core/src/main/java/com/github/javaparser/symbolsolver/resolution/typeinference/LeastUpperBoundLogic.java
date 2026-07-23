@@ -17,7 +17,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
@@ -43,190 +42,14 @@ public class LeastUpperBoundLogic {
     private Set<Set<ResolvedType>> lubCache = new HashSet<>();
 
     public static LeastUpperBoundLogic of() {
-        return new LeastUpperBoundLogic();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private LeastUpperBoundLogic() {}
+    private LeastUpperBoundLogic() {
+    }
 
-    /**
-     * See JLS 4.10.4. Least Upper Bound.
-     */
     public ResolvedType lub(Set<ResolvedType> types) {
-        if (types.isEmpty()) {
-            throw new IllegalArgumentException();
-        }
-
-        // If there is only one type then the lub is the type itself
-        if (types.size() == 1) {
-            return types.iterator().next();
-        }
-
-        // The direct supertypes of the null type are all reference types other than the null type itself.
-        // One way to handle this case is to remove the type null from the list of types.
-        // Provides the concret type of Lazy type if needed
-        Set<ResolvedType> resolvedTypes = types.stream()
-                .filter(type -> !(type instanceof NullType))
-                .map(type -> concreteType(type))
-                .collect(Collectors.toSet());
-
-        // reduces the set in the presence of enumeration type because members are
-        // not equal and they do not have an explicit super type.
-        // So we only keep one enumeration for all the members of an enumeration
-        filterEnumType(resolvedTypes);
-
-        // The least upper bound, or "lub", of a set of reference types is a shared supertype that is more specific
-        // than any other shared supertype (that is, no other shared supertype is a subtype of the least upper bound).
-        // This type, lub(U1, ..., Uk), is determined as follows.
-        //
-        // If k = 1, then the lub is the type itself: lub(U) = U.
-
-        if (resolvedTypes.size() == 1) {
-            return resolvedTypes.stream().findFirst().get();
-        }
-
-        // can we have primitive types?
-
-        //
-        // Otherwise:
-        //
-        // For each Ui (1 ≤ i ≤ k):
-        //
-        // Let ST(Ui) be the set of supertypes of Ui.
-
-        List<Set<ResolvedType>> supertypes = supertypes(resolvedTypes);
-
-        //
-        // Let EST(Ui), the set of erased supertypes of Ui, be:
-        //
-        // EST(Ui) = { |W| | W in ST(Ui) } where |W| is the erasure of W.
-        //
-        // The reason for computing the set of erased supertypes is to deal with situations where the set of types
-        // includes several distinct parameterizations of a generic type.
-        //
-        // For example, given List<String> and List<Object>, simply intersecting the sets ST(List<String>) = {
-        // List<String>, Collection<String>, Object } and ST(List<Object>) = { List<Object>, Collection<Object>, Object
-        // } would yield a set { Object }, and we would have lost track of the fact that the upper bound can safely be
-        // assumed to be a List.
-        //
-        // In contrast, intersecting EST(List<String>) = { List, Collection, Object } and EST(List<Object>) = { List,
-        // Collection, Object } yields { List, Collection, Object }, which will eventually enable us to produce
-        // List<?>.
-        //
-
-        List<Set<ResolvedType>> erasedSupertypes = erased(supertypes);
-
-        // Let EC, the erased candidate set for U1 ... Uk, be the intersection of all the sets EST(Ui) (1 ≤ i ≤ k).
-        //
-
-        List<ResolvedType> erasedCandidates = intersection(erasedSupertypes);
-
-        // Let MEC, the minimal erased candidate set for U1 ... Uk, be:
-        //
-        // MEC = { V | V in EC, and for all W ≠ V in EC, it is not the case that W <: V }
-        //
-        // Because we are seeking to infer more precise types, we wish to filter out any candidates that are supertypes
-        // of other candidates.
-        // This is what computing MEC accomplishes.
-        // In our running example, we had EC = { List, Collection, Object }, so MEC = { List }.
-
-        List<ResolvedType> minimalErasedCandidates = minimalCandidates(erasedCandidates);
-        if (minimalErasedCandidates.isEmpty()) {
-            return null;
-        }
-
-        // The next step is to recover type arguments for the erased types in MEC.
-        //
-        // For any element G of MEC that is a generic type:
-        //
-        // Let the "relevant" parameterizations of G, Relevant(G), be:
-        //
-        // Relevant(G) = { V | 1 ≤ i ≤ k: V in ST(Ui) and V = G<...> }
-        //
-        // In our running example, the only generic element of MEC is List, and Relevant(List) = { List<String>,
-        // List<Object> }.
-
-        Multimap<ResolvedType, ResolvedType> relevantParameterizations =
-                relevantParameterizations(minimalErasedCandidates, supertypes);
-
-        // We will now seek to find a type argument for List that contains (§4.5.1) both String and Object.
-        //
-        // This is done by means of the least containing parameterization (lcp) operation defined below.
-        // The first line defines lcp() on a set, such as Relevant(List), as an operation on a list of the elements of
-        // the set.
-        // The next line defines the operation on such lists, as a pairwise reduction on the elements of the list.
-        // The third line is the definition of lcp() on pairs of parameterized types,
-        // which in turn relies on the notion of least containing type argument (lcta).
-        // lcta() is defined for all possible cases.
-        //
-        // Let the "candidate" parameterization of G, Candidate(G), be the most specific parameterization of the
-        // generic type G that contains all the relevant parameterizations of G:
-        //
-        // Candidate(G) = lcp(Relevant(G))
-        //
-        // where lcp(), the least containing invocation, is:
-        //
-        // lcp(S) = lcp(e1, ..., en) where ei (1 ≤ i ≤ n) in S
-        //
-        // lcp(e1, ..., en) = lcp(lcp(e1, e2), e3, ..., en)
-        //
-        // lcp(G<X1, ..., Xn>, G<Y1, ..., Yn>) = G<lcta(X1, Y1), ..., lcta(Xn, Yn)>
-        //
-        // lcp(G<X1, ..., Xn>) = G<lcta(X1), ..., lcta(Xn)>
-        //
-        // and where lcta(), the least containing type argument, is: (assuming U and V are types)
-        //
-        // lcta(U, V) = U if U = V, otherwise ? extends lub(U, V)
-        //
-        // lcta(U, ? extends V) = ? extends lub(U, V)
-        //
-        // lcta(U, ? super V) = ? super glb(U, V)
-        //
-        // lcta(? extends U, ? extends V) = ? extends lub(U, V)
-        //
-        // lcta(? extends U, ? super V) = U if U = V, otherwise ?
-        //
-        // lcta(? super U, ? super V) = ? super glb(U, V)
-        //
-        // lcta(U) = ? if U's upper bound is Object, otherwise ? extends lub(U,Object)
-        //
-        // and where glb() is as defined in §5.1.10.
-        //
-        // Let lub(U1 ... Uk) be:
-        //
-        // Best(W1) & ... & Best(Wr)
-        //
-        // where Wi (1 ≤ i ≤ r) are the elements of MEC, the minimal erased candidate set of U1 ... Uk;
-        //
-        // and where, if any of these elements are generic, we use the candidate parameterization (so as to recover
-        // type arguments):
-        //
-        // Best(X) = Candidate(X) if X is generic; X otherwise.
-        //
-        // Strictly speaking, this lub() function only approximates a least upper bound.
-        // Formally, there may exist some other type T such that all of U1 ... Uk are subtypes of T and T is a subtype
-        // of lub(U1, ..., Uk).
-        // However, a compiler for the Java programming language must implement lub() as specified above.
-        //
-
-        ResolvedType erasedBest = best(minimalErasedCandidates);
-
-        // It is possible that the lub() function yields an infinite type.
-        // This is permissible, and a compiler for the Java programming language must recognize such situations and
-        // represent them appropriately using cyclic data structures.
-        //
-        // The possibility of an infinite type stems from the recursive calls to lub().
-        // Readers familiar with recursive types should note that an infinite type is not the same as a recursive type.
-        Collection<ResolvedType> erasedTypeParameterizations = relevantParameterizations.get(erasedBest);
-        if (erasedTypeParameterizations != null && !erasedTypeParameterizations.contains(erasedBest)) {
-            Set<ResolvedType> searchedTypes = new HashSet<>(resolvedTypes);
-            // if we already encountered these types in LUB calculation,
-            // we interrupt calculation and use the erasure of the parameterized type instead
-            if (!lubCache.contains(searchedTypes)) {
-                lubCache.add(searchedTypes);
-                return leastContainingParameterization(new ArrayList<>(erasedTypeParameterizations));
-            }
-        }
-        return erasedBest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -240,8 +63,7 @@ public class LeastUpperBoundLogic {
      * Check the type declaration if it is an enum
      */
     private boolean isEnum(ResolvedType type) {
-        return type.isReferenceType()
-                && type.asReferenceType().getTypeDeclaration().get().isEnum();
+        return type.isReferenceType() && type.asReferenceType().getTypeDeclaration().get().isEnum();
     }
 
     /*
@@ -253,11 +75,7 @@ public class LeastUpperBoundLogic {
         for (ResolvedType type : resolvedTypes) {
             if (isEnum(type)) {
                 // enum qualified name i.e. java.math.RoundingMode
-                String qn = type.asReferenceType()
-                        .getTypeDeclaration()
-                        .get()
-                        .asEnum()
-                        .getQualifiedName();
+                String qn = type.asReferenceType().getTypeDeclaration().get().asEnum().getQualifiedName();
                 // Save the first occurrence and mark the others so they can be deleted
                 ResolvedType returnedType = enumTypes.putIfAbsent(qn, type);
                 if (returnedType != null) {
@@ -269,14 +87,13 @@ public class LeastUpperBoundLogic {
     }
 
     private List<Set<ResolvedType>> supertypes(Set<ResolvedType> types) {
-        return types.stream()
-                .map(type -> supertypes(type).stream().collect(Collectors.toCollection(LinkedHashSet::new)))
-                .collect(Collectors.toList());
+        return types.stream().map(type -> supertypes(type).stream().collect(Collectors.toCollection(LinkedHashSet::new))).collect(Collectors.toList());
     }
 
     private Set<ResolvedType> supertypes(ResolvedType type) {
         // How to deal with other types like for example type variable?
-        if (type.isTypeVariable()) return supertypes(type.asTypeVariable().erasure());
+        if (type.isTypeVariable())
+            return supertypes(type.asTypeVariable().erasure());
         return type.isReferenceType() ? supertypes(type.asReferenceType()) : new LinkedHashSet<>();
     }
 
@@ -288,10 +105,7 @@ public class LeastUpperBoundLogic {
     }
 
     private List<Set<ResolvedType>> erased(List<Set<ResolvedType>> typeSets) {
-        return typeSets.stream()
-                .map(set ->
-                        set.stream().map(ResolvedType::erasure).collect(Collectors.toCollection(LinkedHashSet::new)))
-                .collect(Collectors.toList());
+        return typeSets.stream().map(set -> set.stream().map(ResolvedType::erasure).collect(Collectors.toCollection(LinkedHashSet::new))).collect(Collectors.toList());
     }
 
     private List<ResolvedType> intersection(List<Set<ResolvedType>> supertypes) {
@@ -327,8 +141,7 @@ public class LeastUpperBoundLogic {
      * @param supertypes
      * @return the set of known parameterizations for each generic type G of MEC
      */
-    private Multimap<ResolvedType, ResolvedType> relevantParameterizations(
-            List<ResolvedType> minimalErasedCandidates, List<Set<ResolvedType>> supertypes) {
+    private Multimap<ResolvedType, ResolvedType> relevantParameterizations(List<ResolvedType> minimalErasedCandidates, List<Set<ResolvedType>> supertypes) {
         Multimap<ResolvedType, ResolvedType> result = Multimaps.newSetMultimap(new HashMap<>(), LinkedHashSet::new);
         for (Set<ResolvedType> supertypesSet : supertypes) {
             for (ResolvedType supertype : supertypesSet) {
@@ -345,10 +158,8 @@ public class LeastUpperBoundLogic {
         Collections.sort(minimalCandidates, (t1, t2) -> {
             // Sort minimal candidates by name with classes before interfaces, to guarantee always the same type is
             // returned when approximated.
-            ResolvedReferenceTypeDeclaration t1Symbol =
-                    t1.asReferenceType().getTypeDeclaration().get();
-            ResolvedReferenceTypeDeclaration t2Symbol =
-                    t2.asReferenceType().getTypeDeclaration().get();
+            ResolvedReferenceTypeDeclaration t1Symbol = t1.asReferenceType().getTypeDeclaration().get();
+            ResolvedReferenceTypeDeclaration t2Symbol = t2.asReferenceType().getTypeDeclaration().get();
             if (t1Symbol.isInterface() && t2Symbol.isInterface()) {
                 return t1Symbol.getQualifiedName().compareTo(t2Symbol.getQualifiedName());
             }
@@ -378,10 +189,8 @@ public class LeastUpperBoundLogic {
         ResolvedType type1 = types.get(0);
         ResolvedType type2 = types.get(1);
         ResolvedType reduction = leastContainingTypeArgument(type1, type2);
-
         List<ResolvedType> reducedList = Lists.newArrayList(reduction);
         reducedList.addAll(types.subList(2, types.size()));
-
         return leastContainingParameterization(reducedList);
     }
 
@@ -390,10 +199,8 @@ public class LeastUpperBoundLogic {
      * lcp(G<X1, ..., Xn>) = G<lcta(X1), ..., lcta(Xn)>
      */
     private ResolvedType leastContainingTypeArgument(ResolvedType type1, ResolvedType type2) {
-
         TypeSubstitution substitution1 = substitution(type1.asReferenceType().getTypeParametersMap());
         TypeSubstitution substitution2 = substitution(type2.asReferenceType().getTypeParametersMap());
-
         TypeSubstitution typeSubstitution = TypeSubstitution.empty();
         for (ResolvedTypeParameterDeclaration typeDecl : substitution1.typeParameterDeclarations()) {
             ResolvedType subs1 = substitution1.substitutedType(typeDecl);
@@ -403,7 +210,6 @@ public class LeastUpperBoundLogic {
             ResolvedType newType = lcta(subs1, subs2);
             typeSubstitution.withPair(typeDecl, newType);
         }
-
         return typeSubstitution.isEmpty() ? lcta(type1, type2) : substituteType(type1, typeSubstitution);
     }
 
@@ -435,12 +241,13 @@ public class LeastUpperBoundLogic {
     static class TypeSubstitution {
 
         private List<ResolvedTypeParameterDeclaration> typeParameterDeclarations;
+
         private List<ResolvedType> types;
 
         private static final TypeSubstitution EMPTY = new TypeSubstitution();
 
         public static TypeSubstitution empty() {
-            return new TypeSubstitution();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private TypeSubstitution() {
@@ -449,21 +256,19 @@ public class LeastUpperBoundLogic {
         }
 
         public boolean isEmpty() {
-            return this == EMPTY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void withPair(ResolvedTypeParameterDeclaration typeParameterDeclaration, ResolvedType type) {
-            this.typeParameterDeclarations.add(typeParameterDeclaration);
-            this.types.add(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<ResolvedTypeParameterDeclaration> typeParameterDeclarations() {
-            return typeParameterDeclarations;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ResolvedType substitutedType(ResolvedTypeParameterDeclaration typeDecl) {
-            int index = typeParameterDeclarations.indexOf(typeDecl);
-            return index > -1 ? types.get(index) : typeDecl.object();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -487,7 +292,6 @@ public class LeastUpperBoundLogic {
     private ResolvedType lcta(ResolvedType type1, ResolvedType type2) {
         boolean isWildcard1 = type1.isWildcard();
         boolean isWildcard2 = type2.isWildcard();
-
         ResolvedType result;
         if (type1.equals(type2)) {
             // lcta(U, V) = U if U = V
@@ -541,16 +345,14 @@ public class LeastUpperBoundLogic {
     }
 
     // Replace all type parameters in generic types with their bounds or Object if the type parameters are unbounded.
-
     /*
      * Returns the corresponding wildcard type or Object if we want to build a wildcard type like {@code ? extends
      * Object}
      */
     private ResolvedType bound(ResolvedType type, BoundType boundType) {
-        if (type != null && type.isReferenceType() && type.asReferenceType().isJavaLangObject()) return type;
-        return boundType.equals(BoundType.EXTENDS)
-                ? ResolvedWildcard.extendsBound(type)
-                : ResolvedWildcard.superBound(type);
+        if (type != null && type.isReferenceType() && type.asReferenceType().isJavaLangObject())
+            return type;
+        return boundType.equals(BoundType.EXTENDS) ? ResolvedWildcard.extendsBound(type) : ResolvedWildcard.superBound(type);
     }
 
     private Set<ResolvedType> toSet(ResolvedType... resolvedTypes) {

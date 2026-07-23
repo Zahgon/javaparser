@@ -34,6 +34,7 @@ import java.util.Optional;
  */
 @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
 public enum ObservableProperty {
+
     ANNOTATIONS(Type.MULTIPLE_REFERENCE),
     ANONYMOUS_CLASS_BODY(Type.MULTIPLE_REFERENCE),
     ARGUMENTS(Type.MULTIPLE_REFERENCE),
@@ -140,10 +141,8 @@ public enum ObservableProperty {
     COMMENTED_NODE;
 
     enum Type {
-        SINGLE_ATTRIBUTE(false, false),
-        SINGLE_REFERENCE(false, true),
-        MULTIPLE_ATTRIBUTE(true, false),
-        MULTIPLE_REFERENCE(true, true);
+
+        SINGLE_ATTRIBUTE(false, false), SINGLE_REFERENCE(false, true), MULTIPLE_ATTRIBUTE(true, false), MULTIPLE_REFERENCE(true, true);
 
         private boolean multiple;
 
@@ -160,13 +159,7 @@ public enum ObservableProperty {
     private boolean derived;
 
     public static ObservableProperty fromCamelCaseName(String camelCaseName) {
-        Optional<ObservableProperty> observableProperty = Arrays.stream(values())
-                .filter(v -> v.camelCaseName().equals(camelCaseName))
-                .findFirst();
-        if (observableProperty.isPresent()) {
-            return observableProperty.get();
-        }
-        throw new IllegalArgumentException("No property found with the given camel case name: " + camelCaseName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ObservableProperty(Type type) {
@@ -184,48 +177,31 @@ public enum ObservableProperty {
     }
 
     public boolean isDerived() {
-        return derived;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAboutNodes() {
-        return type.node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAboutValues() {
-        return !isAboutNodes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMultiple() {
-        return type.multiple;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSingle() {
-        return !isMultiple();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String camelCaseName() {
-        return Utils.screamingToCamelCase(name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Node getValueAsSingleReference(Node node) {
-        Object rawValue = getRawValue(node);
-        try {
-            if (rawValue instanceof Node) {
-                return (Node) rawValue;
-            }
-            if (rawValue instanceof Optional) {
-                Optional<Node> opt = (Optional<Node>) rawValue;
-                if (opt.isPresent()) {
-                    return opt.get();
-                }
-                return null;
-            }
-            throw new RuntimeException(String.format(
-                    "Property %s returned %s (%s)",
-                    this.name(), rawValue.toString(), rawValue.getClass().getCanonicalName()));
-        } catch (ClassCastException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasMethod(Node node, String name) {
@@ -238,74 +214,34 @@ public enum ObservableProperty {
     }
 
     public NodeList<? extends Node> getValueAsMultipleReference(Node node) {
-        Object rawValue = getRawValue(node);
-        try {
-            if (rawValue == null) {
-                return null;
-            }
-            if (rawValue instanceof NodeList) {
-                return (NodeList) rawValue;
-            }
-            Optional<NodeList> opt = (Optional<NodeList>) rawValue;
-            if (opt.isPresent()) {
-                return opt.get();
-            }
-            return null;
-        } catch (ClassCastException e) {
-            throw new RuntimeException(
-                    "Unable to get list value for " + this.name() + " from " + node + " (class: "
-                            + node.getClass().getSimpleName() + ")",
-                    e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<?> getValueAsCollection(Node node) {
-        Object rawValue = getRawValue(node);
-        try {
-            return (Collection) rawValue;
-        } catch (ClassCastException e) {
-            throw new RuntimeException(
-                    "Unable to get list value for " + this.name() + " from " + node + " (class: "
-                            + node.getClass().getSimpleName() + ")",
-                    e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValueAsStringAttribute(Node node) {
-        return (String) getRawValue(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getValueAsBooleanAttribute(Node node) {
-        return (Boolean) getRawValue(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getRawValue(Node node) {
-        String getterName = "get" + Utils.capitalize(camelCaseName());
-        if (!hasMethod(node, getterName)) {
-            getterName = "is" + Utils.capitalize(camelCaseName());
-            if (!hasMethod(node, getterName)) {
-                getterName = "has" + Utils.capitalize(camelCaseName());
-            }
-        }
-        try {
-            return node.getClass().getMethod(getterName).invoke(node);
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-            throw new RuntimeException(
-                    "Unable to get value for " + this.name() + " from " + node + " ("
-                            + node.getClass().getSimpleName() + ")",
-                    e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNull(Node node) {
-        return null == getRawValue(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNullOrNotPresent(Node node) {
-        return Utils.valueIsNullOrEmptyStringOrOptional(getRawValue(node));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNullOrEmpty(Node node) {
-        return Utils.valueIsNullOrEmpty(getRawValue(node));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

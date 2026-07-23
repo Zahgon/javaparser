@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import com.github.javaparser.resolution.MethodUsage;
@@ -38,24 +37,20 @@ import java.util.List;
  * @author Federico Tomassetti
  */
 public class MethodType {
+
     private List<ResolvedTypeParameterDeclaration> typeParameters;
+
     private List<ResolvedType> formalArgumentTypes;
+
     private ResolvedType returnType;
+
     private List<ResolvedType> exceptionTypes;
 
     public static MethodType fromMethodUsage(MethodUsage methodUsage) {
-        return new MethodType(
-                methodUsage.getDeclaration().getTypeParameters(),
-                methodUsage.getParamTypes(),
-                methodUsage.returnType(),
-                methodUsage.exceptionTypes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public MethodType(
-            List<ResolvedTypeParameterDeclaration> typeParameters,
-            List<ResolvedType> formalArgumentTypes,
-            ResolvedType returnType,
-            List<ResolvedType> exceptionTypes) {
+    public MethodType(List<ResolvedTypeParameterDeclaration> typeParameters, List<ResolvedType> formalArgumentTypes, ResolvedType returnType, List<ResolvedType> exceptionTypes) {
         this.typeParameters = typeParameters;
         this.formalArgumentTypes = formalArgumentTypes;
         this.returnType = returnType;
@@ -63,18 +58,18 @@ public class MethodType {
     }
 
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return typeParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolvedType> getFormalArgumentTypes() {
-        return formalArgumentTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getReturnType() {
-        return returnType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolvedType> getExceptionTypes() {
-        return exceptionTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

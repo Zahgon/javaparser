@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -33,7 +32,9 @@ import com.github.javaparser.resolution.types.ResolvedType;
 public class ReflectionPatternDeclaration implements ResolvedTypePatternDeclaration {
 
     private Class<?> type;
+
     private TypeSolver typeSolver;
+
     private String name;
 
     /**
@@ -49,36 +50,36 @@ public class ReflectionPatternDeclaration implements ResolvedTypePatternDeclarat
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasName() {
-        return name != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypePattern() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getType() {
-        return ReflectionFactory.typeUsageFor(type, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

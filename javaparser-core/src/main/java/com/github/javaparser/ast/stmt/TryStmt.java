@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.stmt;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -113,11 +112,7 @@ public class TryStmt extends Statement {
     }
 
     @AllFieldsConstructor
-    public TryStmt(
-            NodeList<Expression> resources,
-            final BlockStmt tryBlock,
-            final NodeList<CatchClause> catchClauses,
-            final BlockStmt finallyBlock) {
+    public TryStmt(NodeList<Expression> resources, final BlockStmt tryBlock, final NodeList<CatchClause> catchClauses, final BlockStmt finallyBlock) {
         this(null, resources, tryBlock, catchClauses, finallyBlock);
     }
 
@@ -125,12 +120,7 @@ public class TryStmt extends Statement {
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public TryStmt(
-            TokenRange tokenRange,
-            NodeList<Expression> resources,
-            BlockStmt tryBlock,
-            NodeList<CatchClause> catchClauses,
-            BlockStmt finallyBlock) {
+    public TryStmt(TokenRange tokenRange, NodeList<Expression> resources, BlockStmt tryBlock, NodeList<CatchClause> catchClauses, BlockStmt finallyBlock) {
         super(tokenRange);
         setResources(resources);
         setTryBlock(tryBlock);
@@ -142,182 +132,105 @@ public class TryStmt extends Statement {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<CatchClause> getCatchClauses() {
-        return catchClauses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<BlockStmt> getFinallyBlock() {
-        return Optional.ofNullable(finallyBlock);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public BlockStmt getTryBlock() {
-        return tryBlock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Expression> getResources() {
-        return resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public TryStmt setCatchClauses(final NodeList<CatchClause> catchClauses) {
-        assertNotNull(catchClauses);
-        if (catchClauses == this.catchClauses) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.CATCH_CLAUSES, this.catchClauses, catchClauses);
-        if (this.catchClauses != null) this.catchClauses.setParentNode(null);
-        this.catchClauses = catchClauses;
-        setAsParentNodeOf(catchClauses);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public TryStmt setFinallyBlock(final BlockStmt finallyBlock) {
-        if (finallyBlock == this.finallyBlock) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.FINALLY_BLOCK, this.finallyBlock, finallyBlock);
-        if (this.finallyBlock != null) this.finallyBlock.setParentNode(null);
-        this.finallyBlock = finallyBlock;
-        setAsParentNodeOf(finallyBlock);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public TryStmt setTryBlock(final BlockStmt tryBlock) {
-        assertNotNull(tryBlock);
-        if (tryBlock == this.tryBlock) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TRY_BLOCK, this.tryBlock, tryBlock);
-        if (this.tryBlock != null) this.tryBlock.setParentNode(null);
-        this.tryBlock = tryBlock;
-        setAsParentNodeOf(tryBlock);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public TryStmt setResources(final NodeList<Expression> resources) {
-        assertNotNull(resources);
-        if (resources == this.resources) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.RESOURCES, this.resources, resources);
-        if (this.resources != null) this.resources.setParentNode(null);
-        this.resources = resources;
-        setAsParentNodeOf(resources);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < catchClauses.size(); i++) {
-            if (catchClauses.get(i) == node) {
-                catchClauses.remove(i);
-                return true;
-            }
-        }
-        if (finallyBlock != null) {
-            if (node == finallyBlock) {
-                removeFinallyBlock();
-                return true;
-            }
-        }
-        for (int i = 0; i < resources.size(); i++) {
-            if (resources.get(i) == node) {
-                resources.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public TryStmt removeFinallyBlock() {
-        return setFinallyBlock((BlockStmt) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TryStmt clone() {
-        return (TryStmt) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public TryStmtMetaModel getMetaModel() {
-        return JavaParserMetaModel.tryStmtMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < catchClauses.size(); i++) {
-            if (catchClauses.get(i) == node) {
-                catchClauses.set(i, (CatchClause) replacementNode);
-                return true;
-            }
-        }
-        if (finallyBlock != null) {
-            if (node == finallyBlock) {
-                setFinallyBlock((BlockStmt) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < resources.size(); i++) {
-            if (resources.get(i) == node) {
-                resources.set(i, (Expression) replacementNode);
-                return true;
-            }
-        }
-        if (node == tryBlock) {
-            setTryBlock((BlockStmt) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTryStmt() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TryStmt asTryStmt() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTryStmt(Consumer<TryStmt> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TryStmt> toTryStmt() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

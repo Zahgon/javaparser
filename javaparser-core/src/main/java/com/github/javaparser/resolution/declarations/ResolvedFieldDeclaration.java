@@ -39,12 +39,12 @@ public interface ResolvedFieldDeclaration extends ResolvedValueDeclaration, HasA
 
     @Override
     default boolean isField() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ResolvedFieldDeclaration asField() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

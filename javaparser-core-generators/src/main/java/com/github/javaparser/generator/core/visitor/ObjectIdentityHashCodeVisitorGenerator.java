@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.core.visitor;
 
 import com.github.javaparser.ast.CompilationUnit;
@@ -32,23 +31,13 @@ import com.github.javaparser.utils.SourceRoot;
  * Generates JavaParser's ObjectIdentityHashCodeVisitor.
  */
 public class ObjectIdentityHashCodeVisitorGenerator extends VisitorGenerator {
+
     public ObjectIdentityHashCodeVisitorGenerator(SourceRoot sourceRoot) {
-        super(
-                sourceRoot,
-                "com.github.javaparser.ast.visitor",
-                "ObjectIdentityHashCodeVisitor",
-                "Integer",
-                "Void",
-                true);
+        super(sourceRoot, "com.github.javaparser.ast.visitor", "ObjectIdentityHashCodeVisitor", "Integer", "Void", true);
     }
 
     @Override
-    protected void generateVisitMethodBody(
-            BaseNodeMetaModel node, MethodDeclaration visitMethod, CompilationUnit compilationUnit) {
-        visitMethod.getParameters().forEach(p -> p.setFinal(true));
-
-        final BlockStmt body = visitMethod.getBody().get();
-        body.getStatements().clear();
-        body.addStatement("return n.hashCode();");
+    protected void generateVisitMethodBody(BaseNodeMetaModel node, MethodDeclaration visitMethod, CompilationUnit compilationUnit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

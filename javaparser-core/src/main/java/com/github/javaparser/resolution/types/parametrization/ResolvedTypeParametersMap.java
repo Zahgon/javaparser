@@ -43,9 +43,7 @@ public class ResolvedTypeParametersMap {
             nameToDeclaration = new HashMap<>();
         }
 
-        private Builder(
-                Map<String, ResolvedType> nameToValue,
-                Map<String, ResolvedTypeParameterDeclaration> nameToDeclaration) {
+        private Builder(Map<String, ResolvedType> nameToValue, Map<String, ResolvedTypeParameterDeclaration> nameToDeclaration) {
             this.nameToValue = new HashMap<>();
             this.nameToValue.putAll(nameToValue);
             this.nameToDeclaration = new HashMap<>();
@@ -53,34 +51,27 @@ public class ResolvedTypeParametersMap {
         }
 
         public ResolvedTypeParametersMap build() {
-            return new ResolvedTypeParametersMap(nameToValue, nameToDeclaration);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder setValue(ResolvedTypeParameterDeclaration typeParameter, ResolvedType value) {
-            // TODO: we shouldn't just silently overwrite existing types!
-            String qualifiedName = typeParameter.getQualifiedName();
-            nameToValue.put(qualifiedName, value);
-            nameToDeclaration.put(qualifiedName, typeParameter);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof ResolvedTypeParametersMap)) return false;
-        ResolvedTypeParametersMap that = (ResolvedTypeParametersMap) o;
-        return nameToValue.equals(that.nameToValue) && nameToDeclaration.equals(that.nameToDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return nameToValue.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "TypeParametersMap{" + "nameToValue=" + nameToValue + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, ResolvedType> nameToValue;
@@ -88,11 +79,10 @@ public class ResolvedTypeParametersMap {
     private Map<String, ResolvedTypeParameterDeclaration> nameToDeclaration;
 
     public static ResolvedTypeParametersMap empty() {
-        return new Builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private ResolvedTypeParametersMap(
-            Map<String, ResolvedType> nameToValue, Map<String, ResolvedTypeParameterDeclaration> nameToDeclaration) {
+    private ResolvedTypeParametersMap(Map<String, ResolvedType> nameToValue, Map<String, ResolvedTypeParameterDeclaration> nameToDeclaration) {
         this.nameToValue = new HashMap<>();
         this.nameToValue.putAll(nameToValue);
         this.nameToDeclaration = new HashMap<>();
@@ -100,42 +90,30 @@ public class ResolvedTypeParametersMap {
     }
 
     public ResolvedType getValue(ResolvedTypeParameterDeclaration typeParameter) {
-        String qualifiedName = typeParameter.getQualifiedName();
-        if (nameToValue.containsKey(qualifiedName)) {
-            return nameToValue.get(qualifiedName);
-        }
-        return new ResolvedTypeVariable(typeParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<ResolvedType> getValueBySignature(String signature) {
-        if (nameToValue.containsKey(signature)) {
-            return Optional.of(nameToValue.get(signature));
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getNames() {
-        return new ArrayList<>(nameToValue.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolvedType> getTypes() {
-        return new ArrayList<>(nameToValue.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Builder toBuilder() {
-        return new Builder(nameToValue, nameToDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return nameToValue.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType replaceAll(ResolvedType type) {
-        Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes = new HashMap<>();
-        for (ResolvedTypeParameterDeclaration typeParameterDeclaration : this.nameToDeclaration.values()) {
-            type = type.replaceTypeVariables(
-                    typeParameterDeclaration, getValue(typeParameterDeclaration), inferredTypes);
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

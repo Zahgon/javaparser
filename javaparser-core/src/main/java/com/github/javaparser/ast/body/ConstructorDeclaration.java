@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.body;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.*;
 import com.github.javaparser.ast.expr.AnnotationExpr;
@@ -50,78 +49,28 @@ import java.util.function.Consumer;
  *
  * @author Julio Vilmar Gesser
  */
-public class ConstructorDeclaration extends CallableDeclaration<ConstructorDeclaration>
-        implements NodeWithBlockStmt<ConstructorDeclaration>,
-                NodeWithAccessModifiers<ConstructorDeclaration>,
-                NodeWithJavadoc<ConstructorDeclaration>,
-                NodeWithSimpleName<ConstructorDeclaration>,
-                NodeWithParameters<ConstructorDeclaration>,
-                NodeWithThrownExceptions<ConstructorDeclaration>,
-                NodeWithTypeParameters<ConstructorDeclaration>,
-                Resolvable<ResolvedConstructorDeclaration> {
+public class ConstructorDeclaration extends CallableDeclaration<ConstructorDeclaration> implements NodeWithBlockStmt<ConstructorDeclaration>, NodeWithAccessModifiers<ConstructorDeclaration>, NodeWithJavadoc<ConstructorDeclaration>, NodeWithSimpleName<ConstructorDeclaration>, NodeWithParameters<ConstructorDeclaration>, NodeWithThrownExceptions<ConstructorDeclaration>, NodeWithTypeParameters<ConstructorDeclaration>, Resolvable<ResolvedConstructorDeclaration> {
 
     private BlockStmt body;
 
     public ConstructorDeclaration() {
-        this(
-                null,
-                new NodeList<>(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new SimpleName(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new BlockStmt(),
-                null);
+        this(null, new NodeList<>(), new NodeList<>(), new NodeList<>(), new SimpleName(), new NodeList<>(), new NodeList<>(), new BlockStmt(), null);
     }
 
     public ConstructorDeclaration(String name) {
-        this(
-                null,
-                new NodeList<>(new Modifier()),
-                new NodeList<>(),
-                new NodeList<>(),
-                new SimpleName(name),
-                new NodeList<>(),
-                new NodeList<>(),
-                new BlockStmt(),
-                null);
+        this(null, new NodeList<>(new Modifier()), new NodeList<>(), new NodeList<>(), new SimpleName(name), new NodeList<>(), new NodeList<>(), new BlockStmt(), null);
     }
 
     public ConstructorDeclaration(NodeList<Modifier> modifiers, String name) {
-        this(
-                null,
-                modifiers,
-                new NodeList<>(),
-                new NodeList<>(),
-                new SimpleName(name),
-                new NodeList<>(),
-                new NodeList<>(),
-                new BlockStmt(),
-                null);
+        this(null, modifiers, new NodeList<>(), new NodeList<>(), new SimpleName(name), new NodeList<>(), new NodeList<>(), new BlockStmt(), null);
     }
 
-    public ConstructorDeclaration(
-            NodeList<Modifier> modifiers,
-            NodeList<AnnotationExpr> annotations,
-            NodeList<TypeParameter> typeParameters,
-            SimpleName name,
-            NodeList<Parameter> parameters,
-            NodeList<ReferenceType> thrownExceptions,
-            BlockStmt body) {
+    public ConstructorDeclaration(NodeList<Modifier> modifiers, NodeList<AnnotationExpr> annotations, NodeList<TypeParameter> typeParameters, SimpleName name, NodeList<Parameter> parameters, NodeList<ReferenceType> thrownExceptions, BlockStmt body) {
         this(null, modifiers, annotations, typeParameters, name, parameters, thrownExceptions, body, null);
     }
 
     @AllFieldsConstructor
-    public ConstructorDeclaration(
-            NodeList<Modifier> modifiers,
-            NodeList<AnnotationExpr> annotations,
-            NodeList<TypeParameter> typeParameters,
-            SimpleName name,
-            NodeList<Parameter> parameters,
-            NodeList<ReferenceType> thrownExceptions,
-            BlockStmt body,
-            ReceiverParameter receiverParameter) {
+    public ConstructorDeclaration(NodeList<Modifier> modifiers, NodeList<AnnotationExpr> annotations, NodeList<TypeParameter> typeParameters, SimpleName name, NodeList<Parameter> parameters, NodeList<ReferenceType> thrownExceptions, BlockStmt body, ReceiverParameter receiverParameter) {
         this(null, modifiers, annotations, typeParameters, name, parameters, thrownExceptions, body, receiverParameter);
     }
 
@@ -129,25 +78,8 @@ public class ConstructorDeclaration extends CallableDeclaration<ConstructorDecla
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public ConstructorDeclaration(
-            TokenRange tokenRange,
-            NodeList<Modifier> modifiers,
-            NodeList<AnnotationExpr> annotations,
-            NodeList<TypeParameter> typeParameters,
-            SimpleName name,
-            NodeList<Parameter> parameters,
-            NodeList<ReferenceType> thrownExceptions,
-            BlockStmt body,
-            ReceiverParameter receiverParameter) {
-        super(
-                tokenRange,
-                modifiers,
-                annotations,
-                typeParameters,
-                name,
-                parameters,
-                thrownExceptions,
-                receiverParameter);
+    public ConstructorDeclaration(TokenRange tokenRange, NodeList<Modifier> modifiers, NodeList<AnnotationExpr> annotations, NodeList<TypeParameter> typeParameters, SimpleName name, NodeList<Parameter> parameters, NodeList<ReferenceType> thrownExceptions, BlockStmt body, ReceiverParameter receiverParameter) {
+        super(tokenRange, modifiers, annotations, typeParameters, name, parameters, thrownExceptions, receiverParameter);
         setBody(body);
         customInitialization();
     }
@@ -155,161 +87,106 @@ public class ConstructorDeclaration extends CallableDeclaration<ConstructorDecla
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public BlockStmt getBody() {
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the body
-     *
-     * @param body the body, can not be null
-     * @return this, the ConstructorDeclaration
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ConstructorDeclaration setBody(final BlockStmt body) {
-        assertNotNull(body);
-        if (body == this.body) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.BODY, this.body, body);
-        if (this.body != null) this.body.setParentNode(null);
-        this.body = body;
-        setAsParentNodeOf(body);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConstructorDeclaration setModifiers(final NodeList<Modifier> modifiers) {
-        return super.setModifiers(modifiers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConstructorDeclaration setName(final SimpleName name) {
-        return super.setName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConstructorDeclaration setParameters(final NodeList<Parameter> parameters) {
-        return super.setParameters(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConstructorDeclaration setThrownExceptions(final NodeList<ReferenceType> thrownExceptions) {
-        return super.setThrownExceptions(thrownExceptions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConstructorDeclaration setTypeParameters(final NodeList<TypeParameter> typeParameters) {
-        return super.setTypeParameters(typeParameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The declaration returned has this schema:
-     * <p>
-     * [accessSpecifier] className ([paramType [paramName]])
-     * [throws exceptionsList]
-     */
     @Override
-    public String getDeclarationAsString(
-            boolean includingModifiers, boolean includingThrows, boolean includingParameterName) {
-        StringBuilder sb = new StringBuilder();
-        if (includingModifiers) {
-            AccessSpecifier accessSpecifier = getAccessSpecifier();
-            sb.append(accessSpecifier.asString()).append(" ");
-        }
-        sb.append(getName());
-        sb.append("(");
-        boolean firstParam = true;
-        for (Parameter param : getParameters()) {
-            if (firstParam) {
-                firstParam = false;
-            } else {
-                sb.append(", ");
-            }
-            if (includingParameterName) {
-                sb.append(param.toString(prettyPrinterNoCommentsConfiguration));
-            } else {
-                sb.append(param.getType().toString(prettyPrinterNoCommentsConfiguration));
-            }
-        }
-        sb.append(")");
-        sb.append(appendThrowsIfRequested(includingThrows));
-        return sb.toString();
+    public String getDeclarationAsString(boolean includingModifiers, boolean includingThrows, boolean includingParameterName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns the constructor descriptor
      */
     public String toDescriptor() {
-        StringBuilder sb = new StringBuilder();
-        sb.append('(');
-        for (int i = 0; i < getParameters().size(); i++) {
-            sb.append(getParameter(i).getType().toDescriptor());
-        }
-        return sb.append(")V").toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ConstructorDeclaration clone() {
-        return (ConstructorDeclaration) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ConstructorDeclarationMetaModel getMetaModel() {
-        return JavaParserMetaModel.constructorDeclarationMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == body) {
-            setBody((BlockStmt) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isConstructorDeclaration() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ConstructorDeclaration asConstructorDeclaration() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifConstructorDeclaration(Consumer<ConstructorDeclaration> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedConstructorDeclaration resolve() {
-        return getSymbolResolver().resolveDeclaration(this, ResolvedConstructorDeclaration.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ConstructorDeclaration> toConstructorDeclaration() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

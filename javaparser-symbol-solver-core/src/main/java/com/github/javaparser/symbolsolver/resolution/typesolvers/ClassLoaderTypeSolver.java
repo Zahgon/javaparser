@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typesolvers;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -38,7 +37,9 @@ import java.util.*;
 public class ClassLoaderTypeSolver implements TypeSolver {
 
     private TypeSolver parent;
+
     private ClassLoader classLoader;
+
     private HashMap<String, Set<String>> modulePackages;
 
     public ClassLoaderTypeSolver(ClassLoader classLoader) {
@@ -60,96 +61,30 @@ public class ClassLoaderTypeSolver implements TypeSolver {
     }
 
     protected void setModulePackagesFromLayers(Iterable<Object> moduleLayers) {
-        modulePackages = ModuleLayerHelper.getModulePackagesFromLayers(moduleLayers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeSolver getParent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setParent(TypeSolver parent) {
-        Objects.requireNonNull(parent);
-        if (this.parent != null) {
-            throw new IllegalStateException("This TypeSolver already has a parent.");
-        }
-        if (parent == this) {
-            throw new IllegalStateException("The parent of this TypeSolver cannot be itself.");
-        }
-        this.parent = parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean filterName(String name) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(
-            String qualifiedModuleName, String simpleTypeName) {
-        if (filterName(qualifiedModuleName)) {
-            if (classLoader == null) {
-                throw new RuntimeException(
-                        "The ClassLoaderTypeSolver has been probably loaded through the bootstrap class loader. This usage is not supported by the JavaSymbolSolver");
-            }
-            if (modulePackages.containsKey(qualifiedModuleName)) {
-                Set<String> packages = modulePackages.get(qualifiedModuleName);
-
-                for (String packageName : packages) {
-                    String className = packageName + "." + simpleTypeName;
-                    SymbolReference<ResolvedReferenceTypeDeclaration> maybeSolved = tryToSolveType(className);
-                    if (maybeSolved.isSolved()) {
-                        return maybeSolved;
-                    }
-                }
-            }
-            return SymbolReference.unsolved();
-        }
-        return SymbolReference.unsolved();
+    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(String qualifiedModuleName, String simpleTypeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveType(String name) {
-        if (filterName(name)) {
-            try {
-                // Some implementations could return null when the class was loaded through the bootstrap classloader
-                // see https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getClassLoader--
-                if (classLoader == null) {
-                    throw new RuntimeException(
-                            "The ClassLoaderTypeSolver has been probably loaded through the bootstrap class loader. This usage is not supported by the JavaSymbolSolver");
-                }
-
-                Class<?> clazz = classLoader.loadClass(name);
-                return SymbolReference.solved(ReflectionFactory.typeDeclarationFor(clazz, getRoot()));
-            } catch (NoClassDefFoundError e) {
-                // We can safely ignore this one because it is triggered when there are package names which are almost
-                // the
-                // same as class name, with the exclusion of the case.
-                // For example:
-                // java.lang.NoClassDefFoundError: com/github/javaparser/printer/ConcreteSyntaxModel
-                // (wrong name: com/github/javaparser/printer/concretesyntaxmodel)
-                // note that this exception seems to be thrown only on certain platform (mac yes, linux no)
-                return SymbolReference.unsolved();
-            } catch (ClassNotFoundException e) {
-                // it could be an inner class
-                int lastDot = name.lastIndexOf('.');
-                if (lastDot == -1) {
-                    return SymbolReference.unsolved();
-                }
-                String parentName = name.substring(0, lastDot);
-                String childName = name.substring(lastDot + 1);
-                SymbolReference<ResolvedReferenceTypeDeclaration> parent = tryToSolveType(parentName);
-                if (parent.isSolved()) {
-                    Optional<ResolvedReferenceTypeDeclaration> innerClass =
-                            parent.getCorrespondingDeclaration().internalTypes().stream()
-                                    .filter(it -> it.getName().equals(childName))
-                                    .findFirst();
-                    return innerClass.map(SymbolReference::solved).orElseGet(() -> SymbolReference.unsolved());
-                }
-                return SymbolReference.unsolved();
-            }
-        } else {
-            return SymbolReference.unsolved();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

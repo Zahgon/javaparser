@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.StaticJavaParser.parseStatement;
-
 import com.github.javaparser.JavaParser;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
@@ -38,80 +37,64 @@ public interface NodeWithStatements<N extends Node> {
     NodeList<Statement> getStatements();
 
     default Statement getStatement(int i) {
-        return getStatements().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setStatement(int i, Statement statement) {
-        getStatements().set(i, statement);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     N setStatements(final NodeList<Statement> statements);
 
     @SuppressWarnings("unchecked")
     default N addStatement(Statement statement) {
-        getStatements().add(statement);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N addStatement(int index, final Statement statement) {
-        getStatements().add(index, statement);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default N addStatement(Expression expr) {
-        return addStatement(new ExpressionStmt(expr));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * It will use {@link JavaParser#parseStatement(String)} inside, so it should end with a semicolon
-     */
     default N addStatement(String statement) {
-        return addStatement(parseStatement(statement));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default N addStatement(int index, final Expression expr) {
-        Statement stmt = new ExpressionStmt(expr);
-        return addStatement(index, stmt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <A extends Statement> A addAndGetStatement(A statement) {
-        getStatements().add(statement);
-        return statement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Statement addAndGetStatement(int index, final Statement statement) {
-        getStatements().add(index, statement);
-        return statement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ExpressionStmt addAndGetStatement(Expression expr) {
-        ExpressionStmt statement = new ExpressionStmt(expr);
-        return addAndGetStatement(statement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ExpressionStmt addAndGetStatement(String statement) {
-        return addAndGetStatement(new NameExpr(statement));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if there are no statements contained in this node.
-     */
     default boolean isEmpty() {
-        return getStatements().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N copyStatements(NodeList<Statement> nodeList) {
-        for (Statement n : nodeList) {
-            addStatement(n.clone());
-        }
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default N copyStatements(NodeWithStatements<?> other) {
-        return copyStatements(other.getStatements());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

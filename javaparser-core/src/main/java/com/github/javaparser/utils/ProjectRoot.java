@@ -53,23 +53,23 @@ public class ProjectRoot {
     }
 
     public Optional<SourceRoot> getSourceRoot(Path sourceRoot) {
-        return Optional.ofNullable(cache.get(sourceRoot));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<SourceRoot> getSourceRoots() {
-        return new ArrayList<>(cache.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSourceRoot(Path path) {
-        cache.put(path, new SourceRoot(path).setParserConfiguration(parserConfiguration));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Path getRoot() {
-        return root;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ProjectRoot at " + root + " with " + cache.values().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -75,42 +75,22 @@ public class UnicodeEscapeProcessingProvider implements Provider {
         _data = new char[bufferSize];
     }
 
-    /**
-     * The {@link LineCounter} of the input file.
-     */
     public LineCounter getInputCounter() {
-        return _inputLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The {@link LineCounter} of the output file.
-     */
     public LineCounter getOutputCounter() {
-        return _outputLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read(char[] buffer, final int offset, int len) throws IOException {
-        int pos = offset;
-        int stop = offset + len;
-        while (pos < stop) {
-            int ch = _outputLine.process(nextOutputChar());
-            if (ch < 0) {
-                if (pos == offset) {
-                    // Nothing read yet, this is the end of the stream.
-                    return EOF;
-                }
-                break;
-            }
-            _mappingBuilder.update();
-            buffer[pos++] = (char) ch;
-        }
-        return pos - offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        _input.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,19 +100,21 @@ public class UnicodeEscapeProcessingProvider implements Provider {
      */
     private int nextOutputChar() throws IOException {
         int next = nextInputChar();
-        switch (next) {
+        switch(next) {
             case EOF:
                 return EOF;
-            case BACKSLASH: {
-                if (_backslashSeen) {
+            case BACKSLASH:
+                {
+                    if (_backslashSeen) {
+                        return clearBackSlashSeen(next);
+                    }
+                    return backSlashSeen();
+                }
+            default:
+                {
+                    // An arbitrary character.
                     return clearBackSlashSeen(next);
                 }
-                return backSlashSeen();
-            }
-            default: {
-                // An arbitrary character.
-                return clearBackSlashSeen(next);
-            }
         }
     }
 
@@ -144,17 +126,19 @@ public class UnicodeEscapeProcessingProvider implements Provider {
     private int backSlashSeen() throws IOException {
         _backslashSeen = true;
         int next = nextInputChar();
-        switch (next) {
+        switch(next) {
             case EOF:
                 // End of file after backslash produces the backslash itself.
                 return BACKSLASH;
-            case 'u': {
-                return unicodeStartSeen();
-            }
-            default: {
-                pushBack(next);
-                return BACKSLASH;
-            }
+            case 'u':
+                {
+                    return unicodeStartSeen();
+                }
+            default:
+                {
+                    pushBack(next);
+                    return BACKSLASH;
+                }
         }
     }
 
@@ -162,18 +146,21 @@ public class UnicodeEscapeProcessingProvider implements Provider {
         int uCnt = 1;
         while (true) {
             int next = nextInputChar();
-            switch (next) {
-                case EOF: {
-                    pushBackUs(uCnt);
-                    return BACKSLASH;
-                }
-                case 'u': {
-                    uCnt++;
-                    continue;
-                }
-                default: {
-                    return readDigits(uCnt, next);
-                }
+            switch(next) {
+                case EOF:
+                    {
+                        pushBackUs(uCnt);
+                        return BACKSLASH;
+                    }
+                case 'u':
+                    {
+                        uCnt++;
+                        continue;
+                    }
+                default:
+                    {
+                        return readDigits(uCnt, next);
+                    }
             }
         }
     }
@@ -299,11 +286,8 @@ public class UnicodeEscapeProcessingProvider implements Provider {
         _data[--_pos] = (char) ch;
     }
 
-    /**
-     * The {@link PositionMapping} being built during processing the file.
-     */
     public PositionMapping getPositionMapping() {
-        return _mappingBuilder.getMapping();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -320,31 +304,16 @@ public class UnicodeEscapeProcessingProvider implements Provider {
             super();
         }
 
-        /**
-         * Whether this is the identity transformation.
-         */
         public boolean isEmpty() {
-            return _deltas.isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void add(int line, int column, int lineDelta, int columnDelta) {
-            _deltas.add(new DeltaInfo(line, column, lineDelta, columnDelta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Looks up the {@link PositionUpdate} for the given Position.
-         */
         public PositionUpdate lookup(Position position) {
-            int result = Collections.binarySearch(_deltas, position);
-            if (result >= 0) {
-                return _deltas.get(result);
-            }
-            int insertIndex = -result - 1;
-            if (insertIndex == 0) {
-                // Before the first delta info, identity mapping.
-                return PositionUpdate.NONE;
-            }
-            return _deltas.get(insertIndex - 1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -360,17 +329,17 @@ public class UnicodeEscapeProcessingProvider implements Provider {
 
                 @Override
                 public int transformLine(int line) {
-                    return line;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public int transformColumn(int column) {
-                    return column;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Position transform(Position pos) {
-                    return pos;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             };
 
@@ -384,15 +353,8 @@ public class UnicodeEscapeProcessingProvider implements Provider {
              */
             int transformColumn(int column);
 
-            /**
-             * The transformed position.
-             */
             default Position transform(Position pos) {
-                int line = pos.line;
-                int column = pos.column;
-                int transformedLine = transformLine(line);
-                int transformedColumn = transformColumn(column);
-                return new Position(transformedLine, transformedColumn);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -421,38 +383,26 @@ public class UnicodeEscapeProcessingProvider implements Provider {
 
             @Override
             public int transformLine(int sourceLine) {
-                return sourceLine + _lineDelta;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int transformColumn(int sourceColumn) {
-                return sourceColumn + _columnDelta;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return "(" + line + ", " + column + ": " + _lineDelta + ", " + _columnDelta + ")";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
-        /**
-         * Transforms the given {@link Position}.
-         */
         public Position transform(Position pos) {
-            return lookup(pos).transform(pos);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Transforms the given {@link Range}.
-         */
         public Range transform(Range range) {
-            Position begin = transform(range.begin);
-            Position end = transform(range.end);
-            if (begin == range.begin && end == range.end) {
-                // No change.
-                return range;
-            }
-            return new Range(begin, end);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -480,21 +430,12 @@ public class UnicodeEscapeProcessingProvider implements Provider {
             update();
         }
 
-        /**
-         * The built {@link PositionMapping}.
-         */
         public PositionMapping getMapping() {
-            return _mapping;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void update() {
-            int lineDelta = _right.getLine() - _left.getLine();
-            int columnDelta = _right.getColumn() - _left.getColumn();
-            if (lineDelta != _lineDelta || columnDelta != _columnDelta) {
-                _mapping.add(_left.getLine(), _left.getColumn(), lineDelta, columnDelta);
-                _lineDelta = lineDelta;
-                _columnDelta = columnDelta;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -522,55 +463,20 @@ public class UnicodeEscapeProcessingProvider implements Provider {
             super();
         }
 
-        /**
-         * The line of the currently processed input character.
-         */
         public int getLine() {
-            return _line;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * The column of the currently processed input character.
-         */
         public int getColumn() {
-            return _column;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * The current position.
-         */
         public Position getPosition() {
-            return new Position(getLine(), getColumn());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Analyzes the given character for line feed.
-         */
         public int process(int ch) {
-            switch (ch) {
-                case EOF: {
-                    break;
-                }
-                case CR: {
-                    incLine();
-                    _crSeen = true;
-                    break;
-                }
-                case LF: {
-                    // CR LF does only count as a single line terminator.
-                    if (_crSeen) {
-                        _crSeen = false;
-                    } else {
-                        incLine();
-                    }
-                    break;
-                }
-                default: {
-                    _crSeen = false;
-                    _column++;
-                }
-            }
-            return ch;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void incLine() {

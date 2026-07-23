@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.StaticJavaParser.parseTypeParameter;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.type.TypeParameter;
@@ -39,31 +38,26 @@ public interface NodeWithTypeParameters<N extends Node> {
     NodeList<TypeParameter> getTypeParameters();
 
     default TypeParameter getTypeParameter(int i) {
-        return getTypeParameters().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setTypeParameter(int i, TypeParameter typeParameter) {
-        getTypeParameters().set(i, typeParameter);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N addTypeParameter(TypeParameter typeParameter) {
-        getTypeParameters().add(typeParameter);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a type parameter like {@code X extends Serializable}
-     */
     default N addTypeParameter(String typeParameter) {
-        return addTypeParameter(parseTypeParameter(typeParameter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     N setTypeParameters(NodeList<TypeParameter> typeParameters);
 
     default boolean isGeneric() {
-        return getTypeParameters().size() > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

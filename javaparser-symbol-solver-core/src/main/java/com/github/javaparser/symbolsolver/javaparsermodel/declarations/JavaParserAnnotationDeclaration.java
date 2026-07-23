@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.Node;
@@ -40,7 +39,9 @@ import java.util.stream.Collectors;
 public class JavaParserAnnotationDeclaration extends AbstractTypeDeclaration implements ResolvedAnnotationDeclaration {
 
     private com.github.javaparser.ast.body.AnnotationDeclaration wrappedNode;
+
     private TypeSolver typeSolver;
+
     private JavaParserTypeAdapter<AnnotationDeclaration> javaParserTypeAdapter;
 
     public JavaParserAnnotationDeclaration(AnnotationDeclaration wrappedNode, TypeSolver typeSolver) {
@@ -51,44 +52,37 @@ public class JavaParserAnnotationDeclaration extends AbstractTypeDeclaration imp
 
     @Override
     public List<ResolvedReferenceType> getAncestors(boolean acceptIncompleteList) {
-        List<ResolvedReferenceType> ancestors = new ArrayList<>();
-        ancestors.add(new ReferenceTypeImpl(typeSolver.solveType("java.lang.annotation.Annotation")));
-        return ancestors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedReferenceTypeDeclaration> internalTypes() {
-        return javaParserTypeAdapter.internalTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedFieldDeclaration> getAllFields() {
-        return wrappedNode.getFields().stream()
-                .flatMap(field -> field.getVariables().stream())
-                .map(var -> new JavaParserFieldDeclaration(var, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedMethodDeclaration> getDeclaredMethods() {
-        // TODO #1838
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType type) {
-        // TODO #1836
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedReferenceTypeDeclaration other) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDirectlyAnnotation(String canonicalName) {
-        return AstResolutionUtils.hasDirectlyAnnotation(wrappedNode, typeSolver, canonicalName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -96,72 +90,56 @@ public class JavaParserAnnotationDeclaration extends AbstractTypeDeclaration imp
      */
     @Override
     public Set<ResolvedAnnotationDeclaration> getDeclaredAnnotations() {
-        return javaParserTypeAdapter.getDeclaredAnnotations();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPackageName() {
-        return AstResolutionUtils.getPackageName(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClassName() {
-        return AstResolutionUtils.getClassName("", wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getQualifiedName() {
-        String containerName =
-                AstResolutionUtils.containerName(wrappedNode.getParentNode().orElse(null));
-        if (containerName.isEmpty()) {
-            return wrappedNode.getName().getId();
-        }
-        return containerName + "." + wrappedNode.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return wrappedNode.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Annotation declarations cannot have type parameters and hence this method always returns an empty list.
-     *
-     * @return An empty list.
-     */
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        // Annotation declarations cannot have type parameters - i.e. we can always return an empty list.
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ResolvedReferenceTypeDeclaration> containerType() {
-        // TODO #1841
-        throw new UnsupportedOperationException(
-                "containerType is not supported for " + this.getClass().getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedAnnotationMemberDeclaration> getAnnotationMembers() {
-        return wrappedNode.getMembers().stream()
-                .filter(m -> m instanceof AnnotationMemberDeclaration)
-                .map(m -> new JavaParserAnnotationMemberDeclaration((AnnotationMemberDeclaration) m, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedConstructorDeclaration> getConstructors() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInheritable() {
-        return wrappedNode.getAnnotationByClass(Inherited.class).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

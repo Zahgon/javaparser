@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.stmt;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -84,153 +83,92 @@ public class ForEachStmt extends Statement implements NodeWithBody<ForEachStmt> 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Statement getBody() {
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Expression getIterable() {
-        return iterable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public VariableDeclarationExpr getVariable() {
-        return variable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ForEachStmt setBody(final Statement body) {
-        assertNotNull(body);
-        if (body == this.body) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.BODY, this.body, body);
-        if (this.body != null) this.body.setParentNode(null);
-        this.body = body;
-        setAsParentNodeOf(body);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ForEachStmt setIterable(final Expression iterable) {
-        assertNotNull(iterable);
-        if (iterable == this.iterable) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ITERABLE, this.iterable, iterable);
-        if (this.iterable != null) this.iterable.setParentNode(null);
-        this.iterable = iterable;
-        setAsParentNodeOf(iterable);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ForEachStmt setVariable(final VariableDeclarationExpr variable) {
-        assertNotNull(variable);
-        if (variable == this.variable) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.VARIABLE, this.variable, variable);
-        if (this.variable != null) this.variable.setParentNode(null);
-        this.variable = variable;
-        setAsParentNodeOf(variable);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convenience method that directly returns this foreach statement's single variable declarator.
-     * Note that any foreach statement's variable declaration expression (as returned by {@link #getVariable()}) always
-     * has exactly one variable declarator.
-     * <p>
-     * Calling this method on a foreach statement {@code forEachStmt} is equivalent to calling
-     * {@code forEachStmt.getVariable().getVariable(0)}.
-     *
-     * @return this foreach statement's single variable declarator.
-     */
     public VariableDeclarator getVariableDeclarator() {
-        return getVariable().getVariable(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convenience method that decides whether this foreach statement's variable is {@code final}.
-     * Note that any foreach statement's variable declaration expression (as returned by {@link #getVariable()}) always
-     * has either no modifiers, or a single {@code final} modifier.
-     * <p>
-     * Calling this method on a foreach statement {@code forEachStmt} is equivalent to calling
-     * {@code forEachStmt.getVariable().getModifiers().isNonEmpty() &&
-     * forEachStmt.getVariable().getModifiers().get(0).getKeyword() == Modifier.Keyword.FINAL}.
-     *
-     * @return {@code true} if this foreach statement's variable is {@code final}, and {@code false} otherwise.
-     */
     public boolean hasFinalVariable() {
-        return getVariable().getModifiers().isNonEmpty()
-                && getVariable().getModifiers().get(0).getKeyword() == Modifier.Keyword.FINAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ForEachStmt clone() {
-        return (ForEachStmt) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == body) {
-            setBody((Statement) replacementNode);
-            return true;
-        }
-        if (node == iterable) {
-            setIterable((Expression) replacementNode);
-            return true;
-        }
-        if (node == variable) {
-            setVariable((VariableDeclarationExpr) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isForEachStmt() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ForEachStmt asForEachStmt() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ForEachStmt> toForEachStmt() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifForEachStmt(Consumer<ForEachStmt> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ForEachStmtMetaModel getMetaModel() {
-        return JavaParserMetaModel.forEachStmtMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

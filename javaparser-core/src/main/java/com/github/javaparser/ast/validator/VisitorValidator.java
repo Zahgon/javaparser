@@ -32,6 +32,6 @@ public abstract class VisitorValidator extends VoidVisitorAdapter<ProblemReporte
 
     @Override
     public void accept(Node node, ProblemReporter problemReporter) {
-        node.accept(this, problemReporter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -37,71 +37,48 @@ public class DefaultConfigurationOption implements ConfigurationOption {
 
     public DefaultConfigurationOption(ConfigOption configOption, Object value) {
         this.configOption = configOption;
-        if (value != null) value(value);
+        if (value != null)
+            value(value);
     }
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || !(o instanceof DefaultConfigurationOption)) return false;
-        DefaultConfigurationOption other = (DefaultConfigurationOption) o;
-        return configOption.equals(other.configOption);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return configOption.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set a currentValue to an option
-     */
     @Override
     public ConfigurationOption value(Object value) {
-        Utils.assertNotNull(value);
-        this.currentValue = value;
-        // verify the currentValue's type
-        if (!(configOption.type.isAssignableFrom(value.getClass()))) {
-            throw new IllegalArgumentException(
-                    String.format("%s is not an instance of %s", value, configOption.type.getName()));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns True if the option has a currentValue
-     */
     @Override
     public boolean hasValue() {
-        return this.currentValue != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the currentValue as an Integer
-     */
     @Override
     public Integer asInteger() {
-        return cast();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the currentValue as a String
-     */
     @Override
     public String asString() {
-        return cast();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the currentValue as a Boolean
-     */
     @Override
     public Boolean asBoolean() {
-        return cast();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Object> T asValue() {
-        return cast();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T extends Object> T cast() {
@@ -109,7 +86,6 @@ public class DefaultConfigurationOption implements ConfigurationOption {
             throw new IllegalArgumentException(String.format("The option %s has no currentValue", configOption.name()));
         if (configOption.type.isAssignableFrom(currentValue.getClass()))
             return (T) configOption.type.cast(currentValue);
-        throw new IllegalArgumentException(
-                String.format("%s cannot be cast to %s", currentValue, configOption.type.getName()));
+        throw new IllegalArgumentException(String.format("%s cannot be cast to %s", currentValue, configOption.type.getName()));
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import com.github.javaparser.resolution.Context;
@@ -46,129 +45,17 @@ import java.util.stream.Collectors;
  */
 class ReflectionMethodResolutionLogic {
 
-    static SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name,
-            List<ResolvedType> parameterTypes,
-            boolean staticOnly,
-            TypeSolver typeSolver,
-            ResolvedReferenceTypeDeclaration scopeType,
-            Class clazz) {
-        List<ResolvedMethodDeclaration> methods = new ArrayList<>();
-        Predicate<Method> staticOnlyCheck = m -> !staticOnly || (staticOnly && Modifier.isStatic(m.getModifiers()));
-        for (Method method : clazz.getMethods()) {
-            if (method.isBridge()
-                    || method.isSynthetic()
-                    || !method.getName().equals(name)
-                    || !staticOnlyCheck.test(method)) continue;
-            ResolvedMethodDeclaration methodDeclaration = new ReflectionMethodDeclaration(method, typeSolver);
-            methods.add(methodDeclaration);
-        }
-
-        for (ResolvedReferenceType ancestor : scopeType.getAncestors()) {
-            ancestor.getTypeDeclaration().ifPresent(ancestorTypeDeclaration -> {
-                SymbolReference<ResolvedMethodDeclaration> ref = MethodResolutionLogic.solveMethodInType(
-                        ancestorTypeDeclaration, name, parameterTypes, staticOnly);
-                if (ref.isSolved()) {
-                    methods.add(ref.getCorrespondingDeclaration());
-                }
-            });
-        }
-
-        if (scopeType.getAncestors().isEmpty()) {
-            ReferenceTypeImpl objectClass =
-                    new ReferenceTypeImpl(new ReflectionClassDeclaration(Object.class, typeSolver));
-            objectClass.getTypeDeclaration().ifPresent(objectTypeDeclaration -> {
-                SymbolReference<ResolvedMethodDeclaration> ref = MethodResolutionLogic.solveMethodInType(
-                        objectTypeDeclaration, name, parameterTypes, staticOnly);
-                if (ref.isSolved()) {
-                    methods.add(ref.getCorrespondingDeclaration());
-                }
-            });
-        }
-        return MethodResolutionLogic.findMostApplicable(methods, name, parameterTypes, typeSolver);
+    static SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> parameterTypes, boolean staticOnly, TypeSolver typeSolver, ResolvedReferenceTypeDeclaration scopeType, Class clazz) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static Optional<MethodUsage> solveMethodAsUsage(
-            String name,
-            List<ResolvedType> argumentsTypes,
-            TypeSolver typeSolver,
-            Context invokationContext,
-            List<ResolvedType> typeParameterValues,
-            ResolvedReferenceTypeDeclaration scopeType,
-            Class clazz) {
-        if (typeParameterValues.size() != scopeType.getTypeParameters().size()) {
-            // if it is zero we are going to ignore them
-            if (!scopeType.getTypeParameters().isEmpty()) {
-                // Parameters not specified, so default to Object
-                typeParameterValues = new ArrayList<>();
-                for (int i = 0; i < scopeType.getTypeParameters().size(); i++) {
-                    typeParameterValues.add(
-                            new ReferenceTypeImpl(new ReflectionClassDeclaration(Object.class, typeSolver)));
-                }
-            }
-        }
-        List<MethodUsage> methods = new ArrayList<>();
-        for (Method method : clazz.getMethods()) {
-            if (method.getName().equals(name) && !method.isBridge() && !method.isSynthetic()) {
-                ResolvedMethodDeclaration methodDeclaration = new ReflectionMethodDeclaration(method, typeSolver);
-                MethodUsage methodUsage = replaceParams(typeParameterValues, scopeType, methodDeclaration);
-                methods.add(methodUsage);
-            }
-        }
-
-        List<ResolvedReferenceType> ancestors = scopeType.getAncestors();
-
-        for (ResolvedReferenceType ancestor : ancestors) {
-            if (ancestor.getTypeDeclaration().isPresent()) {
-                ResolvedReferenceTypeDeclaration ancestorTypeDeclaration =
-                        ancestor.getTypeDeclaration().get();
-                SymbolReference<ResolvedMethodDeclaration> ref =
-                        MethodResolutionLogic.solveMethodInType(ancestorTypeDeclaration, name, argumentsTypes);
-                if (ref.isSolved()) {
-                    ResolvedMethodDeclaration correspondingDeclaration = ref.getCorrespondingDeclaration();
-                    MethodUsage methodUsage =
-                            replaceParams(typeParameterValues, ancestorTypeDeclaration, correspondingDeclaration);
-                    methods.add(methodUsage);
-                }
-            }
-        }
-
-        if (ancestors.isEmpty()) {
-            Optional<ResolvedReferenceTypeDeclaration> optionalObjectClass = new ReferenceTypeImpl(
-                            new ReflectionClassDeclaration(Object.class, typeSolver))
-                    .getTypeDeclaration();
-            if (optionalObjectClass.isPresent()) {
-                SymbolReference<ResolvedMethodDeclaration> ref =
-                        MethodResolutionLogic.solveMethodInType(optionalObjectClass.get(), name, argumentsTypes);
-                if (ref.isSolved()) {
-                    MethodUsage usage = replaceParams(
-                            typeParameterValues, optionalObjectClass.get(), ref.getCorrespondingDeclaration());
-                    methods.add(usage);
-                }
-            }
-        }
-
-        final List<ResolvedType> finalTypeParameterValues = typeParameterValues;
-        argumentsTypes = argumentsTypes.stream()
-                .map((pt) -> {
-                    int i = 0;
-                    for (ResolvedTypeParameterDeclaration tp : scopeType.getTypeParameters()) {
-                        pt = pt.replaceTypeVariables(tp, finalTypeParameterValues.get(i));
-                        i++;
-                    }
-                    return pt;
-                })
-                .collect(Collectors.toList());
-        return MethodResolutionLogic.findMostApplicableUsage(methods, name, argumentsTypes, typeSolver);
+    static Optional<MethodUsage> solveMethodAsUsage(String name, List<ResolvedType> argumentsTypes, TypeSolver typeSolver, Context invokationContext, List<ResolvedType> typeParameterValues, ResolvedReferenceTypeDeclaration scopeType, Class clazz) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static MethodUsage replaceParams(
-            List<ResolvedType> typeParameterValues,
-            ResolvedReferenceTypeDeclaration typeParametrizable,
-            ResolvedMethodDeclaration methodDeclaration) {
+    private static MethodUsage replaceParams(List<ResolvedType> typeParameterValues, ResolvedReferenceTypeDeclaration typeParametrizable, ResolvedMethodDeclaration methodDeclaration) {
         MethodUsage methodUsage = new MethodUsage(methodDeclaration);
         int i = 0;
-
         // Only replace if we have enough values provided
         if (typeParameterValues.size() == typeParametrizable.getTypeParameters().size()) {
             for (ResolvedTypeParameterDeclaration tp : typeParametrizable.getTypeParameters()) {
@@ -176,12 +63,9 @@ class ReflectionMethodResolutionLogic {
                 i++;
             }
         }
-
         for (ResolvedTypeParameterDeclaration methodTypeParameter : methodDeclaration.getTypeParameters()) {
-            methodUsage = methodUsage.replaceTypeParameter(
-                    methodTypeParameter, new ResolvedTypeVariable(methodTypeParameter));
+            methodUsage = methodUsage.replaceTypeParameter(methodTypeParameter, new ResolvedTypeVariable(methodTypeParameter));
         }
-
         return methodUsage;
     }
 }

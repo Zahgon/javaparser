@@ -22,7 +22,6 @@ package com.github.javaparser.ast.type;
 
 import static com.github.javaparser.StaticJavaParser.parseClassOrInterfaceType;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -54,38 +53,39 @@ import java.util.function.Consumer;
 public class PrimitiveType extends Type implements NodeWithAnnotations<PrimitiveType> {
 
     public static PrimitiveType booleanType() {
-        return new PrimitiveType(Primitive.BOOLEAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PrimitiveType charType() {
-        return new PrimitiveType(Primitive.CHAR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PrimitiveType byteType() {
-        return new PrimitiveType(Primitive.BYTE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PrimitiveType shortType() {
-        return new PrimitiveType(Primitive.SHORT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PrimitiveType intType() {
-        return new PrimitiveType(Primitive.INT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PrimitiveType longType() {
-        return new PrimitiveType(Primitive.LONG);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PrimitiveType floatType() {
-        return new PrimitiveType(Primitive.FLOAT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PrimitiveType doubleType() {
-        return new PrimitiveType(Primitive.DOUBLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Primitive implements Stringable {
+
         BOOLEAN("Boolean", "Z"),
         CHAR("Character", "C"),
         BYTE("Byte", "B"),
@@ -106,12 +106,7 @@ public class PrimitiveType extends Type implements NodeWithAnnotations<Primitive
          * "long").
          */
         public static Optional<Primitive> byTypeName(String name) {
-            for (Primitive primitive : values()) {
-                if (primitive.name().toLowerCase().equals(name)) {
-                    return Optional.of(primitive);
-                }
-            }
-            return Optional.empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /*
@@ -119,19 +114,19 @@ public class PrimitiveType extends Type implements NodeWithAnnotations<Primitive
          * "Long").
          */
         public static Optional<Primitive> byBoxedTypeName(String simpleName) {
-            return Optional.ofNullable(unboxMap.getOrDefault(simpleName, null));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ClassOrInterfaceType toBoxedType() {
-            return parseClassOrInterfaceType(nameOfBoxedType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String asString() {
-            return codeRepresentation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String toDescriptor() {
-            return descriptor;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         Primitive(String nameOfBoxedType, String descriptor) {
@@ -177,93 +172,87 @@ public class PrimitiveType extends Type implements NodeWithAnnotations<Primitive
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Primitive getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClassOrInterfaceType toBoxedType() {
-        return type.toBoxedType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDescriptor() {
-        return type.toDescriptor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public PrimitiveType setType(final Primitive type) {
-        assertNotNull(type);
-        if (type == this.type) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
-        this.type = type;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        return type.asString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PrimitiveType setAnnotations(NodeList<AnnotationExpr> annotations) {
-        return (PrimitiveType) super.setAnnotations(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public PrimitiveType clone() {
-        return (PrimitiveType) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public PrimitiveTypeMetaModel getMetaModel() {
-        return JavaParserMetaModel.primitiveTypeMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isPrimitiveType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public PrimitiveType asPrimitiveType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifPrimitiveType(Consumer<PrimitiveType> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedPrimitiveType resolve() {
-        return getSymbolResolver().toResolvedType(this, ResolvedPrimitiveType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<PrimitiveType> toPrimitiveType() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType convertToUsage(Context context) {
-        return ResolvedPrimitiveType.byName(getType().name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

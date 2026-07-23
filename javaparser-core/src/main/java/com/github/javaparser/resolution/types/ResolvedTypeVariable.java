@@ -41,96 +41,66 @@ public class ResolvedTypeVariable implements ResolvedType {
 
     @Override
     public String toString() {
-        return "TypeVariable {" + typeParameter.toString() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String qualifiedName() {
-        return this.typeParameter.getQualifiedName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        ResolvedTypeVariable that = (ResolvedTypeVariable) o;
-        if (!typeParameter.getName().equals(that.typeParameter.getName())) return false;
-        if (typeParameter.declaredOnType() != that.typeParameter.declaredOnType()) return false;
-        if (typeParameter.declaredOnMethod() != that.typeParameter.declaredOnMethod()) return false;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return typeParameter.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isArray() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ResolvedType replaceTypeVariables(
-            ResolvedTypeParameterDeclaration tpToBeReplaced,
-            ResolvedType replaced,
-            Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes) {
-        if (tpToBeReplaced.getName().equals(this.typeParameter.getName())) {
-            inferredTypes.put(this.asTypeParameter(), replaced);
-            return replaced;
-        }
-        return this;
+    public ResolvedType replaceTypeVariables(ResolvedTypeParameterDeclaration tpToBeReplaced, ResolvedType replaced, Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReferenceType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return typeParameter.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeParameterDeclaration asTypeParameter() {
-        return typeParameter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeVariable asTypeVariable() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypeVariable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        if (other.isTypeVariable()) {
-            // if we want to compare something like @{code C extends Comparable<C>} with @{code K extends Comparable<K>}
-            // we have to compare the type of the bound. For the moment we are focusing solely on the first type.
-            if (typeParameter.hasBound()
-                    && other.asTypeVariable().asTypeParameter().hasBound()) {
-                return typeParameter
-                        .getBounds()
-                        .get(0)
-                        .getType()
-                        .isAssignableBy(other.asTypeVariable()
-                                .asTypeParameter()
-                                .getBounds()
-                                .get(0)
-                                .getType());
-            }
-            return describe().equals(other.describe());
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean mention(List<ResolvedTypeParameterDeclaration> typeParameters) {
-        return typeParameters.contains(typeParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // /
@@ -141,10 +111,7 @@ public class ResolvedTypeVariable implements ResolvedType {
     //
     @Override
     public ResolvedType erasure() {
-        if (typeParameter.isBounded()) {
-            return typeParameter.getBounds().get(0).getType();
-        }
-        return typeParameter.object();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -152,11 +119,11 @@ public class ResolvedTypeVariable implements ResolvedType {
      */
     @Override
     public ResolvedType solveGenericTypes(Context context) {
-        return context.solveGenericType(describe()).orElse(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDescriptor() {
-        return String.format("L%s;", qualifiedName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

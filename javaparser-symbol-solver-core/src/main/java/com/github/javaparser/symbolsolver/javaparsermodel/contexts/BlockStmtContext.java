@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -43,23 +42,14 @@ public class BlockStmtContext extends StatementContext<BlockStmt> {
 
     @Override
     public List<VariableDeclarator> localVariablesExposedToChild(Node child) {
-        int position = wrappedNode.getStatements().indexOf(child);
-        if (position == -1) {
-            throw new RuntimeException();
-        }
-        List<VariableDeclarator> variableDeclarators = new LinkedList<>();
-        for (int i = position - 1; i >= 0; i--) {
-            variableDeclarators.addAll(localVariablesDeclaredIn(wrappedNode.getStatement(i)));
-        }
-        return variableDeclarators;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<VariableDeclarator> localVariablesDeclaredIn(Statement statement) {
         if (statement instanceof ExpressionStmt) {
             ExpressionStmt expressionStmt = (ExpressionStmt) statement;
             if (expressionStmt.getExpression() instanceof VariableDeclarationExpr) {
-                VariableDeclarationExpr variableDeclarationExpr =
-                        (VariableDeclarationExpr) expressionStmt.getExpression();
+                VariableDeclarationExpr variableDeclarationExpr = (VariableDeclarationExpr) expressionStmt.getExpression();
                 List<VariableDeclarator> variableDeclarators = new LinkedList<>();
                 variableDeclarators.addAll(variableDeclarationExpr.getVariables());
                 return variableDeclarators;
@@ -68,28 +58,8 @@ public class BlockStmtContext extends StatementContext<BlockStmt> {
         return Collections.emptyList();
     }
 
-    /**
-     * The following rule applies to a block statement S contained in a block that is not a switch block:
-     * - A pattern variable introduced by S is definitely matched at all the block statements following S, if any,
-     *   in the block.
-     *
-     * https://docs.oracle.com/javase/specs/jls/se22/html/jls-6.html#jls-6.3.2.1
-     */
     @Override
     public List<TypePatternExpr> typePatternExprsExposedToChild(Node child) {
-        int position = wrappedNode.getStatements().indexOf(child);
-        if (position == -1) {
-            throw new RuntimeException();
-        }
-        List<TypePatternExpr> patternExprs = new LinkedList<>();
-        for (int i = position - 1; i >= 0; i--) {
-            Context context = JavaParserFactory.getContext(wrappedNode.getStatement(i), typeSolver);
-            if (!(context instanceof StatementContext)) {
-                throw new IllegalStateException("Got non-statement context for statement");
-            }
-            List<TypePatternExpr> introducedPatterns = ((StatementContext<?>) context).getIntroducedTypePatterns();
-            patternExprs.addAll(introducedPatterns);
-        }
-        return patternExprs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

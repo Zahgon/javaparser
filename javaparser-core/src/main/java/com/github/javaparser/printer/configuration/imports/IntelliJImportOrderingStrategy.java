@@ -33,38 +33,16 @@ public class IntelliJImportOrderingStrategy implements ImportOrderingStrategy {
 
     @Override
     public List<NodeList<ImportDeclaration>> sortImports(NodeList<ImportDeclaration> nodes) {
-        NodeList<ImportDeclaration> otherImports = new NodeList<>();
-        NodeList<ImportDeclaration> javaImports = new NodeList<>();
-        NodeList<ImportDeclaration> staticImports = new NodeList<>();
-        for (ImportDeclaration importDeclaration : nodes) {
-            // Check if is a static import
-            if (importDeclaration.isStatic()) {
-                staticImports.add(importDeclaration);
-                continue;
-            }
-            String importName = importDeclaration.getNameAsString();
-            if (importName.startsWith("java.") || importName.startsWith("javax.")) {
-                javaImports.add(importDeclaration);
-            } else {
-                otherImports.add(importDeclaration);
-            }
-        }
-        if (sortImportsAlphabetically) {
-            Comparator<ImportDeclaration> sortLogic = Comparator.comparing(NodeWithName::getNameAsString);
-            otherImports.sort(sortLogic);
-            javaImports.sort(sortLogic);
-            staticImports.sort(sortLogic);
-        }
-        return Arrays.asList(otherImports, javaImports, staticImports);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSortImportsAlphabetically(boolean sortAlphabetically) {
-        sortImportsAlphabetically = sortAlphabetically;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSortImportsAlphabetically() {
-        return sortImportsAlphabetically;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

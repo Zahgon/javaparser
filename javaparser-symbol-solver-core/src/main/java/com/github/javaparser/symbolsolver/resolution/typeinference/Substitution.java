@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import com.github.javaparser.resolution.declarations.ResolvedTypeParameterDeclaration;
@@ -32,21 +31,17 @@ import java.util.List;
 public class Substitution {
 
     private List<ResolvedTypeParameterDeclaration> typeParameterDeclarations;
+
     private List<ResolvedType> types;
 
     private static final Substitution EMPTY = new Substitution();
 
     public static Substitution empty() {
-        return EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Substitution withPair(ResolvedTypeParameterDeclaration typeParameterDeclaration, ResolvedType type) {
-        Substitution newInstance = new Substitution();
-        newInstance.typeParameterDeclarations.addAll(this.typeParameterDeclarations);
-        newInstance.types.addAll(this.types);
-        newInstance.typeParameterDeclarations.add(typeParameterDeclaration);
-        newInstance.types.add(type);
-        return newInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Substitution() {
@@ -55,10 +50,6 @@ public class Substitution {
     }
 
     public ResolvedType apply(ResolvedType originalType) {
-        ResolvedType result = originalType;
-        for (int i = 0; i < typeParameterDeclarations.size(); i++) {
-            result = result.replaceTypeVariables(typeParameterDeclarations.get(i), types.get(i));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

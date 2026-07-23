@@ -21,7 +21,6 @@
 package com.github.javaparser.utils;
 
 import static java.util.Arrays.asList;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.UnaryExpr;
 import java.io.IOException;
@@ -37,65 +36,31 @@ import java.util.function.Function;
 public class Utils {
 
     public static <E> boolean isNullOrEmpty(Collection<E> collection) {
-        return collection == null || collection.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> T assertNotNull(T o) {
-        if (o == null) {
-            throw new AssertionError("A reference was unexpectedly null.");
-        }
-        return o;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String assertNonEmpty(String string) {
-        if (string == null || string.isEmpty()) {
-            throw new AssertionError("A string was unexpectedly empty.");
-        }
-        return string;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T extends Number> T assertNonNegative(T number) {
-        if (number.longValue() < 0) {
-            throw new AssertionError("A number was unexpectedly negative.");
-        }
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T extends Number> T assertPositive(T number) {
-        if (number.longValue() <= 0) {
-            throw new AssertionError("A number was unexpectedly non-positive.");
-        }
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return string with ASCII characters 10 and 13 replaced by the text "\n" and "\r".
-     */
     public static String escapeEndOfLines(String string) {
-        StringBuilder escapedString = new StringBuilder();
-        for (char c : string.toCharArray()) {
-            switch (c) {
-                case '\n':
-                    escapedString.append("\\n");
-                    break;
-                case '\r':
-                    escapedString.append("\\r");
-                    break;
-                default:
-                    escapedString.append(c);
-            }
-        }
-        return escapedString.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String readerToString(Reader reader) throws IOException {
-        final StringBuilder result = new StringBuilder();
-        final char[] buffer = new char[8 * 1024];
-        int numChars;
-        while ((numChars = reader.read(buffer, 0, buffer.length)) > 0) {
-            result.append(buffer, 0, numChars);
-        }
-        return result.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,204 +71,79 @@ public class Utils {
         return screamingToCamelCase(original);
     }
 
-    /**
-     * Transform a string to the camel case conversion.
-     * <p>
-     * For example "ABC_DEF" becomes "abcDef"
-     */
     public static String screamingToCamelCase(String original) {
-        StringBuilder sb = new StringBuilder();
-        String[] parts = original.toLowerCase().split("_");
-        for (int i = 0; i < parts.length; i++) {
-            sb.append(i == 0 ? parts[i] : capitalize(parts[i]));
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param input "aCamelCaseString"
-     * @return "A_CAMEL_CASE_STRING"
-     */
     public static String camelCaseToScreaming(String input) {
-        if (input.isEmpty()) {
-            return "";
-        }
-        StringBuilder scream = new StringBuilder(input.substring(0, 1).toUpperCase());
-        for (char c : input.substring(1).toCharArray()) {
-            if (Character.isUpperCase(c)) {
-                scream.append("_");
-            }
-            scream.append(Character.toUpperCase(c));
-        }
-        return scream.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the next word of the string, in other words it stops when a space is encountered.
-     */
     public static String nextWord(String string) {
-        int index = 0;
-        while (index < string.length() && !Character.isWhitespace(string.charAt(index))) {
-            index++;
-        }
-        return string.substring(0, index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Make an indent by appending indentLevel tab characters to the builder.
-     */
     public static StringBuilder indent(StringBuilder builder, int indentLevel) {
-        for (int i = 0; i < indentLevel; i++) {
-            builder.append("\t");
-        }
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Capitalizes the first character in the string.
-     */
     public static String capitalize(String s) {
-        return stringTransformer(s, "capitalize", String::toUpperCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Lower-cases the first character in the string.
-     */
     public static String decapitalize(String s) {
-        return stringTransformer(s, "decapitalize", String::toLowerCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static String stringTransformer(
-            String s, String operationDescription, Function<String, String> transformation) {
+    private static String stringTransformer(String s, String operationDescription, Function<String, String> transformation) {
         if (s.isEmpty()) {
             throw new IllegalArgumentException(String.format("You cannot %s an empty string", operationDescription));
         }
         return transformation.apply(s.substring(0, 1)) + s.substring(1);
     }
 
-    /**
-     * @return true if the value is null, an empty Optional, or an empty String.
-     */
     public static boolean valueIsNullOrEmpty(Object value) {
-        if (value == null) {
-            return true;
-        }
-        if (value instanceof Optional) {
-            if (((Optional) value).isPresent()) {
-                value = ((Optional) value).get();
-            } else {
-                return true;
-            }
-        }
-        if (value instanceof Collection) {
-            if (((Collection) value).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean valueIsNullOrEmptyStringOrOptional(Object value) {
-        // is null?
-        if (value == null) {
-            return true;
-        }
-        //        // is not Optional?
-        //        if (!(value instanceof Optional)) {
-        //        	return false;
-        //        }
-        //        // is an empty Optional?
-        //		if (!((Optional) value).isPresent()) {
-        //			return true;
-        //		}
-        //        return false;
-        return value instanceof Optional ? !((Optional) value).isPresent() : false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Like {@link List#set(int, Object)} at {@link List#indexOf(Object)}, but using ==, not equals.
-     */
     public static <E> void replaceElementByObjectIdentity(List<E> list, E oldObject, E newObject) {
-        int index = indexOfElementByObjectIdentity(list, oldObject);
-        if (index == -1) {
-            return;
-        }
-        list.set(index, newObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Like {@link List#remove(Object)}, but using ==, not equals.
-     */
     public static <E> void removeElementByObjectIdentity(List<E> list, E o) {
-        int index = indexOfElementByObjectIdentity(list, o);
-        if (index == -1) {
-            return;
-        }
-        list.remove(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Like {@link List#indexOf(Object)}, but using ==, not equals.
-     */
     public static <E> int indexOfElementByObjectIdentity(List<E> list, E o) {
-        for (int i = 0; i < list.size(); i++) {
-            Object listO = list.get(i);
-            if (o == listO) {
-                return i;
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return a set of the items.
-     */
     @SafeVarargs
     public static <T> Set<T> set(T... items) {
-        return new HashSet<>(asList(items));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return content, with all kinds of EOL characters replaced by desiredEndOfLineCharacter
-     */
     public static String normalizeEolInTextBlock(String content, String desiredEndOfLineCharacter) {
-        return content.replaceAll("\\R", desiredEndOfLineCharacter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return content, with all kinds of EOL characters replaced by desiredEndOfLineCharacter
-     */
     public static String normalizeEolInTextBlock(String content, LineSeparator desiredEndOfLineCharacter) {
-        return normalizeEolInTextBlock(content, desiredEndOfLineCharacter.asRawString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the filename with the last "." and everything following it removed.
-     */
     public static String removeFileExtension(String filename) {
-        int extensionIndex = filename.lastIndexOf(".");
-        if (extensionIndex == -1) return filename;
-        return filename.substring(0, extensionIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Like {@link String#trim()}, but only the trailing spaces.
-     */
     public static String trimTrailingSpaces(String line) {
-        while (line.length() > 0 && line.charAt(line.length() - 1) <= 0x20) {
-            line = line.substring(0, line.length() - 1);
-        }
-        return line;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks, if the parent is a unary expression with a minus operator. Used to check for negative literals.
-     */
     public static boolean hasUnaryMinusAsParent(Node n) {
-        return n.getParentNode()
-                .filter(parent -> parent instanceof UnaryExpr)
-                .map(parent -> (UnaryExpr) parent)
-                .map(unaryExpr -> unaryExpr.getOperator() == UnaryExpr.Operator.MINUS)
-                .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@
 package com.github.javaparser;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import java.util.Iterator;
 import java.util.Optional;
 
@@ -42,66 +41,32 @@ public class TokenRange implements Iterable<JavaToken> {
     }
 
     public JavaToken getBegin() {
-        return begin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavaToken getEnd() {
-        return end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Range> toRange() {
-        if (begin.hasRange() && end.hasRange()) {
-            return Optional.of(
-                    new Range(begin.getRange().get().begin, end.getRange().get().end));
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TokenRange withBegin(JavaToken begin) {
-        return new TokenRange(assertNotNull(begin), end);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TokenRange withEnd(JavaToken end) {
-        return new TokenRange(begin, assertNotNull(end));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder result = new StringBuilder();
-        for (JavaToken t : this) {
-            result.append(t.getText());
-        }
-        return result.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<JavaToken> iterator() {
-        return new Iterator<JavaToken>() {
-
-            private boolean hasNext = true;
-
-            private JavaToken current = begin;
-
-            @Override
-            public boolean hasNext() {
-                return hasNext;
-            }
-
-            @Override
-            public JavaToken next() {
-                JavaToken retval = current;
-                if (current == null) {
-                    throw new IllegalStateException("Attempting to move past end of range.");
-                }
-                if (current == end) {
-                    hasNext = false;
-                }
-                current = current.getNextToken().orElse(null);
-                if (current == null && hasNext) {
-                    throw new IllegalStateException("End token is not linked to begin token.");
-                }
-                return retval;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

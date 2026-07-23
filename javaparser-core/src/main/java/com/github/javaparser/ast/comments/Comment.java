@@ -22,7 +22,6 @@ package com.github.javaparser.ast.comments;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -66,160 +65,113 @@ public abstract class Comment extends Node {
         customInitialization();
     }
 
-    /**
-     * Return the text of the comment.
-     *
-     * @return text of the comment
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public String getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the text of the comment.
-     *
-     * @param content the text of the comment to set
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Comment setContent(final String content) {
-        assertNotNull(content);
-        if (content.equals(this.content)) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.CONTENT, this.content, content);
-        this.content = content;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isLineComment() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public LineComment asLineComment() {
-        throw new IllegalStateException(
-                f("%s is not LineComment, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Node> getCommentedNode() {
-        return Optional.ofNullable(this.commentedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the commentedNode
-     *
-     * @param commentedNode the commentedNode, can be null
-     * @return this, the Comment
-     */
     public Comment setCommentedNode(Node commentedNode) {
-        notifyPropertyChange(ObservableProperty.COMMENTED_NODE, this.commentedNode, commentedNode);
-        if (commentedNode == null) {
-            this.commentedNode = null;
-            return this;
-        }
-        if (commentedNode == this) {
-            throw new IllegalArgumentException();
-        }
-        if (commentedNode instanceof Comment) {
-            throw new IllegalArgumentException();
-        }
-        this.commentedNode = commentedNode;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOrphan() {
-        return this.commentedNode == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Node setComment(final Comment comment) {
-        // comments on comments are not allowed, so we override setComment(Comment) here
-        if (comment != null) {
-            throw new IllegalArgumentException("A comment cannot be commented.");
-        }
-        return super.setComment(comment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean remove() {
-        if (this.commentedNode != null) {
-            this.commentedNode.setComment(null);
-            return true;
-        }
-        if (this.getParentNode().isPresent()) {
-            return this.getParentNode().get().removeOrphanComment(this);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Node findRootNode() {
-        // (Non-orphan) comments are not integrated into the normal AST; we need to get the commented node first.
-        Node n = getCommentedNode().orElse(this);
-        while (n.getParentNode().isPresent()) {
-            n = n.getParentNode().get();
-        }
-        return n;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Comment clone() {
-        return (Comment) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public CommentMetaModel getMetaModel() {
-        return JavaParserMetaModel.commentMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isBlockComment() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public BlockComment asBlockComment() {
-        throw new IllegalStateException(
-                f("%s is not BlockComment, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isJavadocComment() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public JavadocComment asJavadocComment() {
-        throw new IllegalStateException(
-                f("%s is not JavadocComment, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifBlockComment(Consumer<BlockComment> action) {}
+    public void ifBlockComment(Consumer<BlockComment> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifJavadocComment(Consumer<JavadocComment> action) {}
+    public void ifJavadocComment(Consumer<JavadocComment> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifLineComment(Consumer<LineComment> action) {}
+    public void ifLineComment(Consumer<LineComment> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<BlockComment> toBlockComment() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<JavadocComment> toJavadocComment() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<LineComment> toLineComment() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -236,45 +188,46 @@ public abstract class Comment extends Node {
      * Returns the content of the comment with header and footer
      */
     public String asString() {
-        return getHeader() + getContent() + getFooter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isMarkdownComment() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public MarkdownComment asMarkdownComment() {
-        throw new IllegalStateException(
-                f("%s is not MarkdownComment, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<MarkdownComment> toMarkdownComment() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifMarkdownComment(Consumer<MarkdownComment> action) {}
+    public void ifMarkdownComment(Consumer<MarkdownComment> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTraditionalJavadocComment() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TraditionalJavadocComment asTraditionalJavadocComment() {
-        throw new IllegalStateException(f(
-                "%s is not TraditionalJavadocComment, it is %s",
-                this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TraditionalJavadocComment> toTraditionalJavadocComment() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifTraditionalJavadocComment(Consumer<TraditionalJavadocComment> action) {}
+    public void ifTraditionalJavadocComment(Consumer<TraditionalJavadocComment> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

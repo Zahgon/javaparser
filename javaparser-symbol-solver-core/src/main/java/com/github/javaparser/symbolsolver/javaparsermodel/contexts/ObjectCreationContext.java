@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import static com.github.javaparser.resolution.Navigator.demandParentNode;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.ObjectCreationExpr;
@@ -47,33 +45,11 @@ public class ObjectCreationContext extends ExpressionContext<ObjectCreationExpr>
 
     @Override
     public SymbolReference<ResolvedTypeDeclaration> solveType(String name, List<ResolvedType> typeArguments) {
-        if (wrappedNode.hasScope()) {
-            Expression scope = wrappedNode.getScope().get();
-            ResolvedType scopeType = JavaParserFacade.get(typeSolver).getType(scope);
-            // Be careful, the scope can be an object creation expression like <code>new inner().new Other()</code>
-            if (scopeType.isReferenceType()
-                    && scopeType.asReferenceType().getTypeDeclaration().isPresent()) {
-                ResolvedReferenceTypeDeclaration scopeTypeDeclaration =
-                        scopeType.asReferenceType().getTypeDeclaration().get();
-                for (ResolvedTypeDeclaration it : scopeTypeDeclaration.internalTypes()) {
-                    if (it.getName().equals(name)) {
-                        return SymbolReference.solved(it);
-                    }
-                }
-            }
-        }
-        // find first parent node that is not an object creation expression to avoid stack overflow errors, see #1711
-        Node parentNode = demandParentNode(wrappedNode);
-        while (parentNode instanceof ObjectCreationExpr) {
-            parentNode = demandParentNode(parentNode);
-        }
-        return JavaParserFactory.getContext(parentNode, typeSolver).solveType(name, typeArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
-        return JavaParserFactory.getContext(demandParentNode(wrappedNode), typeSolver)
-                .solveMethod(name, argumentsTypes, false);
+    public SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -62,110 +62,54 @@ final class RemovedGroup implements Iterable<Removed> {
         this.removedList = removedList;
     }
 
-    /**
-     * Factory method to create a RemovedGroup which consists of consecutive Removed elements
-     *
-     * @param firstElementIndex the difference index at which the RemovedGroup starts
-     * @param removedList list of the consecutive Removed elements
-     * @return a RemovedGroup object
-     * @throws IllegalArgumentException if the firstElementIndex is null or the removedList is empty or null
-     */
     public static RemovedGroup of(Integer firstElementIndex, List<Removed> removedList) {
-        return new RemovedGroup(firstElementIndex, removedList);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Marks the RemovedGroup as processed which indicates that it should not be processed again
-     */
     final void processed() {
-        isProcessed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns whether the RemovedGroup was already processed and should not be processed again
-     *
-     * @return wheter the RemovedGroup was already processed
-     */
     final boolean isProcessed() {
-        return isProcessed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Integer> getIndicesBeingRemoved() {
-        return IntStream.range(firstElementIndex, firstElementIndex + removedList.size())
-                .boxed()
-                .collect(Collectors.toList());
+        return IntStream.range(firstElementIndex, firstElementIndex + removedList.size()).boxed().collect(Collectors.toList());
     }
 
-    /**
-     * Returns the difference index of the last element being removed with this RemovedGroup
-     *
-     * @return the last difference incex of this RemovedGroup
-     */
     final Integer getLastElementIndex() {
-        List<Integer> indicesBeingRemoved = getIndicesBeingRemoved();
-        return indicesBeingRemoved.get(indicesBeingRemoved.size() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the first element of this RemovedGroup
-     *
-     * @return the first element of this RemovedGroup
-     */
     final Removed getFirstElement() {
-        return removedList.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the last element of this RemovedGroup
-     *
-     * @return the last element of this RemovedGroup
-     */
     final Removed getLastElement() {
-        return removedList.get(removedList.size() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the specified element is the last element of this RemovedGroup
-     */
     final boolean isLastElement(Removed element) {
-        return getLastElement().equals(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the RemovedGroup equates to a complete line
-     * This is the case if there are only spaces and tabs left on the line besides the Removed elements.
-     * <br>
-     * Example:
-     * <pre>
-     * "  [Removed] [EOL]" -> this would be a complete line, regardless of spaces or tabs before or after the [Removed] element
-     * "  [Removed] void [EOL]" -> this would not be a complete line because of the "void"
-     * "  public [Removed] [EOL]" -> this would not be a complete line because of the "public"
-     * </pre>
-     *
-     * @return true if the RemovedGroup equates to a complete line
-     */
     final boolean isACompleteLine() {
-        return hasOnlyWhitespace(getFirstElement(), hasOnlyWhitespaceInFrontFunction)
-                && hasOnlyWhitespace(getLastElement(), hasOnlyWhitespaceBehindFunction);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private final Function<JavaToken, Boolean> hasOnlyWhitespaceJavaTokenInFrontFunction =
-            begin -> hasOnlyWhiteSpaceForTokenFunction(begin, token -> token.getPreviousToken());
+    private final Function<JavaToken, Boolean> hasOnlyWhitespaceJavaTokenInFrontFunction = begin -> hasOnlyWhiteSpaceForTokenFunction(begin, token -> token.getPreviousToken());
 
-    private final Function<JavaToken, Boolean> hasOnlyWhitespaceJavaTokenBehindFunction =
-            end -> hasOnlyWhiteSpaceForTokenFunction(end, token -> token.getNextToken());
+    private final Function<JavaToken, Boolean> hasOnlyWhitespaceJavaTokenBehindFunction = end -> hasOnlyWhiteSpaceForTokenFunction(end, token -> token.getNextToken());
 
-    private final Function<TokenRange, Boolean> hasOnlyWhitespaceInFrontFunction =
-            tokenRange -> hasOnlyWhitespaceJavaTokenInFrontFunction.apply(tokenRange.getBegin());
+    private final Function<TokenRange, Boolean> hasOnlyWhitespaceInFrontFunction = tokenRange -> hasOnlyWhitespaceJavaTokenInFrontFunction.apply(tokenRange.getBegin());
 
-    private final Function<TokenRange, Boolean> hasOnlyWhitespaceBehindFunction =
-            tokenRange -> hasOnlyWhitespaceJavaTokenBehindFunction.apply(tokenRange.getEnd());
+    private final Function<TokenRange, Boolean> hasOnlyWhitespaceBehindFunction = tokenRange -> hasOnlyWhitespaceJavaTokenBehindFunction.apply(tokenRange.getEnd());
 
     private boolean hasOnlyWhitespace(Removed startElement, Function<TokenRange, Boolean> hasOnlyWhitespaceFunction) {
         boolean hasOnlyWhitespace = false;
         if (startElement.isChild()) {
-            LexicalDifferenceCalculator.CsmChild csmChild =
-                    (LexicalDifferenceCalculator.CsmChild) startElement.getElement();
+            LexicalDifferenceCalculator.CsmChild csmChild = (LexicalDifferenceCalculator.CsmChild) startElement.getElement();
             Node child = csmChild.getChild();
             Optional<TokenRange> tokenRange = child.getTokenRange();
             if (tokenRange.isPresent()) {
@@ -180,8 +124,7 @@ final class RemovedGroup implements Iterable<Removed> {
         return hasOnlyWhitespace;
     }
 
-    private boolean hasOnlyWhiteSpaceForTokenFunction(
-            JavaToken token, Function<JavaToken, Optional<JavaToken>> tokenFunction) {
+    private boolean hasOnlyWhiteSpaceForTokenFunction(JavaToken token, Function<JavaToken, Optional<JavaToken>> tokenFunction) {
         Optional<JavaToken> tokenResult = tokenFunction.apply(token);
         if (tokenResult.isPresent()) {
             if (TokenTypes.isWhitespaceButNotEndOfLine(tokenResult.get().getKind())) {
@@ -195,72 +138,12 @@ final class RemovedGroup implements Iterable<Removed> {
         return true;
     }
 
-    /**
-     * Returns the indentation in front of this RemovedGroup if possible.
-     * Sometimes the first deleted element may be a line break because the <code>ConcreteSyntaxModel</code> generates a line break before the members (for example FieldDeclaration).
-     * In this case a remove operation on the member will generate the deletion of the first line break.
-     * It is therefore necessary to avoid taking this element into account so we're looking for the first element that isn't a line break..
-     * For example
-     * class Foo {
-     *     int x;
-     * }
-     * If there is something else than whitespace in front this element, Optional.empty() is returned.
-     *
-     * @return the indentation in front of this RemovedGroup or Optional.empty()
-     */
     final Optional<Integer> getIndentation() {
-        Removed firstElement = null;
-        int indentation = 0;
-        // search for the first element which is not a new line
-        Iterator it = iterator();
-        while (it.hasNext()) {
-            firstElement = (Removed) it.next();
-            if (firstElement.isNewLine()) continue;
-            break;
-        }
-        if (firstElement.isChild()) {
-            LexicalDifferenceCalculator.CsmChild csmChild =
-                    (LexicalDifferenceCalculator.CsmChild) firstElement.getElement();
-            Node child = csmChild.getChild();
-            Optional<TokenRange> tokenRange = child.getTokenRange();
-            if (tokenRange.isPresent()) {
-                JavaToken begin = tokenRange.get().getBegin();
-                if (hasOnlyWhitespaceJavaTokenInFrontFunction.apply(begin)) {
-                    Optional<JavaToken> previousToken = begin.getPreviousToken();
-                    while (previousToken.isPresent()
-                            && (TokenTypes.isWhitespaceButNotEndOfLine(
-                                    previousToken.get().getKind()))) {
-                        indentation++;
-                        previousToken = previousToken.get().getPreviousToken();
-                    }
-                    if (previousToken.isPresent()) {
-                        if (TokenTypes.isEndOfLineToken(previousToken.get().getKind())) {
-                            return Optional.of(Integer.valueOf(indentation));
-                        }
-                        return Optional.empty();
-                    }
-                    return Optional.of(Integer.valueOf(indentation));
-                }
-            }
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Iterator<Removed> iterator() {
-        return new Iterator<Removed>() {
-
-            private int currentIndex = 0;
-
-            @Override
-            public boolean hasNext() {
-                return currentIndex < removedList.size() && removedList.get(currentIndex) != null;
-            }
-
-            @Override
-            public Removed next() {
-                return removedList.get(currentIndex++);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

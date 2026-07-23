@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.Node;
@@ -38,10 +37,11 @@ import java.util.Optional;
 public class JavaParserAnnotationMemberDeclaration implements ResolvedAnnotationMemberDeclaration {
 
     private com.github.javaparser.ast.body.AnnotationMemberDeclaration wrappedNode;
+
     private TypeSolver typeSolver;
 
     public AnnotationMemberDeclaration getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavaParserAnnotationMemberDeclaration(AnnotationMemberDeclaration wrappedNode, TypeSolver typeSolver) {
@@ -51,17 +51,17 @@ public class JavaParserAnnotationMemberDeclaration implements ResolvedAnnotation
 
     @Override
     public Expression getDefaultValue() {
-        return wrappedNode.getDefaultValue().orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getType() {
-        return JavaParserFacade.get(typeSolver).convert(wrappedNode.getType(), getContext());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return wrappedNode.getNameAsString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Context getContext() {
@@ -70,6 +70,6 @@ public class JavaParserAnnotationMemberDeclaration implements ResolvedAnnotation
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

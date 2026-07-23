@@ -30,11 +30,8 @@ import java.util.function.Predicate;
  */
 public interface HasParentNode<T> extends Observable {
 
-    /**
-     * Returns true if the parent has a parent
-     */
     default boolean hasParentNode() {
-        return getParentNode().isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,12 +56,8 @@ public interface HasParentNode<T> extends Observable {
      */
     Node getParentNodeForChildren();
 
-    /**
-     * Walks the parents of this node and returns the first node of type {@code type}, or {@code empty()} if none is
-     * found. The given type may also be an interface type, such as one of the {@code NodeWith...} interface types.
-     */
     default <N> Optional<N> findAncestor(Class<N>... types) {
-        return findAncestor(x -> true, types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,32 +73,11 @@ public interface HasParentNode<T> extends Observable {
         return findAncestor(predicate, type);
     }
 
-    /**
-     * Walks the parents of this node and returns the first node that matches one of types {@code types}, or
-     * {@code empty()} if none is found. The given type may also be an interface type, such as one of the
-     * {@code NodeWith...} interface types.
-     * @param <N>
-     */
     default <N> Optional<N> findAncestor(Predicate<N> predicate, Class<N>... types) {
-        if (!hasParentNode()) return Optional.empty();
-        Node parent = getParentNode().get();
-        for (Class<N> type : types) {
-            if (type.isAssignableFrom(parent.getClass()) && predicate.test(type.cast(parent))) {
-                return Optional.of(type.cast(parent));
-            }
-        }
-        return parent.findAncestor(predicate, types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines whether this {@code HasParentNode} node is a descendant of the given node. A node is <i>not</i> a
-     * descendant of itself.
-     *
-     * @param ancestor the node for which to determine whether it has this node as an ancestor.
-     * @return {@code true} if this node is a descendant of the given node, and {@code false} otherwise.
-     * @see Node#isAncestorOf(Node)
-     */
     default boolean isDescendantOf(Node ancestor) {
-        return findAncestor(n -> n == ancestor, Node.class).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

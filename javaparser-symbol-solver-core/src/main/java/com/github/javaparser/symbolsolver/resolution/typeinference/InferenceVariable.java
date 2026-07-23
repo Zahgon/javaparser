@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import com.github.javaparser.resolution.declarations.ResolvedTypeParameterDeclaration;
@@ -35,22 +34,19 @@ import java.util.List;
  * @author Federico Tomassetti
  */
 public class InferenceVariable implements ResolvedType {
+
     private static int unnamedInstantiated = 0;
 
     private String name;
+
     private ResolvedTypeParameterDeclaration typeParameterDeclaration;
 
-    public static List<InferenceVariable> instantiate(
-            List<ResolvedTypeParameterDeclaration> typeParameterDeclarations) {
-        List<InferenceVariable> inferenceVariables = new LinkedList<>();
-        for (ResolvedTypeParameterDeclaration tp : typeParameterDeclarations) {
-            inferenceVariables.add(InferenceVariable.unnamed(tp));
-        }
-        return inferenceVariables;
+    public static List<InferenceVariable> instantiate(List<ResolvedTypeParameterDeclaration> typeParameterDeclarations) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static InferenceVariable unnamed(ResolvedTypeParameterDeclaration typeParameterDeclaration) {
-        return new InferenceVariable("__unnamed__" + (unnamedInstantiated++), typeParameterDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InferenceVariable(String name, ResolvedTypeParameterDeclaration typeParameterDeclaration) {
@@ -60,60 +56,40 @@ public class InferenceVariable implements ResolvedType {
 
     @Override
     public boolean isInferenceVariable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        InferenceVariable that = (InferenceVariable) o;
-
-        if (!name.equals(that.name)) return false;
-        return typeParameterDeclaration != null
-                ? typeParameterDeclaration.equals(that.typeParameterDeclaration)
-                : that.typeParameterDeclaration == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = name.hashCode();
-        result = 31 * result + (typeParameterDeclaration != null ? typeParameterDeclaration.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        if (other.equals(this)) {
-            return true;
-        }
-        throw new UnsupportedOperationException(
-                "We are unable to determine the assignability of an inference variable without knowing the bounds and"
-                        + " constraints");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedTypeParameterDeclaration getTypeParameterDeclaration() {
-        if (typeParameterDeclaration == null) {
-            throw new IllegalStateException("The type parameter declaration was not specified");
-        }
-        return typeParameterDeclaration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "InferenceVariable{" + "name='"
-                + name + '\'' + ", typeParameterDeclaration="
-                + typeParameterDeclaration + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean mention(List<ResolvedTypeParameterDeclaration> typeParameters) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import static com.github.javaparser.symbolsolver.logic.AbstractTypeDeclaration.isRecordType;
-
 import com.github.javaparser.ast.AccessSpecifier;
 import com.github.javaparser.resolution.TypeSolver;
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
@@ -45,102 +43,14 @@ public class ReflectionFactory {
     private static String JAVA_LANG_OBJECT = Object.class.getCanonicalName();
 
     public static ResolvedReferenceTypeDeclaration typeDeclarationFor(Class<?> clazz, TypeSolver typeSolver) {
-        if (clazz.isArray()) {
-            throw new IllegalArgumentException("No type declaration available for an Array");
-        }
-        if (clazz.isPrimitive()) {
-            throw new IllegalArgumentException();
-        }
-        if (clazz.isAnnotation()) {
-            return new ReflectionAnnotationDeclaration(clazz, typeSolver);
-        }
-        if (clazz.isInterface()) {
-            return new ReflectionInterfaceDeclaration(clazz, typeSolver);
-        }
-        if (clazz.isEnum()) {
-            return new ReflectionEnumDeclaration(clazz, typeSolver);
-        }
-        if (isRecordType(clazz)) {
-            return new ReflectionRecordDeclaration(clazz, typeSolver);
-        }
-        return new ReflectionClassDeclaration(clazz, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResolvedType typeUsageFor(java.lang.reflect.Type type, TypeSolver typeSolver) {
-        if (type instanceof java.lang.reflect.TypeVariable) {
-            java.lang.reflect.TypeVariable<?> tv = (java.lang.reflect.TypeVariable<?>) type;
-            boolean declaredOnClass = tv.getGenericDeclaration() instanceof java.lang.reflect.Type;
-            ResolvedTypeParameterDeclaration typeParameter =
-                    new ReflectionTypeParameter(tv, declaredOnClass, typeSolver);
-            return new ResolvedTypeVariable(typeParameter);
-        }
-        if (type instanceof ParameterizedType) {
-            ParameterizedType pt = (ParameterizedType) type;
-            ResolvedReferenceType rawType =
-                    typeUsageFor(pt.getRawType(), typeSolver).asReferenceType();
-            List<java.lang.reflect.Type> actualTypes = new ArrayList<>();
-            actualTypes.addAll(Arrays.asList(pt.getActualTypeArguments()));
-            // we consume the actual types
-            rawType = rawType.transformTypeParameters(tp -> typeUsageFor(actualTypes.remove(0), typeSolver))
-                    .asReferenceType();
-            return rawType;
-        }
-        if (type instanceof Class) {
-            Class<?> c = (Class<?>) type;
-            if (c.isPrimitive()) {
-                if (c.getName().equals(Void.TYPE.getName())) {
-                    return ResolvedVoidType.INSTANCE;
-                }
-                return ResolvedPrimitiveType.byName(c.getName());
-            }
-            if (c.isArray()) {
-                return new ResolvedArrayType(typeUsageFor(c.getComponentType(), typeSolver));
-            }
-            return new ReferenceTypeImpl(typeDeclarationFor(c, typeSolver));
-        }
-        if (type instanceof GenericArrayType) {
-            GenericArrayType genericArrayType = (GenericArrayType) type;
-            return new ResolvedArrayType(typeUsageFor(genericArrayType.getGenericComponentType(), typeSolver));
-        }
-        if (type instanceof WildcardType) {
-            WildcardType wildcardType = (WildcardType) type;
-            if (wildcardType.getLowerBounds().length > 0 && wildcardType.getUpperBounds().length > 0) {
-                if (wildcardType.getUpperBounds().length == 1
-                        && wildcardType.getUpperBounds()[0].getTypeName().equals(JAVA_LANG_OBJECT)) {
-                    // ok, it does not matter
-                }
-            }
-            if (wildcardType.getLowerBounds().length > 0) {
-                if (wildcardType.getLowerBounds().length > 1) {
-                    throw new UnsupportedOperationException();
-                }
-                return ResolvedWildcard.superBound(typeUsageFor(wildcardType.getLowerBounds()[0], typeSolver));
-            }
-            if (wildcardType.getUpperBounds().length > 0) {
-                if (wildcardType.getUpperBounds().length > 1) {
-                    throw new UnsupportedOperationException();
-                }
-                if (wildcardType.getUpperBounds().length == 1
-                        && wildcardType.getUpperBounds()[0].getTypeName().equals(JAVA_LANG_OBJECT)) {
-                    return ResolvedWildcard.UNBOUNDED;
-                }
-                return ResolvedWildcard.extendsBound(typeUsageFor(wildcardType.getUpperBounds()[0], typeSolver));
-            }
-            return ResolvedWildcard.UNBOUNDED;
-        }
-        throw new UnsupportedOperationException(type.getClass().getCanonicalName() + " " + type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static AccessSpecifier modifiersToAccessLevel(final int modifiers) {
-        if (Modifier.isPublic(modifiers)) {
-            return AccessSpecifier.PUBLIC;
-        }
-        if (Modifier.isProtected(modifiers)) {
-            return AccessSpecifier.PROTECTED;
-        }
-        if (Modifier.isPrivate(modifiers)) {
-            return AccessSpecifier.PRIVATE;
-        }
-        return AccessSpecifier.NONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

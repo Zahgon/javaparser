@@ -30,11 +30,11 @@ public class NoChange implements Change {
 
     @Override
     public Object getValue(ObservableProperty property, Node node) {
-        return property.getRawValue(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ObservableProperty getProperty() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -55,119 +55,53 @@ public class Javadoc {
     }
 
     public Javadoc addBlockTag(JavadocBlockTag blockTag) {
-        this.blockTags.add(blockTag);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * For tags like "@return good things" where
-     * tagName is "return",
-     * and the rest is content.
-     */
     public Javadoc addBlockTag(String tagName, String content) {
-        return addBlockTag(new JavadocBlockTag(tagName, content));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * For tags like "@param abc this is a parameter" where
-     * tagName is "param",
-     * parameter is "abc"
-     * and the rest is content.
-     */
     public Javadoc addBlockTag(String tagName, String parameter, String content) {
-        return addBlockTag(tagName, parameter + " " + content);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Javadoc addBlockTag(String tagName) {
-        return addBlockTag(tagName, "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the text content of the document. It does not containing trailing spaces and asterisks
-     * at the start of the line.
-     */
     public String toText() {
-        StringBuilder sb = new StringBuilder();
-        if (!description.isEmpty()) {
-            sb.append(description.toText());
-            sb.append(LineSeparator.SYSTEM);
-        }
-        if (!blockTags.isEmpty()) {
-            sb.append(LineSeparator.SYSTEM);
-        }
-        blockTags.forEach(bt -> {
-            sb.append(bt.toText());
-            sb.append(LineSeparator.SYSTEM);
-        });
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a JavadocComment, by formatting the text of the Javadoc using no indentation (expecting the pretty printer to do the formatting.)
-     */
     public JavadocComment toComment() {
-        return toComment("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a JavadocComment, by formatting the text of the Javadoc using the given indentation.
-     */
     public JavadocComment toComment(String indentation) {
-        for (char c : indentation.toCharArray()) {
-            if (!Character.isWhitespace(c)) {
-                throw new IllegalArgumentException(
-                        "The indentation string should be composed only by whitespace characters");
-            }
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(LineSeparator.SYSTEM);
-        final String text = toText();
-        String commentPrefix = isMarkdownComment ? "/// " : " * ";
-        if (!text.isEmpty()) {
-            for (String line : text.split(LineSeparator.SYSTEM.asRawString())) {
-                sb.append(indentation);
-                sb.append(commentPrefix);
-                sb.append(line);
-                sb.append(LineSeparator.SYSTEM);
-            }
-        }
-        if (isMarkdownComment) {
-            return new MarkdownComment(sb.toString());
-        } else {
-            sb.append(indentation);
-            sb.append(" ");
-            return new TraditionalJavadocComment(sb.toString());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavadocDescription getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the current List of associated JavadocBlockTags
-     */
     public List<JavadocBlockTag> getBlockTags() {
-        return this.blockTags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Javadoc document = (Javadoc) o;
-        return description.equals(document.description) && blockTags.equals(document.blockTags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = description.hashCode();
-        result = 31 * result + blockTags.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Javadoc{" + "description=" + description + ", blockTags=" + blockTags + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

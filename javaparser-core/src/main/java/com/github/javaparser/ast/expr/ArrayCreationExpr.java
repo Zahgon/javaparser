@@ -22,7 +22,6 @@ package com.github.javaparser.ast.expr;
 
 import static com.github.javaparser.StaticJavaParser.parseType;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.*;
 import com.github.javaparser.ast.observer.ObservableProperty;
@@ -74,11 +73,7 @@ public class ArrayCreationExpr extends Expression {
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public ArrayCreationExpr(
-            TokenRange tokenRange,
-            Type elementType,
-            NodeList<ArrayCreationLevel> levels,
-            ArrayInitializerExpr initializer) {
+    public ArrayCreationExpr(TokenRange tokenRange, Type elementType, NodeList<ArrayCreationLevel> levels, ArrayInitializerExpr initializer) {
         super(tokenRange);
         setElementType(elementType);
         setLevels(levels);
@@ -89,184 +84,107 @@ public class ArrayCreationExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<ArrayInitializerExpr> getInitializer() {
-        return Optional.ofNullable(initializer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Type getElementType() {
-        return elementType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the initializer
-     *
-     * @param initializer the initializer, can be null
-     * @return this, the ArrayCreationExpr
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ArrayCreationExpr setInitializer(final ArrayInitializerExpr initializer) {
-        if (initializer == this.initializer) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.INITIALIZER, this.initializer, initializer);
-        if (this.initializer != null) this.initializer.setParentNode(null);
-        this.initializer = initializer;
-        setAsParentNodeOf(initializer);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ArrayCreationExpr setElementType(final Type elementType) {
-        assertNotNull(elementType);
-        if (elementType == this.elementType) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ELEMENT_TYPE, this.elementType, elementType);
-        if (this.elementType != null) this.elementType.setParentNode(null);
-        this.elementType = elementType;
-        setAsParentNodeOf(elementType);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<ArrayCreationLevel> getLevels() {
-        return levels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ArrayCreationExpr setLevels(final NodeList<ArrayCreationLevel> levels) {
-        assertNotNull(levels);
-        if (levels == this.levels) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.LEVELS, this.levels, levels);
-        if (this.levels != null) this.levels.setParentNode(null);
-        this.levels = levels;
-        setAsParentNodeOf(levels);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Takes the element type and wraps it in an ArrayType for every array creation level.
-     */
     public Type createdType() {
-        Type result = elementType;
-        for (int i = 0; i < levels.size(); i++) {
-            result = new ArrayType(result, ArrayType.Origin.TYPE, new NodeList<>());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets this type to this class and try to import it to the {@link CompilationUnit} if needed
-     *
-     * @param typeClass the type
-     * @return this
-     */
     public ArrayCreationExpr setElementType(Class<?> typeClass) {
-        tryAddImportToParentCompilationUnit(typeClass);
-        return setElementType(parseType(typeClass.getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ArrayCreationExpr setElementType(final String type) {
-        return setElementType(parseType(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (initializer != null) {
-            if (node == initializer) {
-                removeInitializer();
-                return true;
-            }
-        }
-        for (int i = 0; i < levels.size(); i++) {
-            if (levels.get(i) == node) {
-                levels.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public ArrayCreationExpr removeInitializer() {
-        return setInitializer((ArrayInitializerExpr) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ArrayCreationExpr clone() {
-        return (ArrayCreationExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ArrayCreationExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.arrayCreationExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == elementType) {
-            setElementType((Type) replacementNode);
-            return true;
-        }
-        if (initializer != null) {
-            if (node == initializer) {
-                setInitializer((ArrayInitializerExpr) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < levels.size(); i++) {
-            if (levels.get(i) == node) {
-                levels.set(i, (ArrayCreationLevel) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isArrayCreationExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ArrayCreationExpr asArrayCreationExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifArrayCreationExpr(Consumer<ArrayCreationExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ArrayCreationExpr> toArrayCreationExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

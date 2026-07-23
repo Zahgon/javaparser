@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import static com.github.javaparser.symbolsolver.logic.AbstractTypeDeclaration.isRecordType;
-
 import com.github.javaparser.ast.AccessSpecifier;
 import com.github.javaparser.resolution.Context;
 import com.github.javaparser.resolution.MethodUsage;
@@ -47,6 +45,7 @@ import java.util.stream.Collectors;
 public class ReflectionMethodDeclaration implements ResolvedMethodDeclaration, TypeVariableResolutionCapability {
 
     private Method method;
+
     private TypeSolver typeSolver;
 
     public ReflectionMethodDeclaration(Method method, TypeSolver typeSolver) {
@@ -59,113 +58,90 @@ public class ReflectionMethodDeclaration implements ResolvedMethodDeclaration, T
 
     @Override
     public String getName() {
-        return method.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "{" + "method=" + method + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceTypeDeclaration declaringType() {
-        if (method.getDeclaringClass().isInterface()) {
-            return new ReflectionInterfaceDeclaration(method.getDeclaringClass(), typeSolver);
-        }
-        if (method.getDeclaringClass().isEnum()) {
-            return new ReflectionEnumDeclaration(method.getDeclaringClass(), typeSolver);
-        }
-        if (isRecordType(method.getDeclaringClass())) {
-            return new ReflectionRecordDeclaration(method.getDeclaringClass(), typeSolver);
-        }
-        return new ReflectionClassDeclaration(method.getDeclaringClass(), typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getReturnType() {
-        return ReflectionFactory.typeUsageFor(method.getGenericReturnType(), typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfParams() {
-        return method.getParameterTypes().length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedParameterDeclaration getParam(int i) {
-        boolean variadic = false;
-        if (method.isVarArgs()) {
-            variadic = i == (method.getParameterCount() - 1);
-        }
-        return new ReflectionParameterDeclaration(
-                method.getParameterTypes()[i],
-                method.getGenericParameterTypes()[i],
-                typeSolver,
-                variadic,
-                method.getParameters()[i].getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return Arrays.stream(method.getTypeParameters())
-                .map((refTp) -> new ReflectionTypeParameter(refTp, false, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodUsage resolveTypeVariables(Context context, List<ResolvedType> parameterTypes) {
-        return new MethodDeclarationCommonLogic(this, typeSolver).resolveTypeVariables(context, parameterTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAbstract() {
-        return Modifier.isAbstract(method.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDefaultMethod() {
-        return method.isDefault();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStatic() {
-        return Modifier.isStatic(method.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return ReflectionFactory.modifiersToAccessLevel(this.method.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfSpecifiedExceptions() {
-        return this.method.getExceptionTypes().length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getSpecifiedException(int index) {
-        if (index < 0 || index >= getNumberOfSpecifiedExceptions()) {
-            throw new IllegalArgumentException();
-        }
-        return ReflectionFactory.typeUsageFor(this.method.getExceptionTypes()[index], typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDescriptor() {
-        return TypeUtils.getMethodDescriptor(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

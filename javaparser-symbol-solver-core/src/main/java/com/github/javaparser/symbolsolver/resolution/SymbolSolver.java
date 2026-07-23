@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution;
 
 import com.github.javaparser.ast.Node;
@@ -54,99 +53,64 @@ public class SymbolSolver implements Solver {
 
     public SymbolSolver(TypeSolver typeSolver) {
         if (typeSolver == null) {
-            throw new IllegalArgumentException(
-                    "Missing Parameter - Cannot initialise a SymbolSolver, without a way to solve types.");
+            throw new IllegalArgumentException("Missing Parameter - Cannot initialise a SymbolSolver, without a way to solve types.");
         }
-
         this.typeSolver = typeSolver;
     }
 
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name, Context context) {
-        return context.solveSymbol(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name, Node node) {
-        return solveSymbol(name, JavaParserFactory.getContext(node, typeSolver));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Value> solveSymbolAsValue(String name, Context context) {
-        return context.solveSymbolAsValue(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Value> solveSymbolAsValue(String name, Node node) {
-        Context context = JavaParserFactory.getContext(node, typeSolver);
-        return solveSymbolAsValue(name, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<? extends ResolvedTypeDeclaration> solveType(String name, Context context) {
-        return context.solveType(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<? extends ResolvedTypeDeclaration> solveType(String name, Node node) {
-        return solveType(name, JavaParserFactory.getContext(node, typeSolver));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodUsage solveMethod(String methodName, List<ResolvedType> argumentsTypes, Context context) {
-        SymbolReference<ResolvedMethodDeclaration> decl = context.solveMethod(methodName, argumentsTypes, false);
-        if (!decl.isSolved()) {
-            throw new UnsolvedSymbolException(context.toString(), methodName);
-        }
-        return new MethodUsage(decl.getCorrespondingDeclaration());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodUsage solveMethod(String methodName, List<ResolvedType> argumentsTypes, Node node) {
-        return solveMethod(methodName, argumentsTypes, JavaParserFactory.getContext(node, typeSolver));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeDeclaration solveType(Type type) {
-        if (type instanceof ClassOrInterfaceType) {
-
-            // FIXME should call typesolver here!
-
-            String name = ((ClassOrInterfaceType) type).getNameWithScope();
-            SymbolReference<ResolvedTypeDeclaration> ref =
-                    JavaParserFactory.getContext(type, typeSolver).solveType(name);
-            if (!ref.isSolved()) {
-                throw new UnsolvedSymbolException(
-                        JavaParserFactory.getContext(type, typeSolver).toString(), name);
-            }
-            return ref.getCorrespondingDeclaration();
-        }
-        throw new UnsupportedOperationException(type.getClass().getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType solveTypeUsage(String name, Context context) {
-        Optional<ResolvedType> genericType = context.solveGenericType(name);
-        if (genericType.isPresent()) {
-            return genericType.get();
-        }
-        ResolvedReferenceTypeDeclaration typeDeclaration = typeSolver.solveType(name);
-        return new ReferenceTypeImpl(typeDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Solve any possible visible symbols including: fields, internal types, type variables, the type itself or its
-     * containers.
-     * <p>
-     * It should contain its own private fields but not inherited private fields.
-     */
     @Override
-    public SymbolReference<? extends ResolvedValueDeclaration> solveSymbolInType(
-            ResolvedTypeDeclaration typeDeclaration, String name) {
-        if (typeDeclaration instanceof SymbolResolutionCapability) {
-            return ((SymbolResolutionCapability) typeDeclaration).solveSymbol(name, typeSolver);
-        }
-        return SymbolReference.unsolved();
+    public SymbolReference<? extends ResolvedValueDeclaration> solveSymbolInType(ResolvedTypeDeclaration typeDeclaration, String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,8 +121,7 @@ public class SymbolSolver implements Solver {
      */
     @Override
     @Deprecated
-    public SymbolReference<ResolvedTypeDeclaration> solveTypeInType(
-            ResolvedTypeDeclaration typeDeclaration, String name) {
+    public SymbolReference<ResolvedTypeDeclaration> solveTypeInType(ResolvedTypeDeclaration typeDeclaration, String name) {
         if (typeDeclaration instanceof JavaParserClassDeclaration) {
             return ((JavaParserClassDeclaration) typeDeclaration).solveType(name);
         }
@@ -168,28 +131,7 @@ public class SymbolSolver implements Solver {
         return SymbolReference.unsolved();
     }
 
-    /**
-     * Convert a {@link Class} into the corresponding {@link ResolvedType}.
-     *
-     * @param clazz The class to be converted.
-     *
-     * @return The class resolved.
-     */
     public ResolvedType classToResolvedType(Class<?> clazz) {
-        if (clazz.isPrimitive()) {
-            return ResolvedPrimitiveType.byName(clazz.getName());
-        }
-
-        ResolvedReferenceTypeDeclaration declaration;
-        if (clazz.isAnnotation()) {
-            declaration = new ReflectionAnnotationDeclaration(clazz, typeSolver);
-        } else if (clazz.isEnum()) {
-            declaration = new ReflectionEnumDeclaration(clazz, typeSolver);
-        } else if (clazz.isInterface()) {
-            declaration = new ReflectionInterfaceDeclaration(clazz, typeSolver);
-        } else {
-            declaration = new ReflectionClassDeclaration(clazz, typeSolver);
-        }
-        return new ReferenceTypeImpl(declaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

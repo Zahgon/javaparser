@@ -31,24 +31,21 @@ public interface ResolvedEnumDeclaration extends ResolvedReferenceTypeDeclaratio
 
     @Override
     default boolean isEnum() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ResolvedEnumDeclaration asEnum() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<ResolvedEnumConstantDeclaration> getEnumConstants();
 
     default boolean hasEnumConstant(String name) {
-        return getEnumConstants().stream().anyMatch(c -> c.getName().equals(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResolvedEnumConstantDeclaration getEnumConstant(final String name) {
-        return getEnumConstants().stream()
-                .filter(c -> c.getName().equals(name))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("No constant named " + name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

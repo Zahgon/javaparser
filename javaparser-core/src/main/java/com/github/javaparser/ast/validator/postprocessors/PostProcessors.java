@@ -40,28 +40,22 @@ public class PostProcessors {
     }
 
     public List<Processor> getPostProcessors() {
-        return postProcessors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PostProcessors remove(Processor postProcessor) {
-        if (!postProcessors.remove(postProcessor)) {
-            throw new AssertionError("Trying to remove a post processor that isn't there.");
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PostProcessors replace(Processor oldProcessor, Processor newProcessor) {
-        remove(oldProcessor);
-        add(newProcessor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PostProcessors add(Processor newProcessor) {
-        postProcessors.add(newProcessor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void postProcess(ParseResult<? extends Node> result, ParserConfiguration configuration) {
-        postProcessors.forEach(pp -> pp.postProcess(result, configuration));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

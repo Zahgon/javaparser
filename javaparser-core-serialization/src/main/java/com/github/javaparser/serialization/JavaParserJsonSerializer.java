@@ -22,7 +22,6 @@ package com.github.javaparser.serialization;
 
 import static com.github.javaparser.utils.Utils.decapitalize;
 import static java.util.Objects.requireNonNull;
-
 import com.github.javaparser.JavaToken;
 import com.github.javaparser.Range;
 import com.github.javaparser.TokenRange;
@@ -39,21 +38,8 @@ import jakarta.json.stream.JsonGenerator;
  */
 public class JavaParserJsonSerializer {
 
-    /**
-     * Serializes node and all its children into json. Any node siblings will be ignored.
-     *
-     * @param node the node that will be the root level json object
-     * @param generator the json-p generator for writing the json
-     * @see <a href="https://javaee.github.io/jsonp/">json-p</a>
-     */
     public void serialize(Node node, JsonGenerator generator) {
-        requireNonNull(node);
-        Log.info("Serializing Node to JSON.");
-        try {
-            serialize(null, node, generator);
-        } finally {
-            generator.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,9 +51,7 @@ public class JavaParserJsonSerializer {
      */
     private void serialize(String nodeName, Node node, JsonGenerator generator) {
         requireNonNull(node);
-        BaseNodeMetaModel nodeMetaModel = JavaParserMetaModel.getNodeMetaModel(node.getClass())
-                .orElseThrow(() -> new IllegalStateException("Unknown Node: " + node.getClass()));
-
+        BaseNodeMetaModel nodeMetaModel = JavaParserMetaModel.getNodeMetaModel(node.getClass()).orElseThrow(() -> new IllegalStateException("Unknown Node: " + node.getClass()));
         if (nodeName == null) {
             generator.writeStartObject();
         } else {
@@ -96,54 +80,29 @@ public class JavaParserJsonSerializer {
         generator.writeEnd();
     }
 
-    /***
-     * This method writes json for properties not included in meta model (i.e., RANGE and TOKEN_RANGE).
-     * This method could be overriden so that - for example - tokens are not written to json to save space
-     *
-     * @see com.github.javaparser.metamodel.BaseNodeMetaModel#getAllPropertyMetaModels()
-     */
     protected void writeNonMetaProperties(Node node, JsonGenerator generator) {
-        this.writeRange(node, generator);
-        this.writeTokens(node, generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void writeRange(Node node, JsonGenerator generator) {
-        if (node.hasRange()) {
-            Range range = node.getRange().get();
-            generator.writeStartObject(JsonNode.RANGE.propertyKey);
-            generator.write(JsonRange.BEGIN_LINE.propertyKey, range.begin.line);
-            generator.write(JsonRange.BEGIN_COLUMN.propertyKey, range.begin.column);
-            generator.write(JsonRange.END_LINE.propertyKey, range.end.line);
-            generator.write(JsonRange.END_COLUMN.propertyKey, range.end.column);
-            generator.writeEnd();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void writeTokens(Node node, JsonGenerator generator) {
-        if (node.getTokenRange().isPresent()) {
-            TokenRange tokenRange = node.getTokenRange().get();
-            generator.writeStartObject(JsonNode.TOKEN_RANGE.propertyKey);
-            writeToken(JsonTokenRange.BEGIN_TOKEN.propertyKey, tokenRange.getBegin(), generator);
-            writeToken(JsonTokenRange.END_TOKEN.propertyKey, tokenRange.getEnd(), generator);
-            generator.writeEnd();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void writeToken(String name, JavaToken token, JsonGenerator generator) {
-        generator.writeStartObject(name);
-        generator.write(JsonToken.KIND.propertyKey, token.getKind());
-        generator.write(JsonToken.TEXT.propertyKey, token.getText());
-        generator.writeEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * excludes properties from meta model (except comment)
-     **/
+     */
     public enum JsonNode {
-        RANGE("range"),
-        TOKEN_RANGE("tokenRange"),
-        COMMENT(decapitalize(JavaParserMetaModel.commentMetaModel.getTypeName())),
-        CLASS("!");
+
+        RANGE("range"), TOKEN_RANGE("tokenRange"), COMMENT(decapitalize(JavaParserMetaModel.commentMetaModel.getTypeName())), CLASS("!");
+
         final String propertyKey;
 
         JsonNode(String p) {
@@ -151,15 +110,14 @@ public class JavaParserJsonSerializer {
         }
 
         public String toString() {
-            return this.propertyKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public enum JsonRange {
-        BEGIN_LINE("beginLine"),
-        BEGIN_COLUMN("beginColumn"),
-        END_LINE("endLine"),
-        END_COLUMN("endColumn");
+
+        BEGIN_LINE("beginLine"), BEGIN_COLUMN("beginColumn"), END_LINE("endLine"), END_COLUMN("endColumn");
+
         final String propertyKey;
 
         JsonRange(String p) {
@@ -167,13 +125,14 @@ public class JavaParserJsonSerializer {
         }
 
         public String toString() {
-            return this.propertyKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public enum JsonTokenRange {
-        BEGIN_TOKEN("beginToken"),
-        END_TOKEN("endToken");
+
+        BEGIN_TOKEN("beginToken"), END_TOKEN("endToken");
+
         final String propertyKey;
 
         JsonTokenRange(String p) {
@@ -181,13 +140,14 @@ public class JavaParserJsonSerializer {
         }
 
         public String toString() {
-            return this.propertyKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public enum JsonToken {
-        TEXT("text"),
-        KIND("kind");
+
+        TEXT("text"), KIND("kind");
+
         final String propertyKey;
 
         JsonToken(String p) {
@@ -195,7 +155,7 @@ public class JavaParserJsonSerializer {
         }
 
         public String toString() {
-            return this.propertyKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

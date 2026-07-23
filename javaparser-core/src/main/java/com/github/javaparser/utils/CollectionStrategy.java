@@ -42,41 +42,10 @@ public interface CollectionStrategy {
     ProjectRoot collect(Path path);
 
     default Optional<Path> getRoot(Path file) {
-        try {
-            final JavaParser javaParser = new JavaParser(getParserConfiguration());
-            final ParseResult<CompilationUnit> parseResult = javaParser.parse(file);
-            if (parseResult.isSuccessful()) {
-                if (parseResult.getResult().isPresent()) {
-                    final Optional<CompilationUnit.Storage> storage =
-                            parseResult.getResult().flatMap(CompilationUnit::getStorage);
-                    if (storage.isPresent()) {
-                        if ("module-info.java".equals(storage.get().getFileName())) {
-                            // module-info.java is useless for finding the source root, since it can be placed in any
-                            // directory.
-                            return Optional.empty();
-                        }
-                        return storage.map(CompilationUnit.Storage::getSourceRoot);
-                    }
-                    Log.info(
-                            "Storage information not present -- an issue with providing a string rather than file reference?");
-                }
-                Log.info("Parse result not present");
-            }
-            Log.info("Parsing was not successful.");
-            Log.info(
-                    "There were (%d) problems parsing file: %s",
-                    () -> parseResult.getProblems().size(), parseResult::getProblems);
-        } catch (ParseProblemException e) {
-            Log.info("Problem parsing file %s : %s", () -> file, () -> e.getLocalizedMessage());
-        } catch (RuntimeException e) {
-            Log.info("Could not parse file %s : %s", () -> file, () -> e.getLocalizedMessage());
-        } catch (IOException e) {
-            Log.info("Could not read file %s : %s", () -> file, () -> e.getLocalizedMessage());
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default PathMatcher getPathMatcher(String pattern) {
-        return FileSystems.getDefault().getPathMatcher(pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

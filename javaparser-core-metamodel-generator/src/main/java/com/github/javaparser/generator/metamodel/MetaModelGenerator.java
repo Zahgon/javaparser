@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.metamodel;
 
 import static com.github.javaparser.utils.Utils.decapitalize;
-
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
@@ -50,46 +48,40 @@ import java.util.List;
 public class MetaModelGenerator extends AbstractGenerator {
 
     static final String BASE_NODE_META_MODEL = "BaseNodeMetaModel";
+
     static final String METAMODEL_PACKAGE = "com.github.javaparser.metamodel";
 
     /**
      * Note that order of this list is manually set and maintained.
      */
     private static final List<Class<? extends Node>> ALL_NODE_CLASSES = new ArrayList<Class<? extends Node>>() {
+
         {
             /* Base classes go first, so we don't have to do any sorting to make sure
             generated classes can refer to their base generated classes without
             being afraid those are not initialized yet. */
-
             // Fully qualified names used to make logical groupings (somewhat) more explicit.
-
             //
             add(com.github.javaparser.ast.Node.class);
-
             add(com.github.javaparser.ast.body.BodyDeclaration.class);
             add(com.github.javaparser.ast.body.CallableDeclaration.class);
             add(com.github.javaparser.ast.expr.Expression.class);
             add(com.github.javaparser.ast.stmt.Statement.class);
             add(com.github.javaparser.ast.type.Type.class);
-
             add(com.github.javaparser.ast.expr.AnnotationExpr.class);
             add(com.github.javaparser.ast.type.ReferenceType.class);
             add(com.github.javaparser.ast.body.TypeDeclaration.class);
-
             add(com.github.javaparser.ast.expr.LiteralExpr.class);
             add(com.github.javaparser.ast.expr.LiteralStringValueExpr.class);
             add(com.github.javaparser.ast.expr.StringLiteralExpr.class);
-
             add(com.github.javaparser.ast.modules.ModuleDeclaration.class);
             add(com.github.javaparser.ast.modules.ModuleDirective.class);
-
             //
             add(com.github.javaparser.ast.ArrayCreationLevel.class);
             add(com.github.javaparser.ast.CompilationUnit.class);
             add(com.github.javaparser.ast.ImportDeclaration.class);
             add(com.github.javaparser.ast.Modifier.class);
             add(com.github.javaparser.ast.PackageDeclaration.class);
-
             //
             add(com.github.javaparser.ast.body.AnnotationDeclaration.class);
             add(com.github.javaparser.ast.body.AnnotationMemberDeclaration.class);
@@ -105,14 +97,13 @@ public class MetaModelGenerator extends AbstractGenerator {
             add(com.github.javaparser.ast.body.RecordDeclaration.class);
             add(CompactConstructorDeclaration.class);
             add(com.github.javaparser.ast.body.VariableDeclarator.class);
-
-            add(com.github.javaparser.ast.comments.Comment.class); // First, as it is the base of other comment types
+            // First, as it is the base of other comment types
+            add(com.github.javaparser.ast.comments.Comment.class);
             add(com.github.javaparser.ast.comments.JavadocComment.class);
             add(com.github.javaparser.ast.comments.BlockComment.class);
             add(com.github.javaparser.ast.comments.TraditionalJavadocComment.class);
             add(com.github.javaparser.ast.comments.LineComment.class);
             add(com.github.javaparser.ast.comments.MarkdownComment.class);
-
             add(com.github.javaparser.ast.expr.ArrayAccessExpr.class);
             add(com.github.javaparser.ast.expr.ArrayCreationExpr.class);
             add(com.github.javaparser.ast.expr.ArrayInitializerExpr.class);
@@ -153,7 +144,6 @@ public class MetaModelGenerator extends AbstractGenerator {
             add(com.github.javaparser.ast.expr.UnaryExpr.class);
             add(com.github.javaparser.ast.expr.MatchAllPatternExpr.class);
             add(com.github.javaparser.ast.expr.VariableDeclarationExpr.class);
-
             add(com.github.javaparser.ast.stmt.AssertStmt.class);
             add(com.github.javaparser.ast.stmt.BlockStmt.class);
             add(com.github.javaparser.ast.stmt.BreakStmt.class);
@@ -178,7 +168,6 @@ public class MetaModelGenerator extends AbstractGenerator {
             add(com.github.javaparser.ast.stmt.UnparsableStmt.class);
             add(com.github.javaparser.ast.stmt.WhileStmt.class);
             add(com.github.javaparser.ast.stmt.YieldStmt.class);
-
             add(com.github.javaparser.ast.type.ArrayType.class);
             add(com.github.javaparser.ast.type.ClassOrInterfaceType.class);
             add(com.github.javaparser.ast.type.IntersectionType.class);
@@ -189,7 +178,6 @@ public class MetaModelGenerator extends AbstractGenerator {
             add(com.github.javaparser.ast.type.VarType.class);
             add(com.github.javaparser.ast.type.VoidType.class);
             add(com.github.javaparser.ast.type.WildcardType.class);
-
             add(com.github.javaparser.ast.modules.ModuleExportsDirective.class);
             add(com.github.javaparser.ast.modules.ModuleOpensDirective.class);
             add(com.github.javaparser.ast.modules.ModuleProvidesDirective.class);
@@ -203,96 +191,54 @@ public class MetaModelGenerator extends AbstractGenerator {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 1) {
-            throw new RuntimeException("Need 1 parameter: the JavaParser source checkout root directory.");
-        }
-        final Path root = Paths.get(args[0], "..", "javaparser-core", "src", "main", "java");
-        final ParserConfiguration parserConfiguration = new ParserConfiguration()
-                .setLanguageLevel(ParserConfiguration.LanguageLevel.RAW)
-                .setStoreTokens(false);
-        final SourceRoot sourceRoot = new SourceRoot(root, parserConfiguration);
-        PrinterConfiguration config = new DefaultPrinterConfiguration()
-                .addOption(new DefaultConfigurationOption(ConfigOption.END_OF_LINE_CHARACTER, ("\n")));
-        Printer printer = new DefaultPrettyPrinter(config);
-        sourceRoot.setPrinter(printer::print);
-        StaticJavaParser.setConfiguration(parserConfiguration);
-
-        new MetaModelGenerator(sourceRoot).generate();
-
-        sourceRoot.saveAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void generate() throws Exception {
-        final CompilationUnit javaParserMetaModelCu = sourceRoot.parse(METAMODEL_PACKAGE, "JavaParserMetaModel.java");
-        javaParserMetaModelCu.setBlockComment(COPYRIGHT_NOTICE_JP_CORE);
-
-        generateNodeMetaModels(javaParserMetaModelCu, sourceRoot);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void generateNodeMetaModels(CompilationUnit javaParserMetaModelCu, SourceRoot sourceRoot)
-            throws NoSuchMethodException {
-        final ClassOrInterfaceDeclaration metaModelCoid =
-                javaParserMetaModelCu.getClassByName("JavaParserMetaModel").get();
-
+    private void generateNodeMetaModels(CompilationUnit javaParserMetaModelCu, SourceRoot sourceRoot) throws NoSuchMethodException {
+        final ClassOrInterfaceDeclaration metaModelCoid = javaParserMetaModelCu.getClassByName("JavaParserMetaModel").get();
         // Initialiser methods
-        final MethodDeclaration initializeNodeMetaModelsMethod =
-                metaModelCoid.getMethodsByName("initializeNodeMetaModels").get(0);
-        final MethodDeclaration initializePropertyMetaModelsMethod =
-                metaModelCoid.getMethodsByName("initializePropertyMetaModels").get(0);
-        final MethodDeclaration initializeConstructorParametersVariable = metaModelCoid
-                .getMethodsByName("initializeConstructorParameters")
-                .get(0);
-
+        final MethodDeclaration initializeNodeMetaModelsMethod = metaModelCoid.getMethodsByName("initializeNodeMetaModels").get(0);
+        final MethodDeclaration initializePropertyMetaModelsMethod = metaModelCoid.getMethodsByName("initializePropertyMetaModels").get(0);
+        final MethodDeclaration initializeConstructorParametersVariable = metaModelCoid.getMethodsByName("initializeConstructorParameters").get(0);
         // Ensure annotation `@Generated` is added to indicate the contents of each are generated.
         annotateGenerated(initializeNodeMetaModelsMethod);
         annotateGenerated(initializePropertyMetaModelsMethod);
         annotateGenerated(initializeConstructorParametersVariable);
-
         // Empty the body of the initialiser methods, to be (re-)generated below.
-        final NodeList<Statement> initializeNodeMetaModelsStatements =
-                initializeNodeMetaModelsMethod.getBody().get().getStatements();
-        final NodeList<Statement> initializePropertyMetaModelsStatements =
-                initializePropertyMetaModelsMethod.getBody().get().getStatements();
-        final NodeList<Statement> initializeConstructorParametersStatements =
-                initializeConstructorParametersVariable.getBody().get().getStatements();
+        final NodeList<Statement> initializeNodeMetaModelsStatements = initializeNodeMetaModelsMethod.getBody().get().getStatements();
+        final NodeList<Statement> initializePropertyMetaModelsStatements = initializePropertyMetaModelsMethod.getBody().get().getStatements();
+        final NodeList<Statement> initializeConstructorParametersStatements = initializeConstructorParametersVariable.getBody().get().getStatements();
         initializeNodeMetaModelsStatements.clear();
         initializePropertyMetaModelsStatements.clear();
         initializeConstructorParametersStatements.clear();
-
         // Remove fields, to be (re-)generated  below.
-        metaModelCoid.getFields().stream()
-                .filter(f -> f.getVariable(0).getNameAsString().endsWith("MetaModel"))
-                .forEach(Node::remove);
-
+        metaModelCoid.getFields().stream().filter(f -> f.getVariable(0).getNameAsString().endsWith("MetaModel")).forEach(Node::remove);
         // Do the generation of each node metamodel class.
         final NodeMetaModelGenerator nodeMetaModelGenerator = new NodeMetaModelGenerator(sourceRoot);
         for (Class<? extends Node> nodeClass : ALL_NODE_CLASSES) {
-            nodeMetaModelGenerator.generate(
-                    nodeClass,
-                    metaModelCoid,
-                    initializeNodeMetaModelsStatements,
-                    initializePropertyMetaModelsStatements,
-                    initializeConstructorParametersStatements,
-                    sourceRoot);
+            nodeMetaModelGenerator.generate(nodeClass, metaModelCoid, initializeNodeMetaModelsStatements, initializePropertyMetaModelsStatements, initializeConstructorParametersStatements, sourceRoot);
         }
-
         // TODO: Document why sorting occurs.
         initializeNodeMetaModelsStatements.sort(Comparator.comparing(Node::toString));
     }
 
     static boolean isNode(Class<?> c) {
-        return Node.class.isAssignableFrom(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static String nodeMetaModelName(Class<?> c) {
-        return c.getSimpleName() + "MetaModel";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static String propertyMetaModelFieldName(Field field) {
-        return field.getName() + "PropertyMetaModel";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static String nodeMetaModelFieldName(Class<?> nodeClass) {
-        return decapitalize(nodeMetaModelName(nodeClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@
 package com.github.javaparser;
 
 import static com.github.javaparser.ParserConfiguration.LanguageLevel.POPULAR;
-
 import com.github.javaparser.UnicodeEscapeProcessingProvider.PositionMapping;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.Node;
@@ -230,27 +229,7 @@ public class ParserConfiguration {
 
         final PostProcessors postProcessor;
 
-        private static final LanguageLevel[] yieldSupport = new LanguageLevel[] {
-            JAVA_13,
-            JAVA_13_PREVIEW,
-            JAVA_14,
-            JAVA_14_PREVIEW,
-            JAVA_15,
-            JAVA_15_PREVIEW,
-            JAVA_16,
-            JAVA_16_PREVIEW,
-            JAVA_17,
-            JAVA_17_PREVIEW,
-            JAVA_18,
-            JAVA_19,
-            JAVA_20,
-            JAVA_21,
-            JAVA_22,
-            JAVA_23,
-            JAVA_24,
-            JAVA_25,
-            JAVA_26
-        };
+        private static final LanguageLevel[] yieldSupport = new LanguageLevel[] { JAVA_13, JAVA_13_PREVIEW, JAVA_14, JAVA_14_PREVIEW, JAVA_15, JAVA_15_PREVIEW, JAVA_16, JAVA_16_PREVIEW, JAVA_17, JAVA_17_PREVIEW, JAVA_18, JAVA_19, JAVA_20, JAVA_21, JAVA_22, JAVA_23, JAVA_24, JAVA_25, JAVA_26 };
 
         LanguageLevel(Validator validator, PostProcessors postProcessor) {
             this.validator = validator;
@@ -258,7 +237,7 @@ public class ParserConfiguration {
         }
 
         public boolean isYieldSupported() {
-            return Arrays.stream(yieldSupport).anyMatch(level -> level == this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -293,23 +272,12 @@ public class ParserConfiguration {
 
         @Override
         public Provider preProcess(Provider innerProvider) {
-            if (isPreprocessUnicodeEscapes()) {
-                _unicodeDecoder = new UnicodeEscapeProcessingProvider(innerProvider);
-                return _unicodeDecoder;
-            }
-            return innerProvider;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void postProcess(ParseResult<? extends Node> result, ParserConfiguration configuration) {
-            if (isPreprocessUnicodeEscapes()) {
-                result.getResult().ifPresent(root -> {
-                    PositionMapping mapping = _unicodeDecoder.getPositionMapping();
-                    if (!mapping.isEmpty()) {
-                        root.walk(node -> node.getRange().ifPresent(range -> node.setRange(mapping.transform(range))));
-                    }
-                });
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -319,25 +287,12 @@ public class ParserConfiguration {
 
         @Override
         public Provider preProcess(Provider innerProvider) {
-            if (isDetectOriginalLineSeparator()) {
-                _lineEndingProcessingProvider = new LineEndingProcessingProvider(innerProvider);
-                return _lineEndingProcessingProvider;
-            }
-            return innerProvider;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void postProcess(ParseResult<? extends Node> result, ParserConfiguration configuration) {
-            if (isDetectOriginalLineSeparator()) {
-                result.getResult().ifPresent(rootNode -> {
-                    LineSeparator detectedLineSeparator = _lineEndingProcessingProvider.getDetectedLineEnding();
-                    // Set the line ending on the root node
-                    rootNode.setData(Node.LINE_SEPARATOR_KEY, detectedLineSeparator);
-                    // // Set the line ending on all children of the root node -- FIXME: Should ignore """textblocks"""
-                    // rootNode.findAll(Node.class)
-                    // .forEach(node -> node.setData(Node.LINE_SEPARATOR_KEY, detectedLineSeparator));
-                });
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -348,191 +303,121 @@ public class ParserConfiguration {
 
             @Override
             public void postProcess(ParseResult<? extends Node> result, ParserConfiguration configuration) {
-                if (configuration.isAttributeComments()) {
-                    result.ifSuccessful(resultNode -> result.getCommentsCollection()
-                            .ifPresent(comments -> new CommentsInserter(configuration)
-                                    .insertComments(resultNode, comments.copy().getComments())));
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
         processors.add(() -> new Processor() {
 
             @Override
             public void postProcess(ParseResult<? extends Node> result, ParserConfiguration configuration) {
-                LanguageLevel languageLevel = getLanguageLevel();
-                if (languageLevel != null) {
-                    if (languageLevel.postProcessor != null) {
-                        languageLevel.postProcessor.postProcess(result, configuration);
-                    }
-                    if (languageLevel.validator != null) {
-                        languageLevel.validator.accept(
-                                result.getResult().get(), new ProblemReporter(newProblem -> result.getProblems()
-                                        .add(newProblem)));
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
         processors.add(() -> new Processor() {
 
             @Override
             public void postProcess(ParseResult<? extends Node> result, ParserConfiguration configuration) {
-                configuration
-                        .getSymbolResolver()
-                        .ifPresent(symbolResolver -> result.ifSuccessful(resultNode -> {
-                            if (resultNode instanceof CompilationUnit) {
-                                resultNode.setData(Node.SYMBOL_RESOLVER_KEY, symbolResolver);
-                            }
-                        }));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
         processors.add(() -> new Processor() {
 
             @Override
             public void postProcess(ParseResult<? extends Node> result, ParserConfiguration configuration) {
-                if (configuration.isLexicalPreservationEnabled()) {
-                    result.ifSuccessful(resultNode -> {
-                        LexicalPreservingPrinter.setup(resultNode);
-                        resultNode.setData(Node.PRINTER_KEY, new DefaultLexicalPreservingPrinter());
-                    });
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
 
     public boolean isAttributeComments() {
-        return attributeComments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Whether to run CommentsInserter, which will put the comments that were found in the source code into the comment
-     * and javadoc fields of the nodes it thinks they refer to.
-     */
     public ParserConfiguration setAttributeComments(boolean attributeComments) {
-        this.attributeComments = attributeComments;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDoNotAssignCommentsPrecedingEmptyLines() {
-        return doNotAssignCommentsPrecedingEmptyLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ParserConfiguration setDoNotAssignCommentsPrecedingEmptyLines(
-            boolean doNotAssignCommentsPrecedingEmptyLines) {
-        this.doNotAssignCommentsPrecedingEmptyLines = doNotAssignCommentsPrecedingEmptyLines;
-        return this;
+    public ParserConfiguration setDoNotAssignCommentsPrecedingEmptyLines(boolean doNotAssignCommentsPrecedingEmptyLines) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIgnoreAnnotationsWhenAttributingComments() {
-        return ignoreAnnotationsWhenAttributingComments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ParserConfiguration setIgnoreAnnotationsWhenAttributingComments(
-            boolean ignoreAnnotationsWhenAttributingComments) {
-        this.ignoreAnnotationsWhenAttributingComments = ignoreAnnotationsWhenAttributingComments;
-        return this;
+    public ParserConfiguration setIgnoreAnnotationsWhenAttributingComments(boolean ignoreAnnotationsWhenAttributingComments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ParserConfiguration setStoreTokens(boolean storeTokens) {
-        this.storeTokens = storeTokens;
-        if (!storeTokens) {
-            setAttributeComments(false);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isStoreTokens() {
-        return storeTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTabSize() {
-        return tabSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When a TAB character is encountered during parsing, the column position will be increased by this value.
-     * By default it is 1.
-     */
     public ParserConfiguration setTabSize(int tabSize) {
-        this.tabSize = tabSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Disabled by default.
-     * When this is enabled, LexicalPreservingPrinter.print can be used to reproduce
-     * the original formatting of the file.
-     */
     public ParserConfiguration setLexicalPreservationEnabled(boolean lexicalPreservationEnabled) {
-        this.lexicalPreservationEnabled = lexicalPreservationEnabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLexicalPreservationEnabled() {
-        return lexicalPreservationEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve the SymbolResolver to be used while parsing, if any.
-     */
     public Optional<SymbolResolver> getSymbolResolver() {
-        return Optional.ofNullable(symbolResolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the SymbolResolver to be injected while parsing.
-     */
     public ParserConfiguration setSymbolResolver(SymbolResolver symbolResolver) {
-        this.symbolResolver = symbolResolver;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Supplier<Processor>> getProcessors() {
-        return processors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ParserConfiguration setLanguageLevel(LanguageLevel languageLevel) {
-        this.languageLevel = languageLevel;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LanguageLevel getLanguageLevel() {
-        return languageLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When set to true, unicode escape handling is done by preprocessing the whole input,
-     * meaning that all unicode escapes are turned into unicode characters before parsing.
-     * That means the AST will never contain literal unicode escapes. However,
-     * positions in the AST will point to the original input, which is exactly the same as without this option.
-     * Without this option enabled, the unicode escapes will not be processed and are transfered intact to the AST.
-     */
     public ParserConfiguration setPreprocessUnicodeEscapes(boolean preprocessUnicodeEscapes) {
-        this.preprocessUnicodeEscapes = preprocessUnicodeEscapes;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPreprocessUnicodeEscapes() {
-        return preprocessUnicodeEscapes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ParserConfiguration setDetectOriginalLineSeparator(boolean detectOriginalLineSeparator) {
-        this.detectOriginalLineSeparator = detectOriginalLineSeparator;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDetectOriginalLineSeparator() {
-        return detectOriginalLineSeparator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Charset getCharacterEncoding() {
-        return characterEncoding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The character encoding used for reading input from files and streams. By default UTF8 is used.
-     */
     public ParserConfiguration setCharacterEncoding(Charset characterEncoding) {
-        this.characterEncoding = characterEncoding;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typesolvers;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -36,63 +35,45 @@ import java.util.Objects;
 public class MemoryTypeSolver implements TypeSolver {
 
     private TypeSolver parent;
+
     private Map<String, ResolvedReferenceTypeDeclaration> declarationMap = new HashMap<>();
 
     @Override
     public String toString() {
-        return "MemoryTypeSolver{" + "parent=" + parent + ", declarationMap=" + declarationMap + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof MemoryTypeSolver)) return false;
-
-        MemoryTypeSolver that = (MemoryTypeSolver) o;
-
-        if (parent != null ? !parent.equals(that.parent) : that.parent != null) return false;
-        return !(declarationMap != null ? !declarationMap.equals(that.declarationMap) : that.declarationMap != null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = parent != null ? parent.hashCode() : 0;
-        result = 31 * result + (declarationMap != null ? declarationMap.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeSolver getParent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setParent(TypeSolver parent) {
-        Objects.requireNonNull(parent);
-        if (this.parent != null) {
-            throw new IllegalStateException("This TypeSolver already has a parent.");
-        }
-        if (parent == this) {
-            throw new IllegalStateException("The parent of this TypeSolver cannot be itself.");
-        }
-        this.parent = parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDeclaration(String name, ResolvedReferenceTypeDeclaration typeDeclaration) {
-        this.declarationMap.put(name, typeDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveType(String name) {
-        if (declarationMap.containsKey(name)) {
-            return SymbolReference.solved(declarationMap.get(name));
-        }
-        return SymbolReference.unsolved();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(
-            String qualifiedModuleName, String simpleTypeName) {
-        throw new UnsupportedOperationException("Resolving types in modules not yet supported by MemoryTypeSolver");
+    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(String qualifiedModuleName, String simpleTypeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

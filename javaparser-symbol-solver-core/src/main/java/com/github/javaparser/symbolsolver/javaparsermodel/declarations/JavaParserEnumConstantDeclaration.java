@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import static com.github.javaparser.resolution.Navigator.demandParentNode;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.EnumDeclaration;
 import com.github.javaparser.resolution.TypeSolver;
@@ -37,36 +35,30 @@ import java.util.Optional;
 public class JavaParserEnumConstantDeclaration implements ResolvedEnumConstantDeclaration {
 
     private TypeSolver typeSolver;
+
     private com.github.javaparser.ast.body.EnumConstantDeclaration wrappedNode;
 
-    public JavaParserEnumConstantDeclaration(
-            com.github.javaparser.ast.body.EnumConstantDeclaration wrappedNode, TypeSolver typeSolver) {
+    public JavaParserEnumConstantDeclaration(com.github.javaparser.ast.body.EnumConstantDeclaration wrappedNode, TypeSolver typeSolver) {
         this.wrappedNode = wrappedNode;
         this.typeSolver = typeSolver;
     }
 
     @Override
     public ResolvedType getType() {
-        return new ReferenceTypeImpl(
-                new JavaParserEnumDeclaration((EnumDeclaration) demandParentNode(wrappedNode), typeSolver));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return wrappedNode.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the JavaParser node associated with this JavaParserEnumConstantDeclaration.
-     *
-     * @return A visitable JavaParser node wrapped by this object.
-     */
     public com.github.javaparser.ast.body.EnumConstantDeclaration getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

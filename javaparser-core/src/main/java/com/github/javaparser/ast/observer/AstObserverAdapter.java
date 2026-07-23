@@ -27,21 +27,21 @@ public abstract class AstObserverAdapter implements AstObserver {
 
     @Override
     public void propertyChange(Node observedNode, ObservableProperty property, Object oldValue, Object newValue) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void parentChange(Node observedNode, Node previousParent, Node newParent) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void listChange(NodeList<?> observedNode, ListChangeType type, int index, Node nodeAddedOrRemoved) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void listReplacement(NodeList<?> observedNode, int index, Node oldNode, Node newNode) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

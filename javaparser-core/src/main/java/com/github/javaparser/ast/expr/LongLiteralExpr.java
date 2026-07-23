@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.expr;
 
 import static com.github.javaparser.utils.Utils.hasUnaryMinusAsParent;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -84,13 +83,13 @@ public class LongLiteralExpr extends LiteralStringValueExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,26 +117,8 @@ public class LongLiteralExpr extends LiteralStringValueExpr {
         return Long.parseLong(result);
     }
 
-    /**
-     * This function returns a representation of the literal value as a number. This will return a long, except for the
-     * case when the literal has the value {@code 9223372036854775808L}. This special literal is only allowed in
-     * the expression {@code -9223372036854775808L} which represents <code>Long.MIN_VALUE</code>). However
-     * 9223372036854775808 (2^63) is out of range of long, which is -(2^63) to (2^63)-1 and thus a BigInteger must be
-     * returned.
-     *
-     * <p>Note, that this function will NOT return a negative number if the literal was specified in decimal, since
-     * according to the language specification (chapter 3.10.1) an expression such as {@code -1L} is represented by
-     * a unary * expression with a minus operator and the literal {@code 1L}. It is however possible to represent
-     * negative * numbers in a literal directly,  i.e. by using the binary or hexadecimal representation. For example
-     * {@code 0xffff_ffff_ffff_ffffL} represents the value <code>-1L</code>.
-     *
-     * @return the literal value as a number while respecting different number representations
-     */
     public Number asNumber() {
-        if (Objects.equals(value, MAX_63_BIT_UNSIGNED_VALUE_AS_STRING) && hasUnaryMinusAsParent(this)) {
-            return MAX_63_BIT_UNSIGNED_VALUE_AS_BIG_INTEGER;
-        }
-        return asLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,36 +134,36 @@ public class LongLiteralExpr extends LiteralStringValueExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public LongLiteralExpr clone() {
-        return (LongLiteralExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public LongLiteralExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.longLiteralExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isLongLiteralExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public LongLiteralExpr asLongLiteralExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifLongLiteralExpr(Consumer<LongLiteralExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<LongLiteralExpr> toLongLiteralExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -48,14 +47,12 @@ import java.util.stream.Collectors;
 /**
  * @author Federico Tomassetti
  */
-public class JavaParserInterfaceDeclaration extends AbstractTypeDeclaration
-        implements ResolvedInterfaceDeclaration,
-                MethodResolutionCapability,
-                MethodUsageResolutionCapability,
-                SymbolResolutionCapability {
+public class JavaParserInterfaceDeclaration extends AbstractTypeDeclaration implements ResolvedInterfaceDeclaration, MethodResolutionCapability, MethodUsageResolutionCapability, SymbolResolutionCapability {
 
     private TypeSolver typeSolver;
+
     private ClassOrInterfaceDeclaration wrappedNode;
+
     private JavaParserTypeAdapter<ClassOrInterfaceDeclaration> javaParserTypeAdapter;
 
     public JavaParserInterfaceDeclaration(ClassOrInterfaceDeclaration wrappedNode, TypeSolver typeSolver) {
@@ -69,45 +66,40 @@ public class JavaParserInterfaceDeclaration extends AbstractTypeDeclaration
 
     @Override
     public Set<ResolvedMethodDeclaration> getDeclaredMethods() {
-        return javaParserTypeAdapter.getDeclaredMethods();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Context getContext() {
-        return JavaParserFactory.getContext(wrappedNode, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getUsage(Node node) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        JavaParserInterfaceDeclaration that = (JavaParserInterfaceDeclaration) o;
-
-        return wrappedNode.equals(that.wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return wrappedNode.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return wrappedNode.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedInterfaceDeclaration asInterface() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDirectlyAnnotation(String canonicalName) {
-        return AstResolutionUtils.hasDirectlyAnnotation(wrappedNode, typeSolver, canonicalName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -115,138 +107,62 @@ public class JavaParserInterfaceDeclaration extends AbstractTypeDeclaration
      */
     @Override
     public Set<ResolvedAnnotationDeclaration> getDeclaredAnnotations() {
-        return javaParserTypeAdapter.getDeclaredAnnotations();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInterface() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedReferenceType> getInterfacesExtended() {
-        List<ResolvedReferenceType> interfaces = new ArrayList<>();
-        for (ClassOrInterfaceType t : wrappedNode.getExtendedTypes()) {
-            interfaces.add(toReferenceType(t));
-        }
-        return interfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPackageName() {
-        return javaParserTypeAdapter.getPackageName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClassName() {
-        return javaParserTypeAdapter.getClassName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getQualifiedName() {
-        return javaParserTypeAdapter.getQualifiedName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedReferenceTypeDeclaration other) {
-        return javaParserTypeAdapter.isAssignableBy(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType type) {
-        return javaParserTypeAdapter.isAssignableBy(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canBeAssignedTo(ResolvedReferenceTypeDeclaration other) {
-        // TODO consider generic types
-        if (this.getQualifiedName().equals(other.getQualifiedName())) {
-            return true;
-        }
-        if (this.wrappedNode.getExtendedTypes() != null) {
-            for (ClassOrInterfaceType type : wrappedNode.getExtendedTypes()) {
-                ResolvedReferenceTypeDeclaration ancestor =
-                        (ResolvedReferenceTypeDeclaration) new SymbolSolver(typeSolver).solveType(type);
-                if (ancestor.canBeAssignedTo(other)) {
-                    return true;
-                }
-            }
-        }
-
-        // TODO FIXME: Remove null check -- should be an empty list...
-        if (this.wrappedNode.getImplementedTypes() != null) {
-            for (ClassOrInterfaceType type : wrappedNode.getImplementedTypes()) {
-                ResolvedReferenceTypeDeclaration ancestor =
-                        (ResolvedReferenceTypeDeclaration) new SymbolSolver(typeSolver).solveType(type);
-                if (ancestor.canBeAssignedTo(other)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypeParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedFieldDeclaration> getAllFields() {
-        List<ResolvedFieldDeclaration> fields = javaParserTypeAdapter.getFieldsForDeclaredVariables();
-
-        getAncestors().stream()
-                .filter(ancestor -> ancestor.getTypeDeclaration().isPresent())
-                .forEach(ancestor -> ancestor.getTypeDeclaration()
-                        .get()
-                        .getAllFields()
-                        .forEach(f -> {
-                            fields.add(new ResolvedFieldDeclaration() {
-
-                                @Override
-                                public AccessSpecifier accessSpecifier() {
-                                    return f.accessSpecifier();
-                                }
-
-                                @Override
-                                public String getName() {
-                                    return f.getName();
-                                }
-
-                                @Override
-                                public ResolvedType getType() {
-                                    return ancestor.useThisTypeParametersOnTheGivenType(f.getType());
-                                }
-
-                                @Override
-                                public boolean isStatic() {
-                                    return f.isStatic();
-                                }
-
-                                @Override
-                                public boolean isVolatile() {
-                                    return f.isVolatile();
-                                }
-
-                                @Override
-                                public ResolvedTypeDeclaration declaringType() {
-                                    return f.declaringType();
-                                }
-
-                                @Override
-                                public Optional<Node> toAst() {
-                                    return f.toAst();
-                                }
-                            });
-                        }));
-
-        return fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "JavaParserInterfaceDeclaration{" + "wrappedNode=" + wrappedNode + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,128 +182,76 @@ public class JavaParserInterfaceDeclaration extends AbstractTypeDeclaration
         if (ref.isSolved()) {
             return ref;
         }
-
         String prefix = wrappedNode.getName().asString() + ".";
         if (name.startsWith(prefix) && name.length() > prefix.length()) {
-            return new JavaParserInterfaceDeclaration(this.wrappedNode, typeSolver)
-                    .solveType(name.substring(prefix.length()));
+            return new JavaParserInterfaceDeclaration(this.wrappedNode, typeSolver).solveType(name.substring(prefix.length()));
         }
-
-        return getContext()
-                .getParent()
-                .orElseThrow(() -> new RuntimeException("Parent context unexpectedly empty."))
-                .solveType(name);
+        return getContext().getParent().orElseThrow(() -> new RuntimeException("Parent context unexpectedly empty.")).solveType(name);
     }
 
     @Override
-    public SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
-        return getContext().solveMethod(name, argumentsTypes, staticOnly);
+    public SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Optional<MethodUsage> solveMethodAsUsage(
-            String name,
-            List<ResolvedType> argumentTypes,
-            Context invocationContext,
-            List<ResolvedType> typeParameters) {
-        return getContext().solveMethodAsUsage(name, argumentTypes);
+    public Optional<MethodUsage> solveMethodAsUsage(String name, List<ResolvedType> argumentTypes, Context invocationContext, List<ResolvedType> typeParameters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name, TypeSolver typeSolver) {
-        return getContext().solveSymbol(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedReferenceType> getAncestors(boolean acceptIncompleteList) {
-        List<ResolvedReferenceType> ancestors = new ArrayList<>();
-        if (wrappedNode.getExtendedTypes() != null) {
-            for (ClassOrInterfaceType extended : wrappedNode.getExtendedTypes()) {
-                try {
-                    ancestors.add(toReferenceType(extended));
-                } catch (UnsolvedSymbolException e) {
-                    if (!acceptIncompleteList) {
-                        // we only throw an exception if we require a complete list; otherwise, we attempt to continue
-                        // gracefully
-                        throw e;
-                    }
-                }
-            }
-        }
-
-        // TODO FIXME: Remove null check -- should be an empty list...
-        if (wrappedNode.getImplementedTypes() != null) {
-            for (ClassOrInterfaceType implemented : wrappedNode.getImplementedTypes()) {
-                try {
-                    ancestors.add(toReferenceType(implemented));
-                } catch (UnsolvedSymbolException e) {
-                    if (!acceptIncompleteList) {
-                        // we only throw an exception if we require a complete list; otherwise, we attempt to continue
-                        // gracefully
-                        throw e;
-                    }
-                }
-            }
-        }
-        return ancestors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        if (this.wrappedNode.getTypeParameters() == null) {
-            return Collections.emptyList();
-        }
-        return this.wrappedNode.getTypeParameters().stream()
-                .map((tp) -> new JavaParserTypeParameter(tp, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the JavaParser node associated with this JavaParserInterfaceDeclaration.
-     *
-     * @return A visitable JavaParser node wrapped by this object.
-     */
     public ClassOrInterfaceDeclaration getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return wrappedNode.getAccessSpecifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedReferenceTypeDeclaration> internalTypes() {
-        return javaParserTypeAdapter.internalTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ResolvedReferenceTypeDeclaration> containerType() {
-        return javaParserTypeAdapter.containerType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedConstructorDeclaration> getConstructors() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ///
     /// Private methods
     ///
-
     private ResolvedReferenceType toReferenceType(ClassOrInterfaceType classOrInterfaceType) {
         SymbolReference<? extends ResolvedTypeDeclaration> ref = null;
         String typeName = classOrInterfaceType.getName().getId();
         if (classOrInterfaceType.getScope().isPresent()) {
             typeName = classOrInterfaceType.getScope().get().asString() + "." + typeName;
         }
-
         if (typeName.indexOf('.') > -1) {
             ref = typeSolver.tryToSolveType(typeName);
         }
@@ -400,9 +264,7 @@ public class JavaParserInterfaceDeclaration extends AbstractTypeDeclaration
         if (!classOrInterfaceType.getTypeArguments().isPresent()) {
             return new ReferenceTypeImpl(ref.getCorrespondingDeclaration().asReferenceType());
         }
-        List<ResolvedType> superClassTypeParameters = classOrInterfaceType.getTypeArguments().get().stream()
-                .map(ta -> new LazyType(v -> JavaParserFacade.get(typeSolver).convert(ta, ta)))
-                .collect(Collectors.toList());
+        List<ResolvedType> superClassTypeParameters = classOrInterfaceType.getTypeArguments().get().stream().map(ta -> new LazyType(v -> JavaParserFacade.get(typeSolver).convert(ta, ta))).collect(Collectors.toList());
         return new ReferenceTypeImpl(ref.getCorrespondingDeclaration().asReferenceType(), superClassTypeParameters);
     }
 }

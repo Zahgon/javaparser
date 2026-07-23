@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.core.other;
 
 import com.github.javaparser.generator.Generator;
@@ -43,31 +42,11 @@ public class BndGenerator extends Generator {
 
     @Override
     public void generate() throws IOException {
-        Log.info("Running %s", () -> getClass().getSimpleName());
-        Path root = sourceRoot.getRoot();
-        Path projectRoot = root.getParent().getParent().getParent();
-        String lineSeparator = System.getProperty("line.separator");
-        try (Stream<Path> stream = Files.walk(root)) {
-            String packagesList = stream.filter(Files::isRegularFile)
-                    .map(path -> getPackageName(root, path))
-                    .distinct()
-                    .sorted()
-                    .reduce(
-                            null,
-                            (packageList, packageName) -> concatPackageName(packageName, packageList, lineSeparator));
-            Path output = projectRoot.resolve("bnd.bnd");
-            try (Writer writer = Files.newBufferedWriter(output)) {
-                Path templateFile = projectRoot.resolve("bnd.bnd.template");
-                String template = new String(Files.readAllBytes(templateFile), StandardCharsets.UTF_8);
-                writer.write(template.replace("{exportedPackages}", packagesList));
-            }
-            Log.info("Written " + output);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String concatPackageName(String packageName, String packageList, String lineSeparator) {
-        return (packageList == null ? ("\\" + lineSeparator) : (packageList + ", \\" + lineSeparator)) + "    "
-                + packageName;
+        return (packageList == null ? ("\\" + lineSeparator) : (packageList + ", \\" + lineSeparator)) + "    " + packageName;
     }
 
     private static String getPackageName(Path root, Path path) {

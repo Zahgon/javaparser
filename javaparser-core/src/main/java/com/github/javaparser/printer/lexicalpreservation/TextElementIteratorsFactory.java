@@ -50,41 +50,17 @@ class TextElementIteratorsFactory {
 
         @Override
         public boolean hasNext() {
-            if (current.hasNext()) {
-                return true;
-            }
-            if (next == null) {
-                next = nextProvider.provide();
-            }
-            return next.hasNext();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public E next() {
-            if (current.hasNext()) {
-                lastReturnedFromCurrent = true;
-                lastReturnedFromNext = false;
-                return current.next();
-            }
-            if (next == null) {
-                next = nextProvider.provide();
-            }
-            lastReturnedFromCurrent = false;
-            lastReturnedFromNext = true;
-            return next.next();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void remove() {
-            if (lastReturnedFromCurrent) {
-                current.remove();
-                return;
-            }
-            if (lastReturnedFromNext) {
-                next.remove();
-                return;
-            }
-            throw new IllegalArgumentException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -92,12 +68,12 @@ class TextElementIteratorsFactory {
 
         @Override
         public boolean hasNext() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public E next() {
-            throw new IllegalArgumentException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -113,17 +89,18 @@ class TextElementIteratorsFactory {
 
         @Override
         public boolean hasNext() {
-            return !returned;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public E next() {
-            returned = true;
-            return element;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void remove() {}
+        public void remove() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
     static class ComposedIterator<E> implements Iterator<E> {
@@ -139,27 +116,17 @@ class TextElementIteratorsFactory {
 
         @Override
         public boolean hasNext() {
-            if (currIndex >= elements.size()) {
-                return false;
-            }
-            if (elements.get(currIndex).hasNext()) {
-                return true;
-            }
-            currIndex++;
-            return hasNext();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public E next() {
-            if (!hasNext()) {
-                throw new IllegalArgumentException();
-            }
-            return elements.get(currIndex).next();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void remove() {
-            elements.get(currIndex).remove();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -170,7 +137,7 @@ class TextElementIteratorsFactory {
 
                 @Override
                 public void remove() {
-                    nodeText.removeElement(index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             };
         }
@@ -183,14 +150,10 @@ class TextElementIteratorsFactory {
     }
 
     public static Iterator<TokenTextElement> reverseIterator(NodeText nodeText) {
-        return partialReverseIterator(nodeText, nodeText.numberOfElements() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Iterator<TokenTextElement> partialReverseIterator(NodeText nodeText, int fromIndex) {
-        List<Iterator<TokenTextElement>> elements = new LinkedList<>();
-        for (int i = fromIndex; i >= 0; i--) {
-            elements.add(reverseIterator(nodeText, i));
-        }
-        return new ComposedIterator<>(elements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

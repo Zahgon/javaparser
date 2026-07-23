@@ -21,7 +21,6 @@
 package com.github.javaparser;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.utils.LineSeparator;
 import java.util.Comparator;
 import java.util.Optional;
@@ -46,56 +45,31 @@ public class Problem {
 
     @Override
     public String toString() {
-        final StringBuilder str = new StringBuilder(getVerboseMessage());
-        if (cause != null) {
-            str.append(LineSeparator.SYSTEM).append("Problem stacktrace : ").append(LineSeparator.SYSTEM);
-            for (int i = 0; i < cause.getStackTrace().length; i++) {
-                StackTraceElement ste = cause.getStackTrace()[i];
-                str.append("  ").append(ste.toString());
-                if (i + 1 != cause.getStackTrace().length) str.append(LineSeparator.SYSTEM);
-            }
-        }
-        return str.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the message that was passed into the constructor.
-     */
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the message plus location information.
-     */
     public String getVerboseMessage() {
-        return getLocation()
-                .map(l -> l.getBegin().getRange().map(r -> r.begin.toString()).orElse("(line ?,col ?)") + " " + message)
-                .orElse(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the location that was passed into the constructor.
-     */
     public Optional<TokenRange> getLocation() {
-        return Optional.ofNullable(location);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the cause that was passed into the constructor.
-     */
     public Optional<Throwable> getCause() {
-        return Optional.ofNullable(cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sorts problems on position.
      */
     public static Comparator<Problem> PROBLEM_BY_BEGIN_POSITION = (a, b) -> {
-        final Optional<Position> aBegin =
-                a.getLocation().flatMap(l -> l.getBegin().getRange().map(r -> r.begin));
-        final Optional<Position> bBegin =
-                b.getLocation().flatMap(l -> l.getBegin().getRange().map(r -> r.begin));
+        final Optional<Position> aBegin = a.getLocation().flatMap(l -> l.getBegin().getRange().map(r -> r.begin));
+        final Optional<Position> bBegin = b.getLocation().flatMap(l -> l.getBegin().getRange().map(r -> r.begin));
         if (aBegin.isPresent() && bBegin.isPresent()) {
             return aBegin.get().compareTo(bBegin.get());
         }

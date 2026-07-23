@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.expr.ArrayAccessExpr;
@@ -74,9 +73,6 @@ import com.github.javaparser.resolution.model.SymbolReference;
  *     </li>
  * </ul>
  *
- *
- *
- *
  * @author Roger Howell
  */
 public class ArrayAccessExprContext extends ExpressionContext<ArrayAccessExpr> {
@@ -86,11 +82,6 @@ public class ArrayAccessExprContext extends ExpressionContext<ArrayAccessExpr> {
     }
 
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbolInParentContext(String name) {
-        /*
-         * Simple implementation, included explicitly here for clarity:
-         * - Delegate to parent context per the documentation for ArrayAccessExprContext
-         * - Required to prevent recursive access to the "parent node" (not necessarily the same as the "parent context")
-         */
-        return super.solveSymbolInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -43,14 +43,11 @@ public abstract class DataKey<T> {
 
     @Override
     public int hashCode() {
-        return getClass().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.lang.Object#equals(java.lang.Object)
-     */
     @Override
     public boolean equals(Object obj) {
-        return obj != null && getClass().equals(obj.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

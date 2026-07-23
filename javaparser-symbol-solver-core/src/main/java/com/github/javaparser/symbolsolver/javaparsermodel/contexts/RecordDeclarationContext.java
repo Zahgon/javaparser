@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -48,101 +47,51 @@ public class RecordDeclarationContext extends AbstractJavaParserContext<RecordDe
     ///
     /// Constructors
     ///
-
     public RecordDeclarationContext(RecordDeclaration wrappedNode, TypeSolver typeSolver) {
         super(wrappedNode, typeSolver);
-        this.javaParserTypeDeclarationAdapter =
-                new JavaParserTypeDeclarationAdapter(wrappedNode, typeSolver, getDeclaration(), this);
+        this.javaParserTypeDeclarationAdapter = new JavaParserTypeDeclarationAdapter(wrappedNode, typeSolver, getDeclaration(), this);
     }
 
     ///
     /// Public methods
     ///
-
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name) {
-        if (typeSolver == null) throw new IllegalArgumentException();
-
-        if (this.getDeclaration().hasVisibleField(name)) {
-            return SymbolReference.solved(this.getDeclaration().getVisibleField(name));
-        }
-
-        // then to parent
-        return solveSymbolInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Value> solveSymbolAsValue(String name) {
-        if (typeSolver == null) throw new IllegalArgumentException();
-
-        if (this.getDeclaration().hasField(name)) {
-            return Optional.of(Value.from(this.getDeclaration().getField(name)));
-        }
-
-        // then to parent
-        return solveSymbolAsValueInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ResolvedType> solveGenericType(String name) {
-        // First check if the method-like declaration has type parameters defined.
-        // For example: {@code public <T> boolean containsAll(Collection<T> c);}
-        for (TypeParameter tp : wrappedNode.getTypeParameters()) {
-            if (tp.getName().getId().equals(name)) {
-                return Optional.of(new ResolvedTypeVariable(new JavaParserTypeParameter(tp, typeSolver)));
-            }
-        }
-
-        // If no generic types on the method declaration, continue to solve as usual.
-        return solveGenericTypeInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<ResolvedTypeDeclaration> solveType(String name, List<ResolvedType> typeArguments) {
-        return javaParserTypeDeclarationAdapter.solveType(name, typeArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
-        SymbolReference<ResolvedMethodDeclaration> resolvedExplicitMethod =
-                javaParserTypeDeclarationAdapter.solveMethod(name, argumentsTypes, staticOnly);
-
-        if (!resolvedExplicitMethod.isSolved() && argumentsTypes.isEmpty()) {
-            // If the method could not be resolved and has no arguments, then it could be an implicit getter for
-            // a record parameter.
-            Optional<Parameter> matchingParameter = wrappedNode.getParameters().stream()
-                    .filter(parameter -> parameter.getNameAsString().equals(name))
-                    .findFirst();
-
-            if (matchingParameter.isPresent()) {
-                ResolvedMethodDeclaration resolvedMethod = new JavaParserRecordDeclaration.ImplicitGetterMethod(
-                        matchingParameter.get(), wrappedNode, typeSolver);
-                return SymbolReference.solved(resolvedMethod);
-            }
-        }
-
-        return resolvedExplicitMethod;
+    public SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SymbolReference<ResolvedConstructorDeclaration> solveConstructor(List<ResolvedType> argumentsTypes) {
-        return javaParserTypeDeclarationAdapter.solveConstructor(argumentsTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedFieldDeclaration> fieldsExposedToChild(Node child) {
-        List<ResolvedFieldDeclaration> fields = new LinkedList<>();
-        fields.addAll(this.wrappedNode.resolve().getDeclaredFields());
-        this.wrappedNode
-                .getImplementedTypes()
-                .forEach(i -> fields.addAll(i.resolve().asReferenceType().getAllFieldsVisibleToInheritors()));
-        return fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ///
     /// Private methods
     ///
-
     private ResolvedReferenceTypeDeclaration getDeclaration() {
         return JavaParserFacade.get(typeSolver).getTypeDeclaration(this.wrappedNode);
     }

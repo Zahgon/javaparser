@@ -26,3 +26,8 @@ build-*
 build
 out
 .java-version
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

@@ -21,7 +21,6 @@
 package com.github.javaparser;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import java.util.Objects;
 
 /**
@@ -84,124 +83,67 @@ public class Position implements Comparable<Position> {
         return new Position(line, column);
     }
 
-    /**
-     * @return Jump to the given column number, while retaining the current line number.
-     */
     public Position withColumn(int column) {
-        return new Position(this.line, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Jump to the given line number, while retaining the current column number.
-     */
     public Position withLine(int line) {
-        return new Position(line, this.column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return a position that is "characters" characters more to the right than this position.
-     */
     public Position right(int characters) {
-        return new Position(line, this.column + characters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return a position that is on the start of the next line from this position.
-     */
     public Position nextLine() {
-        return new Position(line + 1, FIRST_COLUMN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if the position is usable,
-     * also checks for special positions (ABSOLUTE_BEGIN_LINE and ABSOLUTE_END_LINE).
-     * Does not know what it is pointing at, so it can't check if the position is after the end of the source.
-     * @return true if the position is usable or a special position.
-     */
     public boolean valid() {
-        return ABSOLUTE_END_LINE == line || ABSOLUTE_BEGIN_LINE == line || line >= FIRST_LINE && column >= FIRST_COLUMN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #valid()
-     * @return The inverse of {@link #valid()}
-     */
     public boolean invalid() {
-        return !valid();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return If this position is valid, this.
-     *   Otherwise, if the alternativePosition is valid, return that.
-     *   Otherwise, just return this.
-     */
     public Position orIfInvalid(Position alternativePosition) {
-        assertNotNull(alternativePosition);
-        if (this.valid()) {
-            return this;
-        }
-        return alternativePosition.valid() ? alternativePosition : this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param otherPosition the other position to compare to
-     * @return true if this position is after the given position
-     */
     public boolean isAfter(Position otherPosition) {
-        assertNotNull(otherPosition);
-        if (line == otherPosition.line) {
-            return column > otherPosition.column;
-        }
-        return line > otherPosition.line || otherPosition.line == Position.ABSOLUTE_BEGIN_LINE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAfterOrEqual(Position otherPosition) {
-        return isAfter(otherPosition) || equals(otherPosition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param otherPosition the other position to compare to
-     * @return true if this position is before the given position
-     */
     public boolean isBefore(Position otherPosition) {
-        assertNotNull(otherPosition);
-        if (line == otherPosition.line) {
-            return column < otherPosition.column;
-        }
-        return line < otherPosition.line || otherPosition.line == Position.ABSOLUTE_END_LINE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBeforeOrEqual(Position otherPosition) {
-        return isBefore(otherPosition) || equals(otherPosition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(Position otherPosition) {
-        assertNotNull(otherPosition);
-        if (isBefore(otherPosition)) {
-            return -1;
-        }
-        if (isAfter(otherPosition)) {
-            return 1;
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Position otherPosition = (Position) o;
-        return Objects.equals(line, otherPosition.line) && Objects.equals(column, otherPosition.column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(line, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "(line " + line + ",col " + column + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

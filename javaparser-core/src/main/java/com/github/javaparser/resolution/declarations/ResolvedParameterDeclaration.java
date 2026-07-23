@@ -29,19 +29,16 @@ public interface ResolvedParameterDeclaration extends ResolvedValueDeclaration {
 
     @Override
     default boolean isParameter() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Necessary because parameters obtained through reflection could not have a name.
-     */
     default boolean hasName() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ResolvedParameterDeclaration asParameter() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,14 +46,7 @@ public interface ResolvedParameterDeclaration extends ResolvedValueDeclaration {
      */
     boolean isVariadic();
 
-    /**
-     * Describe the type of the parameter. In practice add three dots to the type name
-     * if the parameter is variadic.
-     */
     default String describeType() {
-        if (isVariadic()) {
-            return getType().asArrayType().getComponentType().describe() + "...";
-        }
-        return getType().describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

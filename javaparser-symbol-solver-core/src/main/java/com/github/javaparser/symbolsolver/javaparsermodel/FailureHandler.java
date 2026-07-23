@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel;
 
 import com.github.javaparser.resolution.UnsolvedSymbolException;
@@ -32,39 +31,22 @@ import java.util.function.Function;
  */
 public class FailureHandler {
 
-    private static final Map<Class<? extends Throwable>, Function<Throwable, ? extends RuntimeException>>
-            FAILURE_CONVERTER = new HashMap<>();
+    private static final Map<Class<? extends Throwable>, Function<Throwable, ? extends RuntimeException>> FAILURE_CONVERTER = new HashMap<>();
 
     static {
         FAILURE_CONVERTER.put(UnsolvedSymbolException.class, (Throwable th) -> (RuntimeException) th);
     }
 
     public RuntimeException handle(Throwable th) {
-        return handle(th, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RuntimeException handle(Throwable th, String message) {
-        // searching for exact mapping
-        Function<Throwable, ? extends RuntimeException> converter =
-                FAILURE_CONVERTER.get(findRootCause(th).getClass());
-        if (converter != null) {
-            return converter.apply(th);
-        }
-        // handle runtime exceptions
-        if (RuntimeException.class.isAssignableFrom(th.getClass())) {
-            return (RuntimeException) th;
-        }
-        return getRuntimeExceptionFrom(findRootCause(th), message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final <E extends Throwable> E findRootCause(Throwable failure) {
-        while (failure != null) {
-            if (isRootCause(failure)) {
-                return (E) failure;
-            }
-            failure = failure.getCause();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isRootCause(Throwable th) {
@@ -72,7 +54,8 @@ public class FailureHandler {
     }
 
     private RuntimeException getRuntimeExceptionFrom(Throwable th, String message) {
-        if (message == null || message.isEmpty()) return new RuntimeException(findRootCause(th));
+        if (message == null || message.isEmpty())
+            return new RuntimeException(findRootCause(th));
         return new RuntimeException(message, findRootCause(th));
     }
 }

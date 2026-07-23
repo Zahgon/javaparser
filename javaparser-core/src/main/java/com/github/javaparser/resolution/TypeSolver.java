@@ -36,14 +36,8 @@ public interface TypeSolver {
     // Can't use java.lang.Record.class.getCanonicalName() since records were only added in Java 14.
     String JAVA_LANG_RECORD = "java.lang.Record";
 
-    /**
-     * Get the root of the hierarchy of type solver.
-     */
     default TypeSolver getRoot() {
-        if (getParent() == null) {
-            return this;
-        }
-        return getParent().getRoot();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,44 +56,25 @@ public interface TypeSolver {
      */
     SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveType(String name);
 
-    /**
-     * Solve the given type. Either the type is found and returned or an UnsolvedSymbolException is thrown.
-     */
     default ResolvedReferenceTypeDeclaration solveType(String name) throws UnsolvedSymbolException {
-        SymbolReference<ResolvedReferenceTypeDeclaration> ref = tryToSolveType(name);
-        if (ref.isSolved()) {
-            return ref.getCorrespondingDeclaration();
-        }
-        throw new UnsolvedSymbolException(name, this.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(
-            String qualifiedModuleName, String simpleTypeName);
+    SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(String qualifiedModuleName, String simpleTypeName);
 
     default ResolvedReferenceTypeDeclaration solveTypeInModule(String qualifiedModuleName, String simpleTypeName) {
-        SymbolReference<ResolvedReferenceTypeDeclaration> ref =
-                tryToSolveTypeInModule(qualifiedModuleName, simpleTypeName);
-        if (ref.isSolved()) {
-            return ref.getCorrespondingDeclaration();
-        }
-        throw new UnsolvedSymbolException(simpleTypeName, "module=" + qualifiedModuleName + " in " + this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return A resolved reference to {@code java.lang.Object}
-     */
     default ResolvedReferenceTypeDeclaration getSolvedJavaLangObject() throws UnsolvedSymbolException {
-        return solveType(JAVA_LANG_OBJECT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return A resolved reference to {@code java.lang.Record}
-     */
     default ResolvedReferenceTypeDeclaration getSolvedJavaLangRecord() throws UnsolvedSymbolException {
-        return solveType(JAVA_LANG_RECORD);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean hasType(String name) {
-        return tryToSolveType(name).isSolved();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

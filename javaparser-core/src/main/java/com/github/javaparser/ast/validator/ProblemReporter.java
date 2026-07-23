@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.validator;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
-
 import com.github.javaparser.Problem;
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.nodeTypes.NodeWithTokenRange;
@@ -39,27 +38,15 @@ public class ProblemReporter {
         this.problemConsumer = problemConsumer;
     }
 
-    /**
-     * Report a problem.
-     *
-     * @param message description of the problem
-     * @param node the node in which the problem occurred, used to find the Range of the problem.
-     */
     public void report(final NodeWithTokenRange<?> node, final UpgradeJavaMessage message, final Object... args) {
-        this.report(node.getTokenRange().orElse(null), message.toString(), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Report a problem.
-     *
-     * @param message description of the problem
-     * @param node the node in which the problem occurred, used to find the Range of the problem.
-     */
     public void report(NodeWithTokenRange<?> node, String message, Object... args) {
-        this.report(node.getTokenRange().orElse(null), message, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void report(TokenRange range, String message, Object... args) {
-        problemConsumer.accept(new Problem(f(message, args), range, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

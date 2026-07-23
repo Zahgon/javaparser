@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.core.visitor;
 
 import static com.github.javaparser.StaticJavaParser.parseStatement;
-
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.stmt.BlockStmt;
@@ -41,49 +39,7 @@ public class NoCommentHashCodeVisitorGenerator extends VisitorGenerator {
     }
 
     @Override
-    protected void generateVisitMethodBody(
-            BaseNodeMetaModel node, MethodDeclaration visitMethod, CompilationUnit compilationUnit) {
-        visitMethod.getParameters().forEach(p -> p.setFinal(true));
-
-        final BlockStmt body = visitMethod.getBody().get();
-        body.getStatements().clear();
-
-        final SeparatedItemStringBuilder builder = new SeparatedItemStringBuilder("return ", "* 31 +", ";");
-        final List<PropertyMetaModel> propertyMetaModels = node.getAllPropertyMetaModels();
-        if (node.equals(JavaParserMetaModel.lineCommentMetaModel)
-                || node.equals(JavaParserMetaModel.blockCommentMetaModel)
-                || node.equals(JavaParserMetaModel.traditionalJavadocCommentMetaModel)
-                || propertyMetaModels.isEmpty()) {
-            builder.append("0");
-        } else {
-            for (PropertyMetaModel field : propertyMetaModels) {
-                final String getter = field.getGetterMethodName() + "()";
-                if (field.equals(JavaParserMetaModel.nodeMetaModel.commentPropertyMetaModel)) {
-                    if (propertyMetaModels.size() == 1) {
-                        builder.append("0");
-                        break;
-                    }
-                    continue;
-                }
-                // Is this field another AST node? Visit it.
-                if (field.getNodeReference().isPresent()) {
-                    if (field.isOptional()) {
-                        builder.append("(n.%s.isPresent()? n.%s.get().accept(this, arg):0)", getter, getter);
-                    } else {
-                        builder.append("(n.%s.accept(this, arg))", getter);
-                    }
-                } else {
-                    Class<?> type = field.getType();
-                    if (type.equals(boolean.class)) {
-                        builder.append("(n.%s?1:0)", getter);
-                    } else if (type.equals(int.class)) {
-                        builder.append("n.%s", getter);
-                    } else {
-                        builder.append("(n.%s.hashCode())", getter);
-                    }
-                }
-            }
-        }
-        body.addStatement(parseStatement(builder.toString()));
+    protected void generateVisitMethodBody(BaseNodeMetaModel node, MethodDeclaration visitMethod, CompilationUnit compilationUnit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

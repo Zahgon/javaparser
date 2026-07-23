@@ -68,11 +68,11 @@ public class Indentation {
         }
 
         public Character getCar() {
-            return car;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getWidth() {
-            return width;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -108,33 +108,29 @@ public class Indentation {
      * set the size of the indentation (how many spaces or tabs?)
      */
     public Indentation setSize(int size) {
-        this.size = size;
-        format();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getSize() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * set the type of the indentation (spaces, tabs...)
      */
     public Indentation setType(IndentType type) {
-        this.type = type;
-        format();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IndentType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * returns the formatted string that represents the identification
      */
     public String getIndent() {
-        return formattedIndentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // format the indentation string
@@ -149,6 +145,6 @@ public class Indentation {
 
     @Override
     public String toString() {
-        return type.name() + " size=" + size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

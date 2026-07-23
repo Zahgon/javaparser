@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.stmt;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.*;
 import com.github.javaparser.ast.body.Parameter;
@@ -52,16 +51,8 @@ public class CatchClause extends Node implements NodeWithBlockStmt<CatchClause> 
         this(null, new Parameter(), new BlockStmt());
     }
 
-    public CatchClause(
-            final NodeList<Modifier> exceptModifier,
-            final NodeList<AnnotationExpr> exceptAnnotations,
-            final ClassOrInterfaceType exceptType,
-            final SimpleName exceptName,
-            final BlockStmt body) {
-        this(
-                null,
-                new Parameter(null, exceptModifier, exceptAnnotations, exceptType, false, new NodeList<>(), exceptName),
-                body);
+    public CatchClause(final NodeList<Modifier> exceptModifier, final NodeList<AnnotationExpr> exceptAnnotations, final ClassOrInterfaceType exceptType, final SimpleName exceptName, final BlockStmt body) {
+        this(null, new Parameter(null, exceptModifier, exceptAnnotations, exceptType, false, new NodeList<>(), exceptName), body);
     }
 
     @AllFieldsConstructor
@@ -83,82 +74,50 @@ public class CatchClause extends Node implements NodeWithBlockStmt<CatchClause> 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Note that the type of the Parameter can be a UnionType. In this case, any annotations found at the start of the
-     * catch(@X A a |...) are found directly in the Parameter. Annotations that are on the second or later type -
-     * catch(A a | @X B b ...) are found on those types.
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Parameter getParameter() {
-        return parameter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public CatchClause setParameter(final Parameter parameter) {
-        assertNotNull(parameter);
-        if (parameter == this.parameter) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.PARAMETER, this.parameter, parameter);
-        if (this.parameter != null) this.parameter.setParentNode(null);
-        this.parameter = parameter;
-        setAsParentNodeOf(parameter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public BlockStmt getBody() {
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public CatchClause setBody(final BlockStmt body) {
-        assertNotNull(body);
-        if (body == this.body) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.BODY, this.body, body);
-        if (this.body != null) this.body.setParentNode(null);
-        this.body = body;
-        setAsParentNodeOf(body);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public CatchClause clone() {
-        return (CatchClause) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public CatchClauseMetaModel getMetaModel() {
-        return JavaParserMetaModel.catchClauseMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == body) {
-            setBody((BlockStmt) replacementNode);
-            return true;
-        }
-        if (node == parameter) {
-            setParameter((Parameter) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

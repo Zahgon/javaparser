@@ -21,7 +21,6 @@
 package com.github.javaparser.symbolsolver.javaparsermodel;
 
 import static com.github.javaparser.ast.expr.MatchAllPatternExpr.UNNAMED_PLACEHOLDER;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.visitor.GenericVisitorWithDefaults;
@@ -31,19 +30,12 @@ public class PatternVariableVisitor extends GenericVisitorWithDefaults<PatternVa
 
     @Override
     public PatternVariableResult defaultAction(Node node, Void unused) {
-        return new PatternVariableResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PatternVariableResult visit(BinaryExpr expression, Void unused) {
-        if (expression.getOperator().equals(BinaryExpr.Operator.AND)) {
-            return getVariablesIntroducedByAnd(expression);
-        }
-        if (expression.getOperator().equals(BinaryExpr.Operator.OR)) {
-            return getVariablesIntroducedByOr(expression);
-        }
-
-        return new PatternVariableResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,10 +53,8 @@ public class PatternVariableVisitor extends GenericVisitorWithDefaults<PatternVa
         PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
         PatternVariableResult introducedByLeft = expression.getLeft().accept(variableVisitor, null);
         PatternVariableResult introducedByRight = expression.getRight().accept(variableVisitor, null);
-
         introducedByLeft.addVariablesIntroducedIfTrue(introducedByRight.getVariablesIntroducedIfTrue());
         introducedByLeft.clearVariablesIntroducedIfFalse();
-
         return introducedByLeft;
     }
 
@@ -83,20 +73,14 @@ public class PatternVariableVisitor extends GenericVisitorWithDefaults<PatternVa
         PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
         PatternVariableResult introducedByLeft = expression.getLeft().accept(variableVisitor, null);
         PatternVariableResult introducedByRight = expression.getRight().accept(variableVisitor, null);
-
         introducedByLeft.addVariablesIntroducedIfFalse(introducedByRight.getVariablesIntroducedIfFalse());
         introducedByLeft.clearVariablesIntroducedIfTrue();
-
         return introducedByLeft;
     }
 
     @Override
     public PatternVariableResult visit(UnaryExpr expr, Void unused) {
-        if (expr.getOperator().equals(UnaryExpr.Operator.LOGICAL_COMPLEMENT)) {
-            return getVariablesIntroducedByLogicalComplement(expr);
-        }
-
-        return new PatternVariableResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,52 +93,15 @@ public class PatternVariableVisitor extends GenericVisitorWithDefaults<PatternVa
     private static PatternVariableResult getVariablesIntroducedByLogicalComplement(UnaryExpr unaryExpr) {
         PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
         PatternVariableResult introducedByChild = unaryExpr.getExpression().accept(variableVisitor, null);
-
         introducedByChild.swapTrueAndFalse();
-
         return introducedByChild;
     }
 
-    /**
-     * The following rule applies to an instanceof expression with a pattern operand, a instanceof p:
-     * - A pattern variable is introduced by a instanceof p when true iff the pattern p contains a declaration of the pattern variable.
-     *
-     * https://docs.oracle.com/javase/specs/jls/se22/html/jls-6.html#jls-6.3.1.5
-     */
     public PatternVariableResult visit(InstanceOfExpr instanceOfExpr, Void unused) {
-        LinkedList<TypePatternExpr> variablesIntroducedIfTrue = new LinkedList<>();
-        LinkedList<TypePatternExpr> variablesIntroducedIfFalse = new LinkedList<>();
-
-        instanceOfExpr.getPattern().ifPresent(patternExpr -> {
-            Queue<ComponentPatternExpr> patternQueue = new ArrayDeque<>();
-            patternQueue.add(patternExpr);
-
-            while (!patternQueue.isEmpty()) {
-                ComponentPatternExpr toCheck = patternQueue.remove();
-                if (toCheck.isTypePatternExpr()) {
-                    if (!toCheck.asTypePatternExpr().getNameAsString().equals(UNNAMED_PLACEHOLDER)) {
-                        variablesIntroducedIfTrue.add(toCheck.asTypePatternExpr());
-                    }
-                } else if (toCheck.isRecordPatternExpr()) {
-                    patternQueue.addAll(toCheck.asRecordPatternExpr().getPatternList());
-                } else if (!toCheck.isMatchAllPatternExpr()) {
-                    throw new IllegalStateException("Found illegal pattern type in InstanceOf"
-                            + toCheck.getClass().getCanonicalName());
-                }
-            }
-        });
-
-        return new PatternVariableResult(variablesIntroducedIfTrue, variablesIntroducedIfFalse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The following rules apply to a parenthesized expression (a):
-     * - A pattern variable is introduced by (a) when true iff it is introduced by a when true.
-     * - A pattern variable is introduced by (a) when false iff it is introduced by a when false.
-     *
-     * https://docs.oracle.com/javase/specs/jls/se22/html/jls-6.html#jls-6.3.1.7
-     */
     public PatternVariableResult visit(EnclosedExpr enclosedExpr, Void unused) {
-        return enclosedExpr.getInner().accept(this, unused);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

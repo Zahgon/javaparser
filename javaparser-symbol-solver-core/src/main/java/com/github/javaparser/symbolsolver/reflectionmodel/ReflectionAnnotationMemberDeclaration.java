@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import com.github.javaparser.ast.NodeList;
@@ -59,6 +58,7 @@ public class ReflectionAnnotationMemberDeclaration implements ResolvedAnnotation
     }
 
     private Method annotationMember;
+
     private TypeSolver typeSolver;
 
     public ReflectionAnnotationMemberDeclaration(Method annotationMember, TypeSolver typeSolver) {
@@ -68,17 +68,7 @@ public class ReflectionAnnotationMemberDeclaration implements ResolvedAnnotation
 
     @Override
     public Expression getDefaultValue() {
-        Object value = annotationMember.getDefaultValue();
-        if (value == null) return null;
-
-        if (value.getClass().isArray()) {
-            Object[] values = (Object[]) value;
-            final NodeList<Expression> expressions =
-                    Arrays.stream(values).map(this::transformDefaultValue).collect(NodeList.toNodeList());
-            return new ArrayInitializerExpr(expressions);
-        }
-
-        return transformDefaultValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Expression transformDefaultValue(Object value) {
@@ -89,41 +79,25 @@ public class ReflectionAnnotationMemberDeclaration implements ResolvedAnnotation
         } else if (value instanceof Annotation) {
             final Class<? extends Annotation> annotationType = ((Annotation) value).annotationType();
             final Method[] declaredMethods = annotationType.getDeclaredMethods();
-            final NodeList<MemberValuePair> pairs = Arrays.stream(declaredMethods)
-                    .map(m -> {
-                        final ReflectionAnnotationMemberDeclaration nestedMemberDeclaration =
-                                new ReflectionAnnotationMemberDeclaration(m, typeSolver);
-                        return new MemberValuePair(m.getName(), nestedMemberDeclaration.getDefaultValue());
-                    })
-                    .collect(NodeList.toNodeList());
-
+            final NodeList<MemberValuePair> pairs = Arrays.stream(declaredMethods).map(m -> {
+                final ReflectionAnnotationMemberDeclaration nestedMemberDeclaration = new ReflectionAnnotationMemberDeclaration(m, typeSolver);
+                return new MemberValuePair(m.getName(), nestedMemberDeclaration.getDefaultValue());
+            }).collect(NodeList.toNodeList());
             return new NormalAnnotationExpr(new Name(annotationType.getSimpleName()), pairs);
         }
-
         Function<Object, ? extends Expression> fn = valueAsExpressionConverters.get(value.getClass());
         if (fn == null)
-            throw new UnsupportedOperationException(String.format(
-                    "Obtaining the default value of the annotation member %s (of type %s) is not supported yet.",
-                    annotationMember.getName(), value.getClass().getSimpleName()));
+            throw new UnsupportedOperationException(String.format("Obtaining the default value of the annotation member %s (of type %s) is not supported yet.", annotationMember.getName(), value.getClass().getSimpleName()));
         return fn.apply(value);
     }
 
     @Override
     public ResolvedType getType() {
-        Class returnType = annotationMember.getReturnType();
-        if (returnType.isPrimitive()) {
-            return ResolvedPrimitiveType.byName(returnType.getName());
-        }
-        SymbolReference<ResolvedReferenceTypeDeclaration> rrtd = typeSolver.tryToSolveType(returnType.getName());
-        if (rrtd.isSolved()) {
-            return new ReferenceTypeImpl(rrtd.getCorrespondingDeclaration());
-        }
-        throw new UnsupportedOperationException(String.format(
-                "Obtaining the type of the annotation member %s is not supported yet.", annotationMember.getName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return annotationMember.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

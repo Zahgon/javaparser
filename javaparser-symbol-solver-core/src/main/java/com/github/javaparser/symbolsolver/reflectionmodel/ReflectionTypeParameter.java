@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -43,7 +42,9 @@ import java.util.stream.Collectors;
 public class ReflectionTypeParameter implements ResolvedTypeParameterDeclaration {
 
     private TypeVariable typeVariable;
+
     private TypeSolver typeSolver;
+
     private ResolvedTypeParametrizable container;
 
     public ReflectionTypeParameter(TypeVariable typeVariable, boolean declaredOnClass, TypeSolver typeSolver) {
@@ -61,76 +62,51 @@ public class ReflectionTypeParameter implements ResolvedTypeParameterDeclaration
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof ResolvedTypeParameterDeclaration)) return false;
-
-        ResolvedTypeParameterDeclaration that = (ResolvedTypeParameterDeclaration) o;
-
-        if (!getQualifiedName().equals(that.getQualifiedName())) {
-            return false;
-        }
-        if (declaredOnType() == that.declaredOnType()) {
-            return true;
-        }
-        // TODO check bounds
-        return declaredOnMethod() == that.declaredOnMethod();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = typeVariable.hashCode();
-        result = 31 * result + container.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return typeVariable.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContainerQualifiedName() {
-        if (container instanceof ResolvedReferenceTypeDeclaration) {
-            return ((ResolvedReferenceTypeDeclaration) container).getQualifiedName();
-        }
-        return ((ResolvedMethodLikeDeclaration) container).getQualifiedSignature();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContainerId() {
-        if (container instanceof ResolvedReferenceTypeDeclaration) {
-            return ((ResolvedReferenceTypeDeclaration) container).getId();
-        }
-        return ((ResolvedMethodLikeDeclaration) container).getQualifiedSignature();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeParametrizable getContainer() {
-        return this.container;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Bound> getBounds() {
-        return Arrays.stream(typeVariable.getBounds())
-                .map((refB) -> Bound.extendsBound(ReflectionFactory.typeUsageFor(refB, typeSolver)))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "{" + "typeVariable=" + typeVariable + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ResolvedReferenceTypeDeclaration> containerType() {
-        if (container instanceof ResolvedReferenceTypeDeclaration) {
-            return Optional.of((ResolvedReferenceTypeDeclaration) container);
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceType object() {
-        return new ReferenceTypeImpl(typeSolver.getSolvedJavaLangObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

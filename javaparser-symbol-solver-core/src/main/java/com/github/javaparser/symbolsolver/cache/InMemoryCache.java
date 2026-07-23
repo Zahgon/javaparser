@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.cache;
 
 import com.github.javaparser.resolution.cache.Cache;
@@ -38,16 +37,8 @@ import java.util.WeakHashMap;
  */
 public class InMemoryCache<K, V> implements Cache<K, V> {
 
-    /**
-     * Create a new instance for a cache in memory.
-     *
-     * @param <expectedK> The expected type for the key.
-     * @param <expectedV> The expected type for the value.
-     *
-     * @return A newly created instance of {@link InMemoryCache}.
-     */
     public static <expectedK, expectedV> InMemoryCache<expectedK, expectedV> create() {
-        return new InMemoryCache<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final Map<K, V> mappedValues;
@@ -58,41 +49,41 @@ public class InMemoryCache<K, V> implements Cache<K, V> {
 
     @Override
     public void put(K key, V value) {
-        mappedValues.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<V> get(K key) {
-        return Optional.ofNullable(mappedValues.get(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(K key) {
-        mappedValues.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeAll() {
-        mappedValues.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(K key) {
-        return mappedValues.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long size() {
-        return mappedValues.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return mappedValues.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CacheStats stats() {
-        return new DefaultCacheStats();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

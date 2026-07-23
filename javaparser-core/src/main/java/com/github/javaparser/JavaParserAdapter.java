@@ -43,15 +43,8 @@ import java.util.Objects;
 
 public class JavaParserAdapter {
 
-    /**
-     * Wraps the {@link JavaParser}.
-     *
-     * @param parser The java parser to be used.
-     *
-     * @return The created QuickJavaParser.
-     */
     public static JavaParserAdapter of(JavaParser parser) {
-        return new JavaParserAdapter(parser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final JavaParser parser;
@@ -61,7 +54,7 @@ public class JavaParserAdapter {
     }
 
     public JavaParser getParser() {
-        return parser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,118 +74,118 @@ public class JavaParserAdapter {
     }
 
     public ParserConfiguration getParserConfiguration() {
-        return parser.getParserConfiguration();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit parse(InputStream in) {
-        return handleResult(getParser().parse(in));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit parse(File file) throws FileNotFoundException {
-        return handleResult(getParser().parse(file));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit parse(Path path) throws IOException {
-        return handleResult(getParser().parse(path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit parse(Reader reader) {
-        return handleResult(getParser().parse(reader));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit parse(String code) {
-        return handleResult(getParser().parse(code));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit parseResource(String path) throws IOException {
-        return handleResult(getParser().parseResource(path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BlockStmt parseBlock(String blockStatement) {
-        return handleResult(getParser().parseBlock(blockStatement));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Statement parseStatement(String statement) {
-        return handleResult(getParser().parseStatement(statement));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ImportDeclaration parseImport(String importDeclaration) {
-        return handleResult(getParser().parseImport(importDeclaration));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T extends Expression> T parseExpression(String expression) {
-        return handleResult(getParser().parseExpression(expression));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AnnotationExpr parseAnnotation(String annotation) {
-        return handleResult(getParser().parseAnnotation(annotation));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BodyDeclaration<?> parseAnnotationBodyDeclaration(String body) {
-        return handleResult(getParser().parseAnnotationBodyDeclaration(body));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BodyDeclaration<?> parseBodyDeclaration(String body) {
-        return handleResult(getParser().parseBodyDeclaration(body));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClassOrInterfaceType parseClassOrInterfaceType(String type) {
-        return handleResult(getParser().parseClassOrInterfaceType(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type parseType(String type) {
-        return handleResult(getParser().parseType(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableDeclarationExpr parseVariableDeclarationExpr(String declaration) {
-        return handleResult(getParser().parseVariableDeclarationExpr(declaration));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Javadoc parseJavadoc(String content, boolean isMarkdownComment) {
-        return JavadocParser.parse(content, isMarkdownComment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExplicitConstructorInvocationStmt parseExplicitConstructorInvocationStmt(String statement) {
-        return handleResult(getParser().parseExplicitConstructorInvocationStmt(statement));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Name parseName(String qualifiedName) {
-        return handleResult(getParser().parseName(qualifiedName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SimpleName parseSimpleName(String name) {
-        return handleResult(getParser().parseSimpleName(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Parameter parseParameter(String parameter) {
-        return handleResult(getParser().parseParameter(parameter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PackageDeclaration parsePackageDeclaration(String packageDeclaration) {
-        return handleResult(getParser().parsePackageDeclaration(packageDeclaration));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeDeclaration<?> parseTypeDeclaration(String typeDeclaration) {
-        return handleResult(getParser().parseTypeDeclaration(typeDeclaration));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModuleDeclaration parseModuleDeclaration(String moduleDeclaration) {
-        return handleResult(getParser().parseModuleDeclaration(moduleDeclaration));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModuleDirective parseModuleDirective(String moduleDirective) {
-        return handleResult(getParser().parseModuleDirective(moduleDirective));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeParameter parseTypeParameter(String typeParameter) {
-        return handleResult(getParser().parseTypeParameter(typeParameter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodDeclaration parseMethodDeclaration(String methodDeclaration) {
-        return handleResult(getParser().parseMethodDeclaration(methodDeclaration));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ArrayInitializerExpr parseArrayInitializerExpr(String arrayInitializerExpr) {
-        return handleResult(getParser().parseArrayInitializerExpr(arrayInitializerExpr));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

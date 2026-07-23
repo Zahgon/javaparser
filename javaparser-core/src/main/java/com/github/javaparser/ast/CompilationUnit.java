@@ -28,7 +28,6 @@ import static com.github.javaparser.StaticJavaParser.parseName;
 import static com.github.javaparser.ast.Modifier.createModifierList;
 import static com.github.javaparser.utils.CodeGenerationUtils.subtractPaths;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.*;
 import com.github.javaparser.ast.body.*;
 import com.github.javaparser.ast.comments.Comment;
@@ -102,11 +101,7 @@ public class CompilationUnit extends Node {
     }
 
     @AllFieldsConstructor
-    public CompilationUnit(
-            PackageDeclaration packageDeclaration,
-            NodeList<ImportDeclaration> imports,
-            NodeList<TypeDeclaration<?>> types,
-            ModuleDeclaration module) {
+    public CompilationUnit(PackageDeclaration packageDeclaration, NodeList<ImportDeclaration> imports, NodeList<TypeDeclaration<?>> types, ModuleDeclaration module) {
         this(null, packageDeclaration, imports, types, module);
     }
 
@@ -114,12 +109,7 @@ public class CompilationUnit extends Node {
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public CompilationUnit(
-            TokenRange tokenRange,
-            PackageDeclaration packageDeclaration,
-            NodeList<ImportDeclaration> imports,
-            NodeList<TypeDeclaration<?>> types,
-            ModuleDeclaration module) {
+    public CompilationUnit(TokenRange tokenRange, PackageDeclaration packageDeclaration, NodeList<ImportDeclaration> imports, NodeList<TypeDeclaration<?>> types, ModuleDeclaration module) {
         super(tokenRange);
         setPackageDeclaration(packageDeclaration);
         setImports(imports);
@@ -131,21 +121,17 @@ public class CompilationUnit extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Declare a specific printer
-     */
     public CompilationUnit printer(Printer printer) {
-        setData(PRINTER_KEY, printer);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -153,12 +139,7 @@ public class CompilationUnit extends Node {
      */
     @Override
     protected Printer getPrinter() {
-        if (!containsData(PRINTER_KEY)) {
-            // create a default printer
-            Printer printer = createDefaultPrinter();
-            printer(printer);
-        }
-        return getData(PRINTER_KEY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -166,12 +147,7 @@ public class CompilationUnit extends Node {
      */
     @Override
     protected Printer getPrinter(PrinterConfiguration config) {
-        Printer printer = getPrinter();
-        if (printer instanceof ConfigurablePrinter) {
-            ((ConfigurablePrinter) printer).setConfiguration(config);
-        }
-        printer(printer);
-        return printer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,123 +162,44 @@ public class CompilationUnit extends Node {
         return comments;
     }
 
-    /**
-     * Return a list containing all comments declared in this compilation unit.
-     * Including javadocs, line comments and block comments of all types,
-     * inner-classes and other members.<br>
-     * If there is no comment, an empty list is returned.
-     *
-     * @return list with all comments of this compilation unit.
-     * @see TraditionalJavadocComment
-     * @see com.github.javaparser.ast.comments.LineComment
-     * @see com.github.javaparser.ast.comments.BlockComment
-     */
     public List<Comment> getAllComments() {
-        List<Comment> comments = this.getAllContainedComments();
-        this.getComment().ifPresent(comments::add);
-        return comments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieves the list of imports declared in this compilation unit or
-     * {@code null} if there is no import.
-     *
-     * @return the list of imports or {@code none} if there is no import
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<ImportDeclaration> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ImportDeclaration getImport(int i) {
-        return getImports().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieves the package declaration of this compilation unit.<br>
-     * If this compilation unit has no package declaration (default package),
-     * {@code Optional.none()} is returned.
-     *
-     * @return the package declaration or {@code none}
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<PackageDeclaration> getPackageDeclaration() {
-        return Optional.ofNullable(packageDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the list of top level types declared in this compilation unit.<br>
-     * If there are no types declared, {@code none} is returned.
-     *
-     * @return the list of types or {@code none} null if there is no type
-     * @see AnnotationDeclaration
-     * @see ClassOrInterfaceDeclaration
-     * @see EnumDeclaration
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<TypeDeclaration<?>> getTypes() {
-        return types;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convenience method that wraps {@code getTypes()}.<br>
-     * If {@code i} is out of bounds, throws <code>IndexOutOfBoundsException.</code>
-     *
-     * @param i the index of the type declaration to retrieve
-     */
     public TypeDeclaration<?> getType(int i) {
-        return getTypes().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the list of imports of this compilation unit. The list is initially
-     * {@code null}.
-     *
-     * @param imports the list of imports
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public CompilationUnit setImports(final NodeList<ImportDeclaration> imports) {
-        assertNotNull(imports);
-        if (imports == this.imports) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.IMPORTS, this.imports, imports);
-        if (this.imports != null) this.imports.setParentNode(null);
-        this.imports = imports;
-        setAsParentNodeOf(imports);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit setImport(int i, ImportDeclaration imports) {
-        getImports().set(i, imports);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * adds an import if not implicitly imported by java (i.e. java.lang) or
-     * added before. Asterisk imports overrule the other imports within the same package.
-     *
-     * @param importDeclaration
-     * @return {@code this}
-     */
     public CompilationUnit addImport(ImportDeclaration importDeclaration) {
-        if (importDeclaration.isAsterisk()) {
-            getImports()
-                    .removeIf(im -> Objects.equals(
-                            getImportPackageName(im).get(),
-                            getImportPackageName(importDeclaration).orElse(null)));
-        }
-        if (!isImplicitImport(importDeclaration)
-                && getImports().stream()
-                        .noneMatch(im -> im.equals(importDeclaration)
-                                || (im.isAsterisk()
-                                        && Objects.equals(
-                                                getImportPackageName(im).get(),
-                                                getImportPackageName(importDeclaration)
-                                                        .orElse(null))))) {
-            getImports().add(importDeclaration);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,433 +224,155 @@ public class CompilationUnit extends Node {
     }
 
     private static Optional<Name> getImportPackageName(ImportDeclaration importDeclaration) {
-        return (importDeclaration.isAsterisk()
-                        ? new Name(importDeclaration.getName(), "*")
-                        : importDeclaration.getName())
-                .getQualifier();
+        return (importDeclaration.isAsterisk() ? new Name(importDeclaration.getName(), "*") : importDeclaration.getName()).getQualifier();
     }
 
-    /**
-     * Sets or clear the package declarations of this compilation unit.
-     *
-     * @param packageDeclaration the packageDeclaration declaration to set or {@code null} to default package
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public CompilationUnit setPackageDeclaration(final PackageDeclaration packageDeclaration) {
-        if (packageDeclaration == this.packageDeclaration) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.PACKAGE_DECLARATION, this.packageDeclaration, packageDeclaration);
-        if (this.packageDeclaration != null) this.packageDeclaration.setParentNode(null);
-        this.packageDeclaration = packageDeclaration;
-        setAsParentNodeOf(packageDeclaration);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the list of types declared in this compilation unit.
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public CompilationUnit setTypes(final NodeList<TypeDeclaration<?>> types) {
-        assertNotNull(types);
-        if (types == this.types) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPES, this.types, types);
-        if (this.types != null) this.types.setParentNode(null);
-        this.types = types;
-        setAsParentNodeOf(types);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit setType(int i, TypeDeclaration<?> type) {
-        NodeList<TypeDeclaration<?>> copy = new NodeList<>();
-        copy.addAll(getTypes());
-        getTypes().set(i, type);
-        notifyPropertyChange(ObservableProperty.TYPES, copy, types);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit addType(TypeDeclaration<?> type) {
-        NodeList<TypeDeclaration<?>> copy = new NodeList<>();
-        copy.addAll(getTypes());
-        getTypes().add(type);
-        notifyPropertyChange(ObservableProperty.TYPES, copy, types);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * sets the package declaration of this compilation unit
-     *
-     * @param name the name of the package
-     * @return this, the {@link CompilationUnit}
-     */
     public CompilationUnit setPackageDeclaration(String name) {
-        setPackageDeclaration(new PackageDeclaration(parseName(name)));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
-     * shorthand for {@link #addImport(String, boolean, boolean, boolean)} with name,false,false,false
-     *
-     * @param name the import name
-     * @return this, the {@link CompilationUnit}
-     */
     public CompilationUnit addImport(String name) {
-        return addImport(name, false, false, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
-     * shorthand for {@link #addImport(String)} with clazz.getName()
-     *
-     * @param clazz the class to import
-     * @return this, the {@link CompilationUnit}
-     * @throws IllegalArgumentException if clazz is an anonymous or local class
-     */
     public CompilationUnit addImport(Class<?> clazz) {
-        if (clazz.isArray()) {
-            return addImport(clazz.getComponentType());
-        }
-        if (ClassUtils.isPrimitiveOrWrapper(clazz)
-                || JAVA_LANG.equals(clazz.getPackage().getName())) return this;
-        if (clazz.isAnonymousClass() || clazz.isLocalClass())
-            throw new IllegalArgumentException(
-                    clazz.getName() + " is an anonymous or local class therefore it can't be added with addImport");
-        return addImport(clazz.getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a non-module import to the list of {@link ImportDeclaration} of this compilation unit<br>
-     * <b>This method check if no import with the same name is already in the list</b>
-     *
-     * @param name the import name
-     * @param isStatic is it an "import static"
-     * @param isAsterisk does the import end with ".*"
-     * @return this, the {@link CompilationUnit}
-     */
     public CompilationUnit addImport(String name, boolean isStatic, boolean isAsterisk) {
-        if (name == null) {
-            return this;
-        }
-        return addImport(new ImportDeclaration(name, isStatic, isAsterisk, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an import to the list of {@link ImportDeclaration} of this compilation unit<br>
-     * <b>This method check if no import with the same name is already in the list</b>
-     *
-     * @param name the import name
-     * @param isStatic is it an "import static"
-     * @param isAsterisk does the import end with ".*"
-     * @param isModule is it an "import module"
-     * @return this, the {@link CompilationUnit}
-     */
     public CompilationUnit addImport(String name, boolean isStatic, boolean isAsterisk, boolean isModule) {
-        if (name == null) {
-            return this;
-        }
-        return addImport(new ImportDeclaration(name, isStatic, isAsterisk, isModule));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a public class to the types of this compilation unit
-     *
-     * @param name the class name
-     * @return the newly created class
-     */
     public ClassOrInterfaceDeclaration addClass(String name) {
-        return addClass(name, Modifier.Keyword.PUBLIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a class to the types of this compilation unit
-     *
-     * @param name the class name
-     * @param modifiers the modifiers (like Modifier.PUBLIC)
-     * @return the newly created class
-     */
     public ClassOrInterfaceDeclaration addClass(String name, Modifier.Keyword... modifiers) {
-        ClassOrInterfaceDeclaration classOrInterfaceDeclaration =
-                new ClassOrInterfaceDeclaration(createModifierList(modifiers), false, name);
-        getTypes().add(classOrInterfaceDeclaration);
-        return classOrInterfaceDeclaration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a public interface class to the types of this compilation unit
-     *
-     * @param name the interface name
-     * @return the newly created class
-     */
     public ClassOrInterfaceDeclaration addInterface(String name) {
-        return addInterface(name, Modifier.Keyword.PUBLIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an interface to the types of this compilation unit
-     *
-     * @param name the interface name
-     * @param modifiers the modifiers (like Modifier.PUBLIC)
-     * @return the newly created class
-     */
     public ClassOrInterfaceDeclaration addInterface(String name, Modifier.Keyword... modifiers) {
-        ClassOrInterfaceDeclaration classOrInterfaceDeclaration =
-                new ClassOrInterfaceDeclaration(createModifierList(modifiers), true, name);
-        getTypes().add(classOrInterfaceDeclaration);
-        return classOrInterfaceDeclaration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a public enum to the types of this compilation unit
-     *
-     * @param name the enum name
-     * @return the newly created class
-     */
     public EnumDeclaration addEnum(String name) {
-        return addEnum(name, Modifier.Keyword.PUBLIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an enum to the types of this compilation unit
-     *
-     * @param name the enum name
-     * @param modifiers the modifiers (like Modifier.PUBLIC)
-     * @return the newly created class
-     */
     public EnumDeclaration addEnum(String name, Modifier.Keyword... modifiers) {
-        EnumDeclaration enumDeclaration = new EnumDeclaration(createModifierList(modifiers), name);
-        getTypes().add(enumDeclaration);
-        return enumDeclaration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a public annotation declaration to the types of this compilation unit
-     *
-     * @param name the annotation name
-     * @return the newly created class
-     */
     public AnnotationDeclaration addAnnotationDeclaration(String name) {
-        return addAnnotationDeclaration(name, Modifier.Keyword.PUBLIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an annotation declaration to the types of this compilation unit
-     *
-     * @param name the annotation name
-     * @param modifiers the modifiers (like Modifier.PUBLIC)
-     * @return the newly created class
-     */
     public AnnotationDeclaration addAnnotationDeclaration(String name, Modifier.Keyword... modifiers) {
-        AnnotationDeclaration annotationDeclaration = new AnnotationDeclaration(createModifierList(modifiers), name);
-        getTypes().add(annotationDeclaration);
-        return annotationDeclaration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Try to get a top level class declaration by its name
-     *
-     * @param className the class name (case-sensitive)
-     */
     public Optional<ClassOrInterfaceDeclaration> getClassByName(String className) {
-        return getTypes().stream()
-                .filter(type -> type.getNameAsString().equals(className)
-                        && type instanceof ClassOrInterfaceDeclaration
-                        && !((ClassOrInterfaceDeclaration) type).isInterface())
-                .findFirst()
-                .map(t -> (ClassOrInterfaceDeclaration) t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Try to get all local class declarations ending by its name (top level or inner class)
-     *
-     * @param className the class name (case-sensitive)
-     */
     public List<ClassOrInterfaceDeclaration> getLocalDeclarationFromClassname(String className) {
-        return findAll(ClassOrInterfaceDeclaration.class).stream()
-                .filter(cid -> cid.getFullyQualifiedName().get().endsWith(className))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Try to get a top level interface declaration by its name
-     *
-     * @param interfaceName the interface name (case-sensitive)
-     */
     public Optional<ClassOrInterfaceDeclaration> getInterfaceByName(String interfaceName) {
-        return getTypes().stream()
-                .filter(type -> type.getNameAsString().equals(interfaceName)
-                        && type instanceof ClassOrInterfaceDeclaration
-                        && ((ClassOrInterfaceDeclaration) type).isInterface())
-                .findFirst()
-                .map(t -> (ClassOrInterfaceDeclaration) t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Try to get a top level enum declaration by its name
-     *
-     * @param enumName the enum name (case-sensitive)
-     */
     public Optional<EnumDeclaration> getEnumByName(String enumName) {
-        return getTypes().stream()
-                .filter(type -> type.getNameAsString().equals(enumName) && type instanceof EnumDeclaration)
-                .findFirst()
-                .map(t -> (EnumDeclaration) t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the name that the primary type in this file should have, according to the filename in {@link Storage#getFileName()}.
-     * Empty if no file information is present (when this compilation unit wasn't parsed from a file.)
-     */
     public Optional<String> getPrimaryTypeName() {
-        return getStorage().map(Storage::getFileName).map(Utils::removeFileExtension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the type whose name corresponds to the file name.
-     * Empty if no file information is present (when this compilation unit wasn't parsed from a file.)
-     * If for some strange reason there are multiple types of this name, the first one is returned.
-     */
     public Optional<TypeDeclaration<?>> getPrimaryType() {
-        return getPrimaryTypeName().flatMap(name -> getTypes().stream()
-                .filter(t -> t.getNameAsString().equals(name))
-                .findFirst());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Try to get a top level annotation type declaration by its name
-     *
-     * @param annotationName the annotation name (case-sensitive)
-     */
     public Optional<AnnotationDeclaration> getAnnotationDeclarationByName(String annotationName) {
-        return getTypes().stream()
-                .filter(type -> type.getNameAsString().equals(annotationName) && type instanceof AnnotationDeclaration)
-                .findFirst()
-                .map(t -> (AnnotationDeclaration) t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Try to get a top level record declaration by its name
-     *
-     * @param recordName the enum name (case-sensitive)
-     */
     public Optional<RecordDeclaration> getRecordByName(String recordName) {
-        return getTypes().stream()
-                .filter(type -> type.getNameAsString().equals(recordName) && type instanceof RecordDeclaration)
-                .findFirst()
-                .map(t -> (RecordDeclaration) t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < imports.size(); i++) {
-            if (imports.get(i) == node) {
-                imports.remove(i);
-                return true;
-            }
-        }
-        if (module != null) {
-            if (node == module) {
-                removeModule();
-                return true;
-            }
-        }
-        if (packageDeclaration != null) {
-            if (node == packageDeclaration) {
-                removePackageDeclaration();
-                return true;
-            }
-        }
-        for (int i = 0; i < types.size(); i++) {
-            if (types.get(i) == node) {
-                types.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public CompilationUnit removePackageDeclaration() {
-        return setPackageDeclaration((PackageDeclaration) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the module declared in this compilation unit.
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<ModuleDeclaration> getModule() {
-        return Optional.ofNullable(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public CompilationUnit setModule(final ModuleDeclaration module) {
-        if (module == this.module) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.MODULE, this.module, module);
-        if (this.module != null) this.module.setParentNode(null);
-        this.module = module;
-        setAsParentNodeOf(module);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public CompilationUnit removeModule() {
-        return setModule((ModuleDeclaration) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return information about where this compilation unit was loaded from, or empty if it wasn't loaded from a file.
-     */
     public Optional<Storage> getStorage() {
-        return Optional.ofNullable(storage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit setStorage(Path path) {
-        this.storage = new Storage(this, path);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompilationUnit setStorage(Path path, Charset charset) {
-        this.storage = new Storage(this, path, charset);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create (or overwrite) a module declaration in this compilation unit with name "name".
-     *
-     * @return the module
-     */
     public ModuleDeclaration setModule(String name) {
-        final ModuleDeclaration module = new ModuleDeclaration(parseName(name), false);
-        setModule(module);
-        return module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Recalculates the ranges of all nodes by looking at the sizes of the tokens.
-     * This is useful when you have manually inserted or deleted tokens and still want to use the ranges.
-     */
     public void recalculatePositions() {
-        if (!getTokenRange().isPresent()) {
-            throw new IllegalStateException("Can't recalculate positions without tokens.");
-        }
-        Position cursor = Position.HOME;
-        for (JavaToken t : getTokenRange().get()) {
-            int tokenLength = t.getKind() == EOF.getKind() ? 0 : t.getText().length() - 1;
-            t.setRange(range(cursor, cursor.right(tokenLength)));
-            if (t.getCategory().isEndOfLine()) {
-                cursor = cursor.nextLine();
-            } else {
-                cursor = cursor.right(tokenLength + 1);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -779,134 +398,62 @@ public class CompilationUnit extends Node {
             this.encoding = encoding;
         }
 
-        /**
-         * @return the path to the source for this CompilationUnit
-         */
         public Path getPath() {
-            return path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return the CompilationUnit this Storage is about.
-         */
         public CompilationUnit getCompilationUnit() {
-            return compilationUnit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return the encoding used to read the file.
-         */
         public Charset getEncoding() {
-            return encoding;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return the source root directory, calculated from the path of this compiation unit, and the package
-         * declaration of this compilation unit. If the package declaration is invalid (when it does not match the end
-         * of the path) a RuntimeException is thrown.
-         */
         public Path getSourceRoot() {
-            final Optional<String> pkgAsString =
-                    compilationUnit.getPackageDeclaration().map(NodeWithName::getNameAsString);
-            return pkgAsString
-                    .map(p -> Paths.get(CodeGenerationUtils.packageToPath(p)))
-                    .map(pkg -> subtractPaths(getDirectory(), pkg))
-                    .orElseGet(() -> getDirectory());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getFileName() {
-            return path.getFileName().toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Path getDirectory() {
-            return path.getParent();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Saves the compilation unit to its original location
-         */
         public void save() {
-            save(cu -> compilationUnit.getPrinter().print(cu));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Saves a compilation unit to its original location with formatting according to the function passed as a
-         * parameter.
-         *
-         * @param makeOutput a function that formats the compilation unit
-         */
         public void save(Function<CompilationUnit, String> makeOutput) {
-            save(makeOutput, encoding);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Saves a compilation unit to its original location with formatting and encoding according to the function and
-         * encoding passed as a parameter.
-         *
-         * @param makeOutput a function that formats the compilation unit
-         * @param encoding the encoding to use for the saved file
-         */
         public void save(Function<CompilationUnit, String> makeOutput, Charset encoding) {
-            try {
-                Files.createDirectories(path.getParent());
-                final String code = makeOutput.apply(getCompilationUnit());
-                Files.write(path, code.getBytes(encoding));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ParseResult<CompilationUnit> reparse(JavaParser javaParser) {
-            try {
-                return javaParser.parse(ParseStart.COMPILATION_UNIT, provider(getPath()));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public CompilationUnit clone() {
-        return (CompilationUnit) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public CompilationUnitMetaModel getMetaModel() {
-        return JavaParserMetaModel.compilationUnitMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < imports.size(); i++) {
-            if (imports.get(i) == node) {
-                imports.set(i, (ImportDeclaration) replacementNode);
-                return true;
-            }
-        }
-        if (module != null) {
-            if (node == module) {
-                setModule((ModuleDeclaration) replacementNode);
-                return true;
-            }
-        }
-        if (packageDeclaration != null) {
-            if (node == packageDeclaration) {
-                setPackageDeclaration((PackageDeclaration) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < types.size(); i++) {
-            if (types.get(i) == node) {
-                types.set(i, (TypeDeclaration) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

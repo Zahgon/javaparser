@@ -33,50 +33,16 @@ public class EclipseImportOrderingStrategy implements ImportOrderingStrategy {
 
     @Override
     public List<NodeList<ImportDeclaration>> sortImports(NodeList<ImportDeclaration> nodes) {
-        NodeList<ImportDeclaration> staticImports = new NodeList<>();
-        NodeList<ImportDeclaration> javaImports = new NodeList<>();
-        NodeList<ImportDeclaration> javaXImports = new NodeList<>();
-        NodeList<ImportDeclaration> orgImports = new NodeList<>();
-        NodeList<ImportDeclaration> comImports = new NodeList<>();
-        NodeList<ImportDeclaration> otherImports = new NodeList<>();
-        for (ImportDeclaration importDeclaration : nodes) {
-            // Check if is a static import
-            if (importDeclaration.isStatic()) {
-                staticImports.add(importDeclaration);
-                continue;
-            }
-            String importName = importDeclaration.getNameAsString();
-            if (importName.startsWith("java.")) {
-                javaImports.add(importDeclaration);
-            } else if (importName.startsWith("javax.")) {
-                javaXImports.add(importDeclaration);
-            } else if (importName.startsWith("org.")) {
-                orgImports.add(importDeclaration);
-            } else if (importName.startsWith("com.")) {
-                comImports.add(importDeclaration);
-            } else {
-                otherImports.add(importDeclaration);
-            }
-        }
-        if (sortImportsAlphabetically) {
-            Comparator<ImportDeclaration> sortLogic = Comparator.comparing(NodeWithName::getNameAsString);
-            staticImports.sort(sortLogic);
-            javaImports.sort(sortLogic);
-            javaXImports.sort(sortLogic);
-            orgImports.sort(sortLogic);
-            comImports.sort(sortLogic);
-            otherImports.sort(sortLogic);
-        }
-        return Arrays.asList(staticImports, javaImports, javaXImports, orgImports, comImports, otherImports);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSortImportsAlphabetically(boolean sortAlphabetically) {
-        sortImportsAlphabetically = sortAlphabetically;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSortImportsAlphabetically() {
-        return sortImportsAlphabetically;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

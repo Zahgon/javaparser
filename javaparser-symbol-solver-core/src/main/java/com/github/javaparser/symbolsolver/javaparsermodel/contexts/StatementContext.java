@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -51,152 +50,27 @@ public class StatementContext<N extends Statement> extends AbstractJavaParserCon
         super(wrappedNode, typeSolver);
     }
 
-    public static SymbolReference<? extends ResolvedValueDeclaration> solveInBlock(
-            String name, TypeSolver typeSolver, Statement stmt) {
-        Optional<Node> optionalParentNode = stmt.getParentNode();
-        if (!optionalParentNode.isPresent()) {
-            return SymbolReference.unsolved();
-        }
-
-        Node parentOfWrappedNode = optionalParentNode.get();
-        if (!(parentOfWrappedNode instanceof NodeWithStatements)) {
-            throw new IllegalArgumentException();
-        }
-
-        NodeWithStatements<?> blockStmt = (NodeWithStatements<?>) parentOfWrappedNode;
-        int position = -1;
-        for (int i = 0; i < blockStmt.getStatements().size(); i++) {
-            if (blockStmt.getStatements().get(i).equals(stmt)) {
-                position = i;
-            }
-        }
-        if (position == -1) {
-            throw new RuntimeException();
-        }
-        for (int i = position - 1; i >= 0; i--) {
-            SymbolDeclarator symbolDeclarator = JavaParserFactory.getSymbolDeclarator(
-                    blockStmt.getStatements().get(i), typeSolver);
-            SymbolReference<? extends ResolvedValueDeclaration> symbolReference = solveWith(symbolDeclarator, name);
-            if (symbolReference.isSolved()) {
-                return symbolReference;
-            }
-        }
-
-        // if nothing is found we should ask the parent context
-        return JavaParserFactory.getContext(parentOfWrappedNode, typeSolver).solveSymbol(name);
+    public static SymbolReference<? extends ResolvedValueDeclaration> solveInBlock(String name, TypeSolver typeSolver, Statement stmt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Optional<Value> solveInBlockAsValue(String name, TypeSolver typeSolver, Statement stmt) {
-        Optional<Node> optionalParentNode = stmt.getParentNode();
-        if (!optionalParentNode.isPresent()) {
-            return Optional.empty();
-        }
-
-        Node parentOfWrappedNode = optionalParentNode.get();
-        if (!(parentOfWrappedNode instanceof NodeWithStatements)) {
-            throw new IllegalArgumentException();
-        }
-
-        NodeWithStatements<?> blockStmt = (NodeWithStatements<?>) parentOfWrappedNode;
-        int position = -1;
-        for (int i = 0; i < blockStmt.getStatements().size(); i++) {
-            if (blockStmt.getStatements().get(i).equals(stmt)) {
-                position = i;
-            }
-        }
-        if (position == -1) {
-            throw new RuntimeException();
-        }
-        for (int i = position - 1; i >= 0; i--) {
-            SymbolDeclarator symbolDeclarator = JavaParserFactory.getSymbolDeclarator(
-                    blockStmt.getStatements().get(i), typeSolver);
-            SymbolReference<? extends ResolvedValueDeclaration> symbolReference = solveWith(symbolDeclarator, name);
-            if (symbolReference.isSolved()) {
-                return Optional.of(Value.from(symbolReference.getCorrespondingDeclaration()));
-            }
-        }
-
-        // if nothing is found we should ask the parent context
-        return JavaParserFactory.getContext(parentOfWrappedNode, typeSolver).solveSymbolAsValue(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Value> solveSymbolAsValue(String name) {
-
-        // if we're in a multiple Variable declaration line (for ex: double a=0, b=a;)
-        SymbolDeclarator symbolDeclarator = JavaParserFactory.getSymbolDeclarator(wrappedNode, typeSolver);
-        Optional<Value> symbolReference = solveWithAsValue(symbolDeclarator, name);
-        if (symbolReference.isPresent()) {
-            return symbolReference;
-        }
-
-        // If there is no parent
-        if (!getParent().isPresent()) {
-            return Optional.empty();
-        }
-        Context parentContext = getParent().get();
-
-        Optional<Node> optionalParentNode = wrappedNode.getParentNode();
-        if (!optionalParentNode.isPresent()) {
-            return Optional.empty();
-        }
-
-        Node parentOfWrappedNode = optionalParentNode.get();
-
-        if (parentOfWrappedNode instanceof MethodDeclaration) {
-            return parentContext.solveSymbolAsValue(name);
-        }
-        if (parentOfWrappedNode instanceof LambdaExpr) {
-            return parentContext.solveSymbolAsValue(name);
-        }
-        if (!(parentOfWrappedNode instanceof NodeWithStatements)) {
-            return parentContext.solveSymbolAsValue(name);
-        }
-
-        NodeWithStatements<?> nodeWithStmt = (NodeWithStatements<?>) parentOfWrappedNode;
-        int position = -1;
-
-        // Get the position of the wrapped node.
-        for (int i = 0; i < nodeWithStmt.getStatements().size(); i++) {
-            if (nodeWithStmt.getStatements().get(i).equals(wrappedNode)) {
-                position = i;
-            }
-        }
-        if (position == -1) {
-            throw new RuntimeException();
-        }
-
-        // Working backwards from the node, try to solve the symbol. This limits the scope to declarations that appear
-        // prior to usage.
-        for (int statementIndex = position - 1; statementIndex >= 0; statementIndex--) {
-            Statement statement = nodeWithStmt.getStatements().get(statementIndex);
-            symbolDeclarator = JavaParserFactory.getSymbolDeclarator(statement, typeSolver);
-            symbolReference = solveWithAsValue(symbolDeclarator, name);
-            if (symbolReference.isPresent()) {
-                return symbolReference;
-            }
-        }
-
-        // If nothing is found we should ask the grand parent context.
-        return parentContext
-                .getParent()
-                .map(context -> context.solveSymbolAsValue(name))
-                .orElse(Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Optional<Value> solveWithAsValue(SymbolDeclarator symbolDeclarator, String name) {
-        //        symbolDeclarator.getSymbolDeclarations().get(0).
-        //        ResolvedValueDeclaration resolvedValueDeclaration = symbolDeclarator.getSymbolDeclarations().get(0);
-        //        boolean isVariable = resolvedValueDeclaration.isVariable();
-        // TODO: Try to get the context of the declarator / initialisations -- then check if the declarations themselves
-        // match (or vice versa)
-        return super.solveWithAsValue(symbolDeclarator, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name) {
-        return solveSymbol(name, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,7 +80,6 @@ public class StatementContext<N extends Statement> extends AbstractJavaParserCon
      * @return // FIXME: Better documentation on how this is different to solveSymbolAsValue()
      */
     private SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name, boolean iterateAdjacentStmts) {
-
         /*
          * If we're in a variable declaration line.
          * Example: {@code double a=0, b=a;}
@@ -217,19 +90,15 @@ public class StatementContext<N extends Statement> extends AbstractJavaParserCon
         if (symbolReference.isSolved()) {
             return symbolReference;
         }
-
         Optional<Node> optionalParentNode = wrappedNode.getParentNode();
         if (!optionalParentNode.isPresent()) {
             return SymbolReference.unsolved();
         }
-
         Node parentOfWrappedNode = optionalParentNode.get();
-
         symbolReference = findExposedPatternInParentContext(parentOfWrappedNode, name);
         if (symbolReference.isSolved()) {
             return symbolReference;
         }
-
         if (parentOfWrappedNode instanceof MethodDeclaration) {
             return solveSymbolInParentContext(name);
         }
@@ -244,25 +113,20 @@ public class StatementContext<N extends Statement> extends AbstractJavaParserCon
             // In the calling context (the context that calls this) we will attempt to
             // resolve all prior adjacent statements, and then the common parent as the fallback.
             // Then the common parent will check all of its prior adjacent statements, etc.
-
             // Further below is a more detailed explanation for why we may want to disable this visitation of adjacent
             // statements
             // to prevent revisiting the same contexts over and over again.
             if (!iterateAdjacentStmts) {
                 return SymbolReference.unsolved();
             }
-
             NodeWithStatements<?> nodeWithStmt = (NodeWithStatements<?>) parentOfWrappedNode;
-
             // Assuming the wrapped node exists within the parent's collection of statements...
             int position = nodeWithStmt.getStatements().indexOf(wrappedNode);
             if (position == -1) {
                 throw new IllegalStateException("This node is not a statement within the current NodeWithStatements");
             }
-
             // Start at the current node and work backwards...
-            ListIterator<Statement> statementListIterator =
-                    nodeWithStmt.getStatements().listIterator(position);
+            ListIterator<Statement> statementListIterator = nodeWithStmt.getStatements().listIterator(position);
             while (statementListIterator.hasPrevious()) {
                 Context prevContext = JavaParserFactory.getContext(statementListIterator.previous(), typeSolver);
                 if (prevContext instanceof BlockStmtContext) {
@@ -310,19 +174,16 @@ public class StatementContext<N extends Statement> extends AbstractJavaParserCon
                 }
             }
         }
-
         // If nothing is found, attempt to solve within the parent context
         return solveSymbolInParentContext(name);
     }
 
     @Override
-    public SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
-        // TODO: Document why staticOnly is forced to be false.
-        return solveMethodInParentContext(name, argumentsTypes, false);
+    public SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypePatternExpr> getIntroducedTypePatterns() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

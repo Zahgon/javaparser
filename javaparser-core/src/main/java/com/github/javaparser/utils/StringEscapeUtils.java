@@ -33,74 +33,31 @@ import java.util.HashSet;
  */
 public final class StringEscapeUtils {
 
-    private StringEscapeUtils() {}
-
-    /**
-     * <p>Escapes the characters in a {@code String} using Java String rules.</p>
-     * <p>
-     * <p>Deals correctly with quotes and control-chars (tab, backslash, cr, ff, etc.) </p>
-     * <p>
-     * <p>So a tab becomes the characters {@code '\\'} and
-     * {@code 't'}.</p>
-     * <p>
-     * <p>The only difference between Java strings and JavaScript strings
-     * is that in JavaScript, a single quote and forward-slash (/) are escaped.</p>
-     * <p>
-     * <p>Example:</p>
-     * <pre>
-     * input string: He didn't say, "Stop!"
-     * output string: He didn't say, \"Stop!\"
-     * </pre>
-     *
-     * @param input String to escape values in, may be null
-     * @return String with escaped values, {@code null} if null string input
-     */
-    public static String escapeJava(final String input) {
-        return ESCAPE_JAVA.translate(input);
+    private StringEscapeUtils() {
     }
 
-    /**
-     * <p>Unescapes any Java literals found in the {@code String}.
-     * For example, it will turn a sequence of {@code '\'} and
-     * {@code 'n'} into a newline character, unless the {@code '\'}
-     * is preceded by another {@code '\'}.</p>
-     * <p>
-     * This can be replaced by String::translateEscapes in JDK 13
-     *
-     * @param input the {@code String} to unescape, may be null
-     * @return a new unescaped {@code String}, {@code null} if null string input
-     */
+    public static String escapeJava(final String input) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public static String unescapeJava(final String input) {
-        return UNESCAPE_JAVA.translate(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String unescapeJavaTextBlock(final String input) {
-        return UNESCAPE_JAVA_TEXT_BLOCK.translate(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // TODO do we need to integrate /s escape sequence because there is a compilation error?
-    private static final LookupTranslator JAVA_CTRL_CHARS_UNESCAPE = new LookupTranslator(
-            new String[][] {{"\\b", "\b"}, {"\\n", "\n"}, {"\\t", "\t"}, {"\\f", "\f"}, {"\\r", "\r"}});
+    private static final LookupTranslator JAVA_CTRL_CHARS_UNESCAPE = new LookupTranslator(new String[][] { { "\\b", "\b" }, { "\\n", "\n" }, { "\\t", "\t" }, { "\\f", "\f" }, { "\\r", "\r" } });
 
-    private static final LookupTranslator JAVA_CTRL_CHARS_ESCAPE = new LookupTranslator(
-            new String[][] {{"\b", "\\b"}, {"\n", "\\n"}, {"\t", "\\t"}, {"\f", "\\f"}, {"\r", "\\r"}});
+    private static final LookupTranslator JAVA_CTRL_CHARS_ESCAPE = new LookupTranslator(new String[][] { { "\b", "\\b" }, { "\n", "\\n" }, { "\t", "\\t" }, { "\f", "\\f" }, { "\r", "\\r" } });
 
-    private static final CharSequenceTranslator ESCAPE_JAVA = new AggregateTranslator(
-            new LookupTranslator(new String[][] {{"\"", "\\\""}, {"\\", "\\\\"}}), JAVA_CTRL_CHARS_ESCAPE);
+    private static final CharSequenceTranslator ESCAPE_JAVA = new AggregateTranslator(new LookupTranslator(new String[][] { { "\"", "\\\"" }, { "\\", "\\\\" } }), JAVA_CTRL_CHARS_ESCAPE);
 
-    private static final CharSequenceTranslator UNESCAPE_JAVA = new AggregateTranslator(
-            new OctalUnescaper(),
-            new UnicodeUnescaper(),
-            JAVA_CTRL_CHARS_UNESCAPE,
-            new LookupTranslator(new String[][] {{"\\\\", "\\"}, {"\\\"", "\""}, {"\\'", "'"}, {"\\", ""}}));
+    private static final CharSequenceTranslator UNESCAPE_JAVA = new AggregateTranslator(new OctalUnescaper(), new UnicodeUnescaper(), JAVA_CTRL_CHARS_UNESCAPE, new LookupTranslator(new String[][] { { "\\\\", "\\" }, { "\\\"", "\"" }, { "\\'", "'" }, { "\\", "" } }));
 
-    private static final CharSequenceTranslator UNESCAPE_JAVA_TEXT_BLOCK = new AggregateTranslator(
-            new OctalUnescaper(),
-            new UnicodeUnescaper(),
-            JAVA_CTRL_CHARS_UNESCAPE,
-            new LookupTranslator(
-                    new String[][] {{"\\\\", "\\"}, {"\\\"", "\""}, {"\\'", "'"}, {"\\", ""}, {"\\s", " "}, {"\\\n", ""}
-                    }));
+    private static final CharSequenceTranslator UNESCAPE_JAVA_TEXT_BLOCK = new AggregateTranslator(new OctalUnescaper(), new UnicodeUnescaper(), JAVA_CTRL_CHARS_UNESCAPE, new LookupTranslator(new String[][] { { "\\\\", "\\" }, { "\\\"", "\"" }, { "\\'", "'" }, { "\\", "" }, { "\\s", " " }, { "\\\n", "" } }));
 
     /**
      * Adapted from apache commons-lang3 project.
@@ -238,28 +195,9 @@ public final class StringEscapeUtils {
             longest = _longest;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Override
         protected int translate(final CharSequence input, final int index, final Writer out) throws IOException {
-            // check if translation exists for the input at position index
-            if (prefixSet.contains(input.charAt(index))) {
-                int max = longest;
-                if (index + longest > input.length()) {
-                    max = input.length() - index;
-                }
-                // implement greedy algorithm by trying maximum match first
-                for (int i = max; i >= shortest; i--) {
-                    final CharSequence subSeq = input.subSequence(index, index + i);
-                    final String result = lookupMap.get(subSeq.toString());
-                    if (result != null) {
-                        out.write(result);
-                        return i;
-                    }
-                }
-            }
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -284,20 +222,9 @@ public final class StringEscapeUtils {
             this.translators = translators == null ? null : translators.clone();
         }
 
-        /**
-         * The first translator to consume codepoints from the input is the 'winner'.
-         * Execution stops with the number of consumed codepoints being returned.
-         * {@inheritDoc}
-         */
         @Override
         protected int translate(final CharSequence input, final int index, final Writer out) throws IOException {
-            for (final CharSequenceTranslator translator : translators) {
-                final int consumed = translator.translate(input, index, out);
-                if (consumed != 0) {
-                    return consumed;
-                }
-            }
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -315,30 +242,9 @@ public final class StringEscapeUtils {
      */
     private static class OctalUnescaper extends CharSequenceTranslator {
 
-        /**
-         * {@inheritDoc}
-         */
         @Override
         protected int translate(final CharSequence input, final int index, final Writer out) throws IOException {
-            // how many characters left, ignoring the first \
-            final int remaining = input.length() - index - 1;
-            final StringBuilder builder = new StringBuilder();
-            if (input.charAt(index) == '\\' && remaining > 0 && isOctalDigit(input.charAt(index + 1))) {
-                final int next = index + 1;
-                final int next2 = index + 2;
-                final int next3 = index + 3;
-                // we know this is good as we checked it in the if block above
-                builder.append(input.charAt(next));
-                if (remaining > 1 && isOctalDigit(input.charAt(next2))) {
-                    builder.append(input.charAt(next2));
-                    if (remaining > 2 && isZeroToThree(input.charAt(next)) && isOctalDigit(input.charAt(next3))) {
-                        builder.append(input.charAt(next3));
-                    }
-                }
-                out.write(Integer.parseInt(builder.toString(), 8));
-                return 1 + builder.length();
-            }
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -374,35 +280,9 @@ public final class StringEscapeUtils {
      */
     private static class UnicodeUnescaper extends CharSequenceTranslator {
 
-        /**
-         * {@inheritDoc}
-         */
         @Override
         protected int translate(final CharSequence input, final int index, final Writer out) throws IOException {
-            if (input.charAt(index) == '\\' && index + 1 < input.length() && input.charAt(index + 1) == 'u') {
-                // consume optional additional 'u' chars
-                int i = 2;
-                while (index + i < input.length() && input.charAt(index + i) == 'u') {
-                    i++;
-                }
-                if (index + i < input.length() && input.charAt(index + i) == '+') {
-                    i++;
-                }
-                if (index + i + 4 <= input.length()) {
-                    // Get 4 hex digits
-                    final CharSequence unicode = input.subSequence(index + i, index + i + 4);
-                    try {
-                        final int value = Integer.parseInt(unicode.toString(), 16);
-                        out.write((char) value);
-                    } catch (final NumberFormatException nfe) {
-                        throw new IllegalArgumentException("Unable to parse unicode value: " + unicode, nfe);
-                    }
-                    return i + 4;
-                }
-                throw new IllegalArgumentException("Less than 4 hex digits in unicode value: '"
-                        + input.subSequence(index, input.length()) + "' due to end of CharSequence");
-            }
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.declarations.common;
 
 import com.github.javaparser.resolution.Context;
@@ -40,6 +39,7 @@ import java.util.Optional;
 public class MethodDeclarationCommonLogic {
 
     private ResolvedMethodDeclaration methodDeclaration;
+
     private TypeSolver typeSolver;
 
     public MethodDeclarationCommonLogic(ResolvedMethodDeclaration methodDeclaration, TypeSolver typeSolver) {
@@ -48,39 +48,7 @@ public class MethodDeclarationCommonLogic {
     }
 
     public MethodUsage resolveTypeVariables(Context context, List<ResolvedType> parameterTypes) {
-        ResolvedType returnType = replaceTypeParams(methodDeclaration.getReturnType(), context);
-        List<ResolvedType> params = new ArrayList<>();
-        for (int i = 0; i < methodDeclaration.getNumberOfParams(); i++) {
-            ResolvedType replaced =
-                    replaceTypeParams(methodDeclaration.getParam(i).getType(), context);
-            params.add(replaced);
-        }
-
-        // We now look at the type parameter for the method which we can derive from the parameter types
-        // and then we replace them in the return type
-        // Map<TypeParameterDeclaration, Type> determinedTypeParameters = new HashMap<>();
-        InferenceContext inferenceContext = new InferenceContext(typeSolver);
-        for (int i = 0; i < methodDeclaration.getNumberOfParams(); i++) {
-            ResolvedParameterDeclaration formalParamDecl = methodDeclaration.getParam(i);
-            ResolvedType formalParamType = formalParamDecl.getType();
-
-            // Don't continue if a vararg parameter is reached and there are no arguments left
-            if (formalParamDecl.isVariadic() && parameterTypes.size() < methodDeclaration.getNumberOfParams()) {
-                break;
-            }
-
-            ResolvedType actualParamType = parameterTypes.get(i);
-
-            if (formalParamDecl.isVariadic() && !actualParamType.isArray()) {
-                formalParamType = formalParamType.asArrayType().getComponentType();
-            }
-
-            inferenceContext.addPair(formalParamType, actualParamType);
-        }
-
-        returnType = inferenceContext.resolve(inferenceContext.addSingle(returnType));
-
-        return new MethodUsage(methodDeclaration, params, returnType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ResolvedType replaceTypeParams(ResolvedType type, Context context) {
@@ -93,22 +61,17 @@ public class MethodDeclarationCommonLogic {
                 }
             }
         }
-
         if (type.isReferenceType()) {
             type.asReferenceType().transformTypeParameters(tp -> replaceTypeParams(tp, context));
         }
-
         return type;
     }
 
     protected Optional<ResolvedType> typeParamByName(String name, Context context) {
-        return methodDeclaration.getTypeParameters().stream()
-                .filter(tp -> tp.getName().equals(name))
-                .map(tp -> toType(tp))
-                .findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ResolvedType toType(ResolvedTypeParameterDeclaration typeParameterDeclaration) {
-        return new ResolvedTypeVariable(typeParameterDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

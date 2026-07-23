@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -37,15 +36,15 @@ import java.util.stream.Collectors;
 /**
  * @author Federico Tomassetti
  */
-public class JavaParserConstructorDeclaration<N extends ResolvedReferenceTypeDeclaration>
-        implements ResolvedConstructorDeclaration {
+public class JavaParserConstructorDeclaration<N extends ResolvedReferenceTypeDeclaration> implements ResolvedConstructorDeclaration {
 
     private N declaringType;
+
     private com.github.javaparser.ast.body.ConstructorDeclaration wrappedNode;
+
     private TypeSolver typeSolver;
 
-    JavaParserConstructorDeclaration(
-            N declaringType, com.github.javaparser.ast.body.ConstructorDeclaration wrappedNode, TypeSolver typeSolver) {
+    JavaParserConstructorDeclaration(N declaringType, com.github.javaparser.ast.body.ConstructorDeclaration wrappedNode, TypeSolver typeSolver) {
         this.declaringType = declaringType;
         this.wrappedNode = wrappedNode;
         this.typeSolver = typeSolver;
@@ -53,66 +52,50 @@ public class JavaParserConstructorDeclaration<N extends ResolvedReferenceTypeDec
 
     @Override
     public N declaringType() {
-        return declaringType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfParams() {
-        return this.wrappedNode.getParameters().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedParameterDeclaration getParam(int i) {
-        if (i < 0 || i >= getNumberOfParams()) {
-            throw new IllegalArgumentException(
-                    String.format("No param with index %d. Number of params: %d", i, getNumberOfParams()));
-        }
-        return new JavaParserParameterDeclaration(wrappedNode.getParameters().get(i), typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return this.declaringType.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the JavaParser node associated with this JavaParserConstructorDeclaration.
-     *
-     * @return A visitable JavaParser node wrapped by this object.
-     */
     public com.github.javaparser.ast.body.ConstructorDeclaration getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return wrappedNode.getAccessSpecifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return this.wrappedNode.getTypeParameters().stream()
-                .map((astTp) -> new JavaParserTypeParameter(astTp, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfSpecifiedExceptions() {
-        return wrappedNode.getThrownExceptions().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getSpecifiedException(int index) {
-        if (index < 0 || index >= getNumberOfSpecifiedExceptions()) {
-            throw new IllegalArgumentException(String.format(
-                    "No exception with index %d. Number of exceptions: %d", index, getNumberOfSpecifiedExceptions()));
-        }
-        return JavaParserFacade.get(typeSolver)
-                .convert(wrappedNode.getThrownExceptions().get(index), wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

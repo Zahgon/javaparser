@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -48,49 +47,26 @@ public class CatchClauseContext extends AbstractJavaParserContext<CatchClause> {
 
     @Override
     public final SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name) {
-        SymbolDeclarator sb = JavaParserFactory.getSymbolDeclarator(wrappedNode.getParameter(), typeSolver);
-        SymbolReference<? extends ResolvedValueDeclaration> symbolReference =
-                AbstractJavaParserContext.solveWith(sb, name);
-        if (symbolReference.isSolved()) {
-            return symbolReference;
-        }
-
-        // if nothing is found we should ask the parent context
-        return solveSymbolInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Optional<Value> solveSymbolAsValue(String name) {
-        SymbolDeclarator sb = JavaParserFactory.getSymbolDeclarator(wrappedNode.getParameter(), typeSolver);
-        Optional<Value> symbolReference = solveWithAsValue(sb, name);
-        if (symbolReference.isPresent()) {
-            // Perform parameter type substitution as needed
-            return symbolReference;
-        }
-
-        // if nothing is found we should ask the parent context
-        return solveSymbolAsValueInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public final SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
-        // TODO: Document why staticOnly is forced to be false.
-        return solveMethodInParentContext(name, argumentsTypes, false);
+    public final SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<VariableDeclarator> localVariablesExposedToChild(Node child) {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Parameter> parametersExposedToChild(Node child) {
-        // TODO/FIXME: Presumably the parameters must be exposed to all children and their descendants, not just the
-        // direct child?
-        if (child == getWrappedNode().getBody()) {
-            return Collections.singletonList(getWrappedNode().getParameter());
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

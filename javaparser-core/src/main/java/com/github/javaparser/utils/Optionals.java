@@ -40,32 +40,8 @@ public final class Optionals {
         throw new AssertionError("Optionals is a utility class and should not be instantiated");
     }
 
-    /**
-     * Returns the first present Optional from the given suppliers.
-     *
-     * <p>Emulates Java 9+ {@code Optional.or()} chaining with varargs support:
-     * <pre>{@code
-     * // Java 9+
-     * Optional<T> result = opt1.or(() -> opt2).or(() -> opt3);
-     *
-     * // Java 8 with Optionals
-     * Optional<T> result = Optionals.or(() -> opt1, () -> opt2, () -> opt3);
-     * }</pre>
-     *
-     * <p>Suppliers are evaluated lazily with short-circuit evaluation.
-     *
-     * @param <T> the type of the value
-     * @param suppliers suppliers of Optionals to evaluate in order
-     * @return the first present Optional, or empty if all are empty
-     */
     @SafeVarargs
     public static <T> Optional<T> or(Supplier<Optional<T>>... suppliers) {
-        for (Supplier<Optional<T>> supplier : suppliers) {
-            Optional<T> result = supplier.get();
-            if (result.isPresent()) {
-                return result;
-            }
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -71,83 +71,53 @@ public class IndexTrackingIterator<T> implements ListIterator<T> {
         this.currentIndex = -1;
     }
 
-    /**
-     * Returns the index of the element that was returned by the most recent call
-     * to {@link #next()} or {@link #previous()}.
-     *
-     * <p>This method can be called multiple times without side effects - it will
-     * always return the same value until the next call to {@link #next()},
-     * {@link #previous()}, or {@link #remove()}.
-     *
-     * <p><b>Important:</b> If neither {@link #next()} nor {@link #previous()} has
-     * been called yet, or if {@link #remove()} was called after the last call to
-     * {@link #next()} or {@link #previous()}, this method returns -1.
-     *
-     * <p><b>Note:</b> In the legacy {@code ArrayIterator} class, this method was
-     * named {@code index()}. It has been renamed to {@code currentIndex()} for
-     * better clarity and consistency.
-     *
-     * @return the index of the current element, or -1 if no element has been read
-     *         or the current element was removed
-     */
     public int currentIndex() {
-        return currentIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // === LISTITERATOR METHODS WITH INDEX TRACKING ===
     @Override
     public boolean hasNext() {
-        return delegate.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T next() {
-        T result = delegate.next();
-        // After next(), previousIndex() points to the element we just read
-        currentIndex = delegate.previousIndex();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasPrevious() {
-        return delegate.hasPrevious();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T previous() {
-        T result = delegate.previous();
-        // After previous(), nextIndex() points to the element we just read
-        currentIndex = delegate.nextIndex();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int nextIndex() {
-        return delegate.nextIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int previousIndex() {
-        return delegate.previousIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        delegate.remove();
-        // After remove, there is no current element
-        currentIndex = -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(T element) {
-        delegate.set(element);
-        // Current index doesn't change when replacing an element
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(T element) {
-        delegate.add(element);
-        // After add(), the added element becomes the current element
-        currentIndex = delegate.previousIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

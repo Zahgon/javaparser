@@ -24,14 +24,8 @@ import com.github.javaparser.printer.Printer;
 
 public class DefaultLexicalPreservingPrinter implements Printer {
 
-    /**
-     * Print a Node into a String, preserving the lexical information.
-     */
     @Override
     public String print(Node node) {
-        LexicalPreservingVisitor visitor = new LexicalPreservingVisitor();
-        final NodeText nodeText = LexicalPreservingPrinter.getOrCreateNodeText(node);
-        nodeText.getElements().forEach(element -> element.accept(visitor));
-        return visitor.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

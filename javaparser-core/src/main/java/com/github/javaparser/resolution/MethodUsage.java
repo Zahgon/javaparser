@@ -55,28 +55,14 @@ public class MethodUsage implements ResolvedTypeParametrized {
     }
 
     public MethodUsage(ResolvedMethodDeclaration declaration, List<ResolvedType> paramTypes, ResolvedType returnType) {
-        this(
-                declaration,
-                paramTypes,
-                returnType,
-                declaration.getSpecifiedExceptions(),
-                ResolvedTypeParametersMap.empty());
+        this(declaration, paramTypes, returnType, declaration.getSpecifiedExceptions(), ResolvedTypeParametersMap.empty());
     }
 
-    public MethodUsage(
-            ResolvedMethodDeclaration declaration,
-            List<ResolvedType> paramTypes,
-            ResolvedType returnType,
-            List<ResolvedType> exceptionTypes) {
+    public MethodUsage(ResolvedMethodDeclaration declaration, List<ResolvedType> paramTypes, ResolvedType returnType, List<ResolvedType> exceptionTypes) {
         this(declaration, paramTypes, returnType, exceptionTypes, ResolvedTypeParametersMap.empty());
     }
 
-    private MethodUsage(
-            ResolvedMethodDeclaration declaration,
-            List<ResolvedType> paramTypes,
-            ResolvedType returnType,
-            List<ResolvedType> exceptionTypes,
-            ResolvedTypeParametersMap typeParametersMap) {
+    private MethodUsage(ResolvedMethodDeclaration declaration, List<ResolvedType> paramTypes, ResolvedType returnType, List<ResolvedType> exceptionTypes, ResolvedTypeParametersMap typeParametersMap) {
         this.declaration = declaration;
         this.paramTypes = paramTypes;
         this.returnType = returnType;
@@ -86,161 +72,72 @@ public class MethodUsage implements ResolvedTypeParametrized {
 
     @Override
     public String toString() {
-        return "MethodUsage{" + "declaration=" + declaration + ", paramTypes=" + paramTypes + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedMethodDeclaration getDeclaration() {
-        return declaration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return declaration.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedReferenceTypeDeclaration declaringType() {
-        return declaration.declaringType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType returnType() {
-        return returnType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolvedType> getParamTypes() {
-        return paramTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodUsage replaceParamType(int i, ResolvedType replaced) {
-        if (i < 0 || i >= getNoParams()) {
-            throw new IllegalArgumentException();
-        }
-        if (paramTypes.get(i) == replaced) {
-            return this;
-        }
-        List<ResolvedType> newParams = new LinkedList<>(paramTypes);
-        newParams.set(i, replaced);
-        return new MethodUsage(declaration, newParams, returnType, exceptionTypes, typeParametersMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodUsage replaceExceptionType(int i, ResolvedType replaced) {
-        if (i < 0 || i >= exceptionTypes.size()) {
-            throw new IllegalArgumentException();
-        }
-        if (exceptionTypes.get(i) == replaced) {
-            return this;
-        }
-        List<ResolvedType> newTypes = new LinkedList<>(exceptionTypes);
-        newTypes.set(i, replaced);
-        return new MethodUsage(declaration, paramTypes, returnType, newTypes, typeParametersMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodUsage replaceReturnType(ResolvedType returnType) {
-        if (returnType == this.returnType) {
-            return this;
-        }
-        return new MethodUsage(declaration, paramTypes, returnType, exceptionTypes, typeParametersMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the number of formal arguments accepted by this method.
-     */
     public int getNoParams() {
-        return paramTypes.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the type of the formal argument at the given position.
-     */
     public ResolvedType getParamType(int i) {
-        return paramTypes.get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodUsage replaceTypeParameter(ResolvedTypeParameterDeclaration typeParameter, ResolvedType type) {
-        if (type == null) {
-            throw new IllegalArgumentException();
-        }
-        // TODO if the method declaration has a type param with that name ignore this call
-        MethodUsage res = new MethodUsage(
-                declaration,
-                paramTypes,
-                returnType,
-                exceptionTypes,
-                typeParametersMap.toBuilder().setValue(typeParameter, type).build());
-        Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes = new HashMap<>();
-        for (int i = 0; i < paramTypes.size(); i++) {
-            ResolvedType originalParamType = paramTypes.get(i);
-            ResolvedType newParamType = originalParamType.replaceTypeVariables(typeParameter, type, inferredTypes);
-            res = res.replaceParamType(i, newParamType);
-        }
-        for (int i = 0; i < exceptionTypes.size(); i++) {
-            ResolvedType originalType = exceptionTypes.get(i);
-            ResolvedType newType = originalType.replaceTypeVariables(typeParameter, type, inferredTypes);
-            res = res.replaceExceptionType(i, newType);
-        }
-        ResolvedType oldReturnType = res.returnType;
-        ResolvedType newReturnType = oldReturnType.replaceTypeVariables(typeParameter, type, inferredTypes);
-        res = res.replaceReturnType(newReturnType);
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeParametersMap typeParametersMap() {
-        return typeParametersMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The qualified signature of the method. It is composed by the qualified name of the declaring type
-     * followed by the signature of the method.
-     */
     public String getQualifiedSignature() {
-        return getDeclaration().declaringType().getQualifiedName() + "." + getSignature();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The signature of the method.
-     */
     public String getSignature() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getName());
-        sb.append("(");
-        for (int i = 0; i < getNoParams(); i++) {
-            if (i != 0) {
-                sb.append(", ");
-            }
-            ResolvedType type = getParamType(i);
-            if (type.isArray() && getDeclaration().getParam(i).isVariadic()) {
-                sb.append(type.asArrayType().getComponentType().describe()).append("...");
-            } else {
-                sb.append(type.describe());
-            }
-        }
-        sb.append(")");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The erased signature of the method.
-     */
     public String getErasedSignature() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getName());
-        sb.append("(");
-        for (int i = 0; i < getNoParams(); i++) {
-            if (i != 0) {
-                sb.append(", ");
-            }
-            ResolvedType type = getParamType(i).erasure();
-            if (type.isArray() && getDeclaration().getParam(i).isVariadic()) {
-                sb.append(type.asArrayType().getComponentType().describe()).append("...");
-            } else {
-                sb.append(type.describe());
-            }
-        }
-        sb.append(")");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolvedType> exceptionTypes() {
-        return exceptionTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -252,7 +149,7 @@ public class MethodUsage implements ResolvedTypeParametrized {
      * This method returns an approximation of this rule.
      */
     public boolean isSameSignature(MethodUsage otherMethodUsage) {
-        return getSignature().equals(otherMethodUsage.getSignature());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -261,7 +158,7 @@ public class MethodUsage implements ResolvedTypeParametrized {
      * the signature of m1 is the same as the erasure (§4.6) of the signature of m2.
      */
     public boolean isSubSignature(MethodUsage otherMethodUsage) {
-        return getErasedSignature().equals(otherMethodUsage.getErasedSignature());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -274,7 +171,6 @@ public class MethodUsage implements ResolvedTypeParametrized {
      * d1 does not have the same signature as d2 (§8.4.2), and R1 = |R2|.
      */
     public boolean isReturnTypeSubstituable(MethodUsage otherMethodUsage) {
-        return getDeclaration()
-                .isReturnTypeSubstituable(otherMethodUsage.getDeclaration().getReturnType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

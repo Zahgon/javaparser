@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javassistmodel;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -39,57 +38,14 @@ import javassist.NotFoundException;
 public class JavassistFactory {
 
     public static ResolvedType typeUsageFor(CtClass ctClazz, TypeSolver typeSolver) {
-        try {
-            if (ctClazz.isArray()) {
-                return new ResolvedArrayType(typeUsageFor(ctClazz.getComponentType(), typeSolver));
-            }
-            if (ctClazz.isPrimitive()) {
-                if (ctClazz.getName().equals("void")) {
-                    return ResolvedVoidType.INSTANCE;
-                }
-                return ResolvedPrimitiveType.byName(ctClazz.getName());
-            }
-            if (ctClazz.isInterface()) {
-                return new ReferenceTypeImpl(new JavassistInterfaceDeclaration(ctClazz, typeSolver));
-            }
-            if (ctClazz.isEnum()) {
-                return new ReferenceTypeImpl(new JavassistEnumDeclaration(ctClazz, typeSolver));
-            }
-            return new ReferenceTypeImpl(new JavassistClassDeclaration(ctClazz, typeSolver));
-        } catch (NotFoundException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResolvedReferenceTypeDeclaration toTypeDeclaration(CtClass ctClazz, TypeSolver typeSolver) {
-        if (ctClazz.isAnnotation()) {
-            return new JavassistAnnotationDeclaration(ctClazz, typeSolver);
-        }
-        if (ctClazz.isInterface()) {
-            return new JavassistInterfaceDeclaration(ctClazz, typeSolver);
-        }
-        if (ctClazz.isEnum()) {
-            return new JavassistEnumDeclaration(ctClazz, typeSolver);
-        }
-        if (ctClazz.isArray()) {
-            throw new IllegalArgumentException("This method should not be called passing an array");
-        }
-        if (ctClazz.getAttribute("Record") != null) {
-            return new JavassistRecordDeclaration(ctClazz, typeSolver);
-        }
-        return new JavassistClassDeclaration(ctClazz, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static AccessSpecifier modifiersToAccessLevel(final int modifiers) {
-        if (Modifier.isPublic(modifiers)) {
-            return AccessSpecifier.PUBLIC;
-        }
-        if (Modifier.isProtected(modifiers)) {
-            return AccessSpecifier.PROTECTED;
-        }
-        if (Modifier.isPrivate(modifiers)) {
-            return AccessSpecifier.PRIVATE;
-        }
-        return AccessSpecifier.NONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

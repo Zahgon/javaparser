@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.Node;
@@ -39,6 +38,7 @@ import java.util.Optional;
 public class JavaParserParameterDeclaration implements ResolvedParameterDeclaration {
 
     private final Parameter wrappedNode;
+
     private final TypeSolver typeSolver;
 
     public JavaParserParameterDeclaration(Parameter wrappedNode, TypeSolver typeSolver) {
@@ -48,42 +48,25 @@ public class JavaParserParameterDeclaration implements ResolvedParameterDeclarat
 
     @Override
     public String getName() {
-        return wrappedNode.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isVariadic() {
-        return wrappedNode.isVarArgs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getType() {
-        if (wrappedNode.getType().isUnknownType()
-                && JavaParserFactory.getContext(wrappedNode, typeSolver) instanceof LambdaExprContext) {
-            Optional<Value> value = JavaParserFactory.getContext(wrappedNode, typeSolver)
-                    .solveSymbolAsValue(wrappedNode.getNameAsString());
-            if (value.isPresent()) {
-                return value.get().getType();
-            }
-        }
-        ResolvedType res = JavaParserFacade.get(typeSolver).convert(wrappedNode.getType(), wrappedNode);
-        if (isVariadic()) {
-            res = new ResolvedArrayType(res);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the JavaParser node associated with this JavaParserParameterDeclaration.
-     *
-     * @return A visitable JavaParser node wrapped by this object.
-     */
     public Parameter getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import com.github.javaparser.resolution.types.ResolvedType;
@@ -33,10 +32,11 @@ public class InferenceVariableSubstitution {
     private static final InferenceVariableSubstitution EMPTY = new InferenceVariableSubstitution();
 
     private List<InferenceVariable> inferenceVariables;
+
     private List<ResolvedType> types;
 
     public static InferenceVariableSubstitution empty() {
-        return EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private InferenceVariableSubstitution() {
@@ -45,11 +45,6 @@ public class InferenceVariableSubstitution {
     }
 
     public InferenceVariableSubstitution withPair(InferenceVariable inferenceVariable, ResolvedType type) {
-        InferenceVariableSubstitution newInstance = new InferenceVariableSubstitution();
-        newInstance.inferenceVariables.addAll(this.inferenceVariables);
-        newInstance.types.addAll(this.types);
-        newInstance.inferenceVariables.add(inferenceVariable);
-        newInstance.types.add(type);
-        return newInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

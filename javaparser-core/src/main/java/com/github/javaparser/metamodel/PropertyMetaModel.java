@@ -22,7 +22,6 @@ package com.github.javaparser.metamodel;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.getterName;
 import static com.github.javaparser.utils.CodeGenerationUtils.setterName;
-
 import com.github.javaparser.ast.Node;
 import java.lang.reflect.Field;
 import java.util.Optional;
@@ -48,15 +47,7 @@ public class PropertyMetaModel {
 
     private final boolean hasWildcard;
 
-    public PropertyMetaModel(
-            BaseNodeMetaModel containingNodeMetaModel,
-            String name,
-            Class<?> type,
-            Optional<BaseNodeMetaModel> nodeReference,
-            boolean isOptional,
-            boolean isNonEmpty,
-            boolean isNodeList,
-            boolean hasWildcard) {
+    public PropertyMetaModel(BaseNodeMetaModel containingNodeMetaModel, String name, Class<?> type, Optional<BaseNodeMetaModel> nodeReference, boolean isOptional, boolean isNonEmpty, boolean isNodeList, boolean hasWildcard) {
         this.containingNodeMetaModel = containingNodeMetaModel;
         this.name = name;
         this.type = type;
@@ -67,202 +58,106 @@ public class PropertyMetaModel {
         this.hasWildcard = hasWildcard;
     }
 
-    /**
-     * @return is this the field fieldName on class c?
-     */
     public boolean is(Class<? extends Node> c, String fieldName) {
-        return containingNodeMetaModel.is(c) && name.equals(fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return is this fields called fieldName?
-     */
     public boolean is(String fieldName) {
-        return name.equals(fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the name used in the AST for the setter
-     */
     public String getSetterMethodName() {
-        return setterName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the name used in the AST for the getter
-     */
     public String getGetterMethodName() {
-        return getterName(type, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the NodeMetaModel that "has" this property.
-     */
     public BaseNodeMetaModel getContainingNodeMetaModel() {
-        return containingNodeMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the name of the property. This is equal to the name of the field in the AST.
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return if this property is a String or a NodeList: whether it may be empty.
-     */
     public boolean isNonEmpty() {
-        return isNonEmpty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the class of the field.
-     */
     public Class<?> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return if this property is a Node, this will get the node meta model.
-     */
     public Optional<BaseNodeMetaModel> getNodeReference() {
-        return nodeReference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return whether this property is optional.
-     */
     public boolean isOptional() {
-        return isOptional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return whether this property is not optional.
-     */
     public boolean isRequired() {
-        return !isOptional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return whether this property is contained in a NodeList.
-     */
     public boolean isNodeList() {
-        return isNodeList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return whether this property has a wildcard following it, like BodyDeclaration&lt;?&gt;.
-     */
     public boolean hasWildcard() {
-        return hasWildcard;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return whether this property is not a list or set.
-     */
     public boolean isSingular() {
-        return !isNodeList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "(" + getTypeName() + ")\t" + containingNodeMetaModel + "#" + name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        PropertyMetaModel that = (PropertyMetaModel) o;
-        if (!name.equals(that.name)) return false;
-        if (!type.equals(that.type)) return false;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = name.hashCode();
-        result = 31 * result + type.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the type of a single element of this property, so no Optional or NodeList.
-     */
     public String getTypeNameGenerified() {
-        if (hasWildcard) {
-            return getTypeName() + "<?>";
-        }
-        return getTypeName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the raw type of a single element of this property, so nothing but the name.
-     */
     public String getTypeName() {
-        return type.getSimpleName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the type that is returned from getters in the AST.
-     */
     public String getTypeNameForGetter() {
-        if (isOptional) {
-            return "Optional<" + getTypeNameForSetter() + ">";
-        }
-        return getTypeNameForSetter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the type that is passed to setters in the AST.
-     */
     public String getTypeNameForSetter() {
-        if (isNodeList) {
-            return "NodeList<" + getTypeNameGenerified() + ">";
-        }
-        return getTypeNameGenerified();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return is this property an AST Node?
-     */
     public boolean isNode() {
-        return getNodeReference().isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The name of the field in the containing BaseNodeMetaModel for this property meta model.
-     */
     public String getMetaModelFieldName() {
-        return getName() + "PropertyMetaModel";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return is this property an attribute, meaning: not a node?
-     */
     public boolean isAttribute() {
-        return !isNode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Introspects the node to get the value from this field.
-     * Note that an optional empty field will return null here.
-     */
     public Object getValue(Node node) {
-        try {
-            for (Class<?> c = node.getClass(); c != null; c = c.getSuperclass()) {
-                Field[] fields = c.getDeclaredFields();
-                for (Field classField : fields) {
-                    if (classField.getName().equals(getName())) {
-                        classField.setAccessible(true);
-                        return classField.get(node);
-                    }
-                }
-            }
-            throw new NoSuchFieldError(getName());
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

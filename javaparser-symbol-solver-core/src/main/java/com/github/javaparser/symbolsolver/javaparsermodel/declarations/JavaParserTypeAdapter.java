@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.CompilationUnit;
@@ -44,10 +43,10 @@ import java.util.stream.Collectors;
 /**
  * @author Federico Tomassetti
  */
-public class JavaParserTypeAdapter<
-        T extends Node & NodeWithSimpleName<T> & NodeWithMembers<T> & NodeWithAnnotations<T>> {
+public class JavaParserTypeAdapter<T extends Node & NodeWithSimpleName<T> & NodeWithMembers<T> & NodeWithAnnotations<T>> {
 
     private T wrappedNode;
+
     private TypeSolver typeSolver;
 
     public JavaParserTypeAdapter(T wrappedNode, TypeSolver typeSolver) {
@@ -56,42 +55,23 @@ public class JavaParserTypeAdapter<
     }
 
     public String getPackageName() {
-        return AstResolutionUtils.getPackageName(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClassName() {
-        return AstResolutionUtils.getClassName("", wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getQualifiedName() {
-        String containerName =
-                AstResolutionUtils.containerName(wrappedNode.getParentNode().orElse(null));
-        if (containerName.isEmpty()) {
-            return wrappedNode.getName().getId();
-        }
-        return containerName + "." + wrappedNode.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAssignableBy(ResolvedReferenceTypeDeclaration other) {
-        List<ResolvedReferenceType> ancestorsOfOther = other.getAllAncestors();
-        ancestorsOfOther.add(new ReferenceTypeImpl(other));
-        for (ResolvedReferenceType ancestorOfOther : ancestorsOfOther) {
-            if (ancestorOfOther.getQualifiedName().equals(this.getQualifiedName())) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAssignableBy(ResolvedType type) {
-        if (type.isNull()) {
-            return true;
-        }
-        if (type.isReferenceType()) {
-            ResolvedReferenceTypeDeclaration other = typeSolver.solveType(type.describe());
-            return isAssignableBy(other);
-        }
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,61 +89,41 @@ public class JavaParserTypeAdapter<
                 }
             }
         }
-
         // Member classes & interfaces
         for (BodyDeclaration<?> member : this.wrappedNode.getMembers()) {
             if (member instanceof com.github.javaparser.ast.body.TypeDeclaration) {
-                com.github.javaparser.ast.body.TypeDeclaration<?> internalType =
-                        (com.github.javaparser.ast.body.TypeDeclaration<?>) member;
+                com.github.javaparser.ast.body.TypeDeclaration<?> internalType = (com.github.javaparser.ast.body.TypeDeclaration<?>) member;
                 String prefix = internalType.getName().asString() + ".";
                 if (internalType.getName().getId().equals(name)) {
                     if (internalType instanceof ClassOrInterfaceDeclaration) {
                         if (((ClassOrInterfaceDeclaration) internalType).isInterface()) {
-                            return SymbolReference.solved(new JavaParserInterfaceDeclaration(
-                                    (com.github.javaparser.ast.body.ClassOrInterfaceDeclaration) internalType,
-                                    typeSolver));
+                            return SymbolReference.solved(new JavaParserInterfaceDeclaration((com.github.javaparser.ast.body.ClassOrInterfaceDeclaration) internalType, typeSolver));
                         }
-                        return SymbolReference.solved(new JavaParserClassDeclaration(
-                                (com.github.javaparser.ast.body.ClassOrInterfaceDeclaration) internalType, typeSolver));
+                        return SymbolReference.solved(new JavaParserClassDeclaration((com.github.javaparser.ast.body.ClassOrInterfaceDeclaration) internalType, typeSolver));
                     }
                     if (internalType instanceof EnumDeclaration) {
-                        return SymbolReference.solved(new JavaParserEnumDeclaration(
-                                (com.github.javaparser.ast.body.EnumDeclaration) internalType, typeSolver));
+                        return SymbolReference.solved(new JavaParserEnumDeclaration((com.github.javaparser.ast.body.EnumDeclaration) internalType, typeSolver));
                     }
                     if (internalType instanceof AnnotationDeclaration) {
-                        return SymbolReference.solved(new JavaParserAnnotationDeclaration(
-                                (com.github.javaparser.ast.body.AnnotationDeclaration) internalType, typeSolver));
+                        return SymbolReference.solved(new JavaParserAnnotationDeclaration((com.github.javaparser.ast.body.AnnotationDeclaration) internalType, typeSolver));
                     }
                     if (internalType instanceof RecordDeclaration) {
-                        return SymbolReference.solved(new JavaParserRecordDeclaration(
-                                (com.github.javaparser.ast.body.RecordDeclaration) internalType, typeSolver));
+                        return SymbolReference.solved(new JavaParserRecordDeclaration((com.github.javaparser.ast.body.RecordDeclaration) internalType, typeSolver));
                     }
                     throw new UnsupportedOperationException();
                 }
                 if (name.startsWith(prefix) && name.length() > prefix.length()) {
                     if (internalType instanceof ClassOrInterfaceDeclaration) {
                         if (((ClassOrInterfaceDeclaration) internalType).isInterface()) {
-                            return new JavaParserInterfaceDeclaration(
-                                            (com.github.javaparser.ast.body.ClassOrInterfaceDeclaration) internalType,
-                                            typeSolver)
-                                    .solveType(name.substring(prefix.length()));
+                            return new JavaParserInterfaceDeclaration((com.github.javaparser.ast.body.ClassOrInterfaceDeclaration) internalType, typeSolver).solveType(name.substring(prefix.length()));
                         }
-                        return new JavaParserClassDeclaration(
-                                        (com.github.javaparser.ast.body.ClassOrInterfaceDeclaration) internalType,
-                                        typeSolver)
-                                .solveType(name.substring(prefix.length()));
+                        return new JavaParserClassDeclaration((com.github.javaparser.ast.body.ClassOrInterfaceDeclaration) internalType, typeSolver).solveType(name.substring(prefix.length()));
                     }
                     if (internalType instanceof EnumDeclaration) {
-                        return new SymbolSolver(typeSolver)
-                                .solveTypeInType(
-                                        new JavaParserEnumDeclaration(
-                                                (com.github.javaparser.ast.body.EnumDeclaration) internalType,
-                                                typeSolver),
-                                        name.substring(prefix.length()));
+                        return new SymbolSolver(typeSolver).solveTypeInType(new JavaParserEnumDeclaration((com.github.javaparser.ast.body.EnumDeclaration) internalType, typeSolver), name.substring(prefix.length()));
                     }
                     if (internalType instanceof AnnotationDeclaration) {
-                        return SymbolReference.solved(new JavaParserAnnotationDeclaration(
-                                (com.github.javaparser.ast.body.AnnotationDeclaration) internalType, typeSolver));
+                        return SymbolReference.solved(new JavaParserAnnotationDeclaration((com.github.javaparser.ast.body.AnnotationDeclaration) internalType, typeSolver));
                     }
                     throw new UnsupportedOperationException();
                 }
@@ -173,59 +133,28 @@ public class JavaParserTypeAdapter<
     }
 
     public Optional<ResolvedReferenceTypeDeclaration> containerType() {
-        return wrappedNode
-                .getParentNode()
-                .filter(parentNode -> !(parentNode instanceof CompilationUnit))
-                .map(node -> node.getSymbolResolver().toTypeDeclaration(node));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolvedFieldDeclaration> getFieldsForDeclaredVariables() {
-        List<ResolvedFieldDeclaration> fields = new ArrayList<>();
-        if (wrappedNode.getMembers() != null) {
-            for (BodyDeclaration<?> member : this.wrappedNode.getMembers()) {
-                if (member.isFieldDeclaration()) {
-                    FieldDeclaration field = member.asFieldDeclaration();
-                    for (VariableDeclarator vd : field.getVariables()) {
-                        fields.add(new JavaParserFieldDeclaration(vd, typeSolver));
-                    }
-                }
-            }
-        }
-        return fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns a set of the declared annotation on this type
      */
     public Set<ResolvedAnnotationDeclaration> getDeclaredAnnotations() {
-        return wrappedNode.getAnnotations().stream()
-                .map(annotation -> annotation.resolve())
-                .collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns a set of the declared methods on this type
      */
     public Set<ResolvedMethodDeclaration> getDeclaredMethods() {
-        Set<ResolvedMethodDeclaration> methods = new HashSet<>();
-        for (BodyDeclaration<?> member : wrappedNode.getMembers()) {
-            if (member instanceof MethodDeclaration) {
-                methods.add(new JavaParserMethodDeclaration((MethodDeclaration) member, typeSolver));
-            }
-        }
-        return methods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<ResolvedReferenceTypeDeclaration> internalTypes() {
-        // Use a special Set implementation that avoids calculating the hashCode of the node,
-        // since this can be very time-consuming for big node trees, and we are sure there are
-        // no duplicates in the members list.
-        Set<ResolvedReferenceTypeDeclaration> res = Collections.newSetFromMap(new IdentityHashMap<>());
-        for (BodyDeclaration<?> member : this.wrappedNode.getMembers()) {
-            if (member instanceof TypeDeclaration) {
-                res.add(JavaParserFacade.get(typeSolver).getTypeDeclaration((TypeDeclaration) member));
-            }
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

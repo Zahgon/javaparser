@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -36,18 +35,12 @@ public class MethodContext extends AbstractMethodLikeDeclarationContext<MethodDe
     ///
     /// Constructors
     ///
-
     public MethodContext(MethodDeclaration wrappedNode, TypeSolver typeSolver) {
         super(wrappedNode, typeSolver);
     }
 
     @Override
     public List<Parameter> parametersExposedToChild(Node child) {
-        // TODO/FIXME: Presumably the parameters must be exposed to all children and their descendants, not just the
-        // direct child?
-        if (wrappedNode.getBody().isPresent() && child == wrappedNode.getBody().get()) {
-            return wrappedNode.getParameters();
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.utils.Utils.assertNonEmpty;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.SimpleName;
 import java.util.Optional;
@@ -38,11 +37,10 @@ public interface NodeWithOptionalLabel<T extends Node> {
     T removeLabel();
 
     default T setLabel(String label) {
-        assertNonEmpty(label);
-        return setLabel(new SimpleName(label));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Optional<String> getLabelAsString() {
-        return getLabel().flatMap(l -> Optional.of(l.getIdentifier()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

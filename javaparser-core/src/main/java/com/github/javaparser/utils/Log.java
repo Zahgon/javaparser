@@ -21,7 +21,6 @@
 package com.github.javaparser.utils;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
-
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -41,32 +40,22 @@ public class Log {
 
         @Override
         public void info(Supplier<String> messageSupplier) {
-            System.out.println(messageSupplier.get());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void trace(Supplier<String> messageSupplier) {
-            System.out.println(messageSupplier.get());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void error(Supplier<Throwable> throwableSupplier, Supplier<String> messageSupplier) {
-            Throwable throwable = throwableSupplier.get();
-            String message = messageSupplier.get();
-            if (message == null) {
-                System.err.println(throwable.getMessage());
-                printStackTrace(throwable);
-            } else if (throwable == null) {
-                System.err.println(message);
-            } else {
-                System.err.println(message + ":" + throwable.getMessage());
-                printStackTrace(throwable);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void printStackTrace(Throwable throwable) {
             try (StringWriter sw = new StringWriter();
-                    PrintWriter pw = new PrintWriter(sw)) {
+                PrintWriter pw = new PrintWriter(sw)) {
                 throwable.printStackTrace(pw);
                 trace(sw::toString);
             } catch (IOException e) {
@@ -81,13 +70,19 @@ public class Log {
     public static class SilentAdapter implements Adapter {
 
         @Override
-        public void info(Supplier<String> messageSupplier) {}
+        public void info(Supplier<String> messageSupplier) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
         @Override
-        public void trace(Supplier<String> messageSupplier) {}
+        public void trace(Supplier<String> messageSupplier) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
         @Override
-        public void error(Supplier<Throwable> throwableSupplier, Supplier<String> messageSupplier) {}
+        public void error(Supplier<Throwable> throwableSupplier, Supplier<String> messageSupplier) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
     public interface Adapter {
@@ -104,19 +99,13 @@ public class Log {
 
     private static Adapter CURRENT_ADAPTER = new SilentAdapter();
 
-    /**
-     * Change how logging is handled. You can set your own implementation that forwards to your logging library.
-     */
     public static void setAdapter(Adapter adapter) {
-        CURRENT_ADAPTER = adapter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * For logging information that may help solving a problem.
-     */
     @SafeVarargs
     public static void trace(String format, Supplier<Object>... args) {
-        CURRENT_ADAPTER.trace(makeFormattingSupplier(format, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Supplier<String> makeFormattingSupplier(String format, Supplier<Object>[] args) {
@@ -129,34 +118,22 @@ public class Log {
         };
     }
 
-    /**
-     * For logging things that are nice to see scrolling by.
-     */
     @SafeVarargs
     public static void info(String format, Supplier<Object>... args) {
-        CURRENT_ADAPTER.info(makeFormattingSupplier(format, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * For drawing attention to an error.
-     */
     public static void error(Throwable throwable) {
-        CURRENT_ADAPTER.error(() -> throwable, () -> null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * For drawing attention to an error that you don't have an exception for.
-     */
     @SafeVarargs
     public static void error(Throwable throwable, String format, Supplier<Object>... args) {
-        CURRENT_ADAPTER.error(() -> throwable, makeFormattingSupplier(format, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * For drawing attention to an error that you don't have an exception for.
-     */
     @SafeVarargs
     public static void error(String format, Supplier<Object>... args) {
-        CURRENT_ADAPTER.error(() -> null, makeFormattingSupplier(format, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

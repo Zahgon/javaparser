@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import com.github.javaparser.resolution.Context;
@@ -41,26 +40,24 @@ import java.util.stream.Stream;
 /**
  * @author Malte Skoruppa
  */
-public class ReflectionAnnotationDeclaration extends AbstractTypeDeclaration
-        implements ResolvedAnnotationDeclaration, MethodUsageResolutionCapability, MethodResolutionCapability {
+public class ReflectionAnnotationDeclaration extends AbstractTypeDeclaration implements ResolvedAnnotationDeclaration, MethodUsageResolutionCapability, MethodResolutionCapability {
 
     ///
     /// Fields
     ///
-
     private Class<?> clazz;
+
     private TypeSolver typeSolver;
+
     private ReflectionClassAdapter reflectionClassAdapter;
 
     ///
     /// Constructor
     ///
-
     public ReflectionAnnotationDeclaration(Class<?> clazz, TypeSolver typeSolver) {
         if (!clazz.isAnnotation()) {
             throw new IllegalArgumentException("The given type is not an annotation.");
         }
-
         this.clazz = clazz;
         this.typeSolver = typeSolver;
         this.reflectionClassAdapter = new ReflectionClassAdapter(clazz, typeSolver, this);
@@ -69,169 +66,108 @@ public class ReflectionAnnotationDeclaration extends AbstractTypeDeclaration
     ///
     /// Public methods
     ///
-
     @Override
     public String getPackageName() {
-        if (clazz.getPackage() != null) {
-            return clazz.getPackage().getName();
-        }
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClassName() {
-        String qualifiedName = getQualifiedName();
-        if (qualifiedName.contains(".")) {
-            return qualifiedName.substring(qualifiedName.lastIndexOf(".") + 1);
-        }
-        return qualifiedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getQualifiedName() {
-        return clazz.getCanonicalName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "{" + "clazz=" + clazz.getCanonicalName() + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof ReflectionAnnotationDeclaration)) return false;
-
-        ReflectionAnnotationDeclaration that = (ReflectionAnnotationDeclaration) o;
-
-        return clazz.getCanonicalName().equals(that.clazz.getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return clazz.getCanonicalName().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType type) {
-        // TODO #1836
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedReferenceTypeDeclaration other) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDirectlyAnnotation(String canonicalName) {
-        return reflectionClassAdapter.hasDirectlyAnnotation(canonicalName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedFieldDeclaration> getAllFields() {
-        return reflectionClassAdapter.getAllFields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedReferenceType> getAncestors(boolean acceptIncompleteList) {
-        // we do not attempt to perform any symbol solving when analyzing ancestors in the reflection model, so we can
-        // simply ignore the boolean parameter here; an UnsolvedSymbolException cannot occur
-        return reflectionClassAdapter.getAncestors();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedMethodDeclaration> getDeclaredMethods() {
-        // TODO #1838
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return clazz.getSimpleName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ResolvedReferenceTypeDeclaration> containerType() {
-        // TODO #1841
-        throw new UnsupportedOperationException(
-                "containerType() is not supported for " + this.getClass().getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Annotation declarations cannot have type parameters and hence this method always returns an empty list.
-     *
-     * @return An empty list.
-     */
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        // Annotation declarations cannot have type parameters - i.e. we can always return an empty list.
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedReferenceTypeDeclaration> internalTypes() {
-        return Arrays.stream(this.clazz.getDeclaredClasses())
-                .map(ic -> ReflectionFactory.typeDeclarationFor(ic, typeSolver))
-                .collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedConstructorDeclaration> getConstructors() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedAnnotationMemberDeclaration> getAnnotationMembers() {
-        return Stream.of(clazz.getDeclaredMethods())
-                .map(m -> new ReflectionAnnotationMemberDeclaration(m, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Optional<MethodUsage> solveMethodAsUsage(
-            final String name,
-            final List<ResolvedType> parameterTypes,
-            final Context invokationContext,
-            final List<ResolvedType> typeParameterValues) {
-        Optional<MethodUsage> res = ReflectionMethodResolutionLogic.solveMethodAsUsage(
-                name, parameterTypes, typeSolver, invokationContext, typeParameterValues, this, clazz);
-        if (res.isPresent()) {
-            // We have to replace method type typeParametersValues here
-            InferenceContext inferenceContext = new InferenceContext(typeSolver);
-            MethodUsage methodUsage = res.get();
-            int i = 0;
-            List<ResolvedType> parameters = new LinkedList<>();
-            for (ResolvedType actualType : parameterTypes) {
-                ResolvedType formalType = methodUsage.getParamType(i);
-                // We need to replace the class type typeParametersValues (while we derive the method ones)
-
-                parameters.add(inferenceContext.addPair(formalType, actualType));
-                i++;
-            }
-            try {
-                ResolvedType returnType = inferenceContext.addSingle(methodUsage.returnType());
-                for (int j = 0; j < parameters.size(); j++) {
-                    methodUsage = methodUsage.replaceParamType(j, inferenceContext.resolve(parameters.get(j)));
-                }
-                methodUsage = methodUsage.replaceReturnType(inferenceContext.resolve(returnType));
-                return Optional.of(methodUsage);
-            } catch (ConflictingGenericTypesException e) {
-                return Optional.empty();
-            }
-        } else {
-            return res;
-        }
+    public Optional<MethodUsage> solveMethodAsUsage(final String name, final List<ResolvedType> parameterTypes, final Context invokationContext, final List<ResolvedType> typeParameterValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            final String name, final List<ResolvedType> argumentsTypes, final boolean staticOnly) {
-        return ReflectionMethodResolutionLogic.solveMethod(name, argumentsTypes, staticOnly, typeSolver, this, clazz);
+    public SymbolReference<ResolvedMethodDeclaration> solveMethod(final String name, final List<ResolvedType> argumentsTypes, final boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInheritable() {
-        return clazz.getAnnotation(Inherited.class) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

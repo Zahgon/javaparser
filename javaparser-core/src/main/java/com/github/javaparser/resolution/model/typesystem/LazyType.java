@@ -36,107 +36,101 @@ public class LazyType implements ResolvedType {
     }
 
     public ResolvedType getType() {
-        if (concrete == null) {
-            concrete = provider.apply(null);
-        }
-        return concrete;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isArray() {
-        return getType().isArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int arrayLevel() {
-        return getType().arrayLevel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPrimitive() {
-        return getType().isPrimitive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNull() {
-        return getType().isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReference() {
-        return getType().isReference();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReferenceType() {
-        return getType().isReferenceType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isVoid() {
-        return getType().isVoid();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypeVariable() {
-        return getType().isTypeVariable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isWildcard() {
-        return getType().isWildcard();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedArrayType asArrayType() {
-        return getType().asArrayType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceType asReferenceType() {
-        return getType().asReferenceType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeParameterDeclaration asTypeParameter() {
-        return getType().asTypeParameter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeVariable asTypeVariable() {
-        return getType().asTypeVariable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedPrimitiveType asPrimitive() {
-        return getType().asPrimitive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedWildcard asWildcard() {
-        return getType().asWildcard();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return getType().describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ResolvedType replaceTypeVariables(
-            ResolvedTypeParameterDeclaration tp,
-            ResolvedType replaced,
-            Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes) {
-        return getType().replaceTypeVariables(tp, replaced, inferredTypes);
+    public ResolvedType replaceTypeVariables(ResolvedTypeParameterDeclaration tp, ResolvedType replaced, Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType replaceTypeVariables(ResolvedTypeParameterDeclaration tp, ResolvedType replaced) {
-        return getType().replaceTypeVariables(tp, replaced);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        return getType().isAssignableBy(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

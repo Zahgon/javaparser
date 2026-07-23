@@ -42,6 +42,6 @@ public interface ResolvedTypeParametrizable {
     Optional<ResolvedTypeParameterDeclaration> findTypeParameter(String name);
 
     default boolean isGeneric() {
-        return !getTypeParameters().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

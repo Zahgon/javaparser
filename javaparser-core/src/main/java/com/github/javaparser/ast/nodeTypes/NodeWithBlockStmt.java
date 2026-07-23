@@ -33,8 +33,6 @@ public interface NodeWithBlockStmt<N extends Node> {
     N setBody(BlockStmt block);
 
     default BlockStmt createBody() {
-        BlockStmt block = new BlockStmt();
-        setBody(block);
-        return block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

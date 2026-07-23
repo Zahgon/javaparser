@@ -54,131 +54,85 @@ public class ResolvedWildcard implements ResolvedType {
     }
 
     public static ResolvedWildcard superBound(ResolvedType type) {
-        return new ResolvedWildcard(BoundType.SUPER, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResolvedWildcard extendsBound(ResolvedType type) {
-        return new ResolvedWildcard(BoundType.EXTENDS, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "WildcardUsage{" + "type=" + type + ", boundedType=" + boundedType + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isWildcard() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedWildcard asWildcard() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof ResolvedWildcard)) return false;
-        ResolvedWildcard that = (ResolvedWildcard) o;
-        if (boundedType != null ? !boundedType.equals(that.boundedType) : that.boundedType != null) return false;
-        if (type != that.type) return false;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = type != null ? type.hashCode() : 0;
-        result = 31 * result + (boundedType != null ? boundedType.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        if (type == null) {
-            return "?";
-        }
-        if (type == BoundType.SUPER) {
-            return "? super " + boundedType.describe();
-        }
-        if (type == BoundType.EXTENDS) {
-            return "? extends " + boundedType.describe();
-        }
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSuper() {
-        return type == BoundType.SUPER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isExtends() {
-        return type == BoundType.EXTENDS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBounded() {
-        return isSuper() || isExtends();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getBoundedType() {
-        if (boundedType == null) {
-            throw new IllegalStateException();
-        }
-        return boundedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        if (boundedType == null) {
-            // return other.isReferenceType() &&
-            // other.asReferenceType().getQualifiedName().equals(Object.class.getCanonicalName());
-            return false;
-        }
-        if (type == BoundType.SUPER) {
-            return boundedType.isAssignableBy(other);
-        }
-        if (type == BoundType.EXTENDS) {
-            return false;
-        }
-        throw new RuntimeException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ResolvedType replaceTypeVariables(
-            ResolvedTypeParameterDeclaration tpToReplace,
-            ResolvedType replaced,
-            Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes) {
-        if (replaced == null) {
-            throw new IllegalArgumentException();
-        }
-        if (boundedType == null) {
-            return this;
-        }
-        ResolvedType boundedTypeReplaced = boundedType.replaceTypeVariables(tpToReplace, replaced, inferredTypes);
-        if (boundedTypeReplaced == null) {
-            throw new RuntimeException();
-        }
-        if (boundedTypeReplaced != boundedType) {
-            return new ResolvedWildcard(type, boundedTypeReplaced);
-        }
-        return this;
+    public ResolvedType replaceTypeVariables(ResolvedTypeParameterDeclaration tpToReplace, ResolvedType replaced, Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean mention(List<ResolvedTypeParameterDeclaration> typeParameters) {
-        return boundedType != null && boundedType.mention(typeParameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUpperBounded() {
-        return isExtends();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLowerBounded() {
-        return isSuper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum BoundType {
-        SUPER,
-        EXTENDS
+
+        SUPER, EXTENDS
     }
 
     /*
@@ -186,14 +140,7 @@ public class ResolvedWildcard implements ResolvedType {
      */
     @Override
     public ResolvedType solveGenericTypes(Context context) {
-        if (isExtends() || isSuper()) {
-            ResolvedType boundResolved = getBoundedType().solveGenericTypes(context);
-            if (isExtends()) {
-                return ResolvedWildcard.extendsBound(boundResolved);
-            }
-            return ResolvedWildcard.superBound(boundResolved);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
@@ -204,6 +151,6 @@ public class ResolvedWildcard implements ResolvedType {
     //
     @Override
     public ResolvedType erasure() {
-        return boundedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

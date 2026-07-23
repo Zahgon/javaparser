@@ -22,7 +22,6 @@ package com.github.javaparser.printer;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import static java.util.stream.Collectors.toList;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.metamodel.NodeMetaModel;
@@ -44,55 +43,11 @@ public class DotPrinter {
     }
 
     public String output(Node node) {
-        nodeCount = 0;
-        StringBuilder output = new StringBuilder();
-        output.append("digraph {");
-        output(node, null, "root", output);
-        output.append(LineSeparator.SYSTEM + "}");
-        return output.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void output(Node node, String parentNodeName, String name, StringBuilder builder) {
-        assertNotNull(node);
-        NodeMetaModel metaModel = node.getMetaModel();
-        List<PropertyMetaModel> allPropertyMetaModels = metaModel.getAllPropertyMetaModels();
-        List<PropertyMetaModel> attributes = allPropertyMetaModels.stream()
-                .filter(PropertyMetaModel::isAttribute)
-                .filter(PropertyMetaModel::isSingular)
-                .collect(toList());
-        List<PropertyMetaModel> subNodes = allPropertyMetaModels.stream()
-                .filter(PropertyMetaModel::isNode)
-                .filter(PropertyMetaModel::isSingular)
-                .collect(toList());
-        List<PropertyMetaModel> subLists = allPropertyMetaModels.stream()
-                .filter(PropertyMetaModel::isNodeList)
-                .collect(toList());
-        String ndName = nextNodeName();
-        if (outputNodeType)
-            builder.append(LineSeparator.SYSTEM + ndName + " [label=\"" + escape(name) + " (" + metaModel.getTypeName()
-                    + ")\"];");
-        else builder.append(LineSeparator.SYSTEM + ndName + " [label=\"" + escape(name) + "\"];");
-        if (parentNodeName != null) builder.append(LineSeparator.SYSTEM + parentNodeName + " -> " + ndName + ";");
-        for (PropertyMetaModel a : attributes) {
-            String attrName = nextNodeName();
-            builder.append(LineSeparator.SYSTEM + attrName + " [label=\"" + escape(a.getName()) + "='"
-                    + escape(a.getValue(node).toString()) + "'\"];");
-            builder.append(LineSeparator.SYSTEM + ndName + " -> " + attrName + ";");
-        }
-        for (PropertyMetaModel sn : subNodes) {
-            Node nd = (Node) sn.getValue(node);
-            if (nd != null) output(nd, ndName, sn.getName(), builder);
-        }
-        for (PropertyMetaModel sl : subLists) {
-            NodeList<? extends Node> nl = (NodeList<? extends Node>) sl.getValue(node);
-            if (nl != null && nl.isNonEmpty()) {
-                String ndLstName = nextNodeName();
-                builder.append(LineSeparator.SYSTEM + ndLstName + " [label=\"" + escape(sl.getName()) + "\"];");
-                builder.append(LineSeparator.SYSTEM + ndName + " -> " + ndLstName + ";");
-                String slName = sl.getName().substring(0, sl.getName().length() - 1);
-                for (Node nd : nl) output(nd, ndLstName, slName, builder);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String nextNodeName() {

@@ -27,16 +27,16 @@ public class CsmUnindent implements CsmElement {
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        printer.unindent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        return obj instanceof CsmUnindent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

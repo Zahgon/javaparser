@@ -66,8 +66,7 @@ public class DefaultPrettyPrinter implements ConfigurablePrinter {
      * @param visitorFactory
      * @param configuration Configuration to apply
      */
-    public DefaultPrettyPrinter(
-            Function<PrinterConfiguration, VoidVisitor<Void>> visitorFactory, PrinterConfiguration configuration) {
+    public DefaultPrettyPrinter(Function<PrinterConfiguration, VoidVisitor<Void>> visitorFactory, PrinterConfiguration configuration) {
         this.configuration = configuration;
         this.visitorFactory = visitorFactory;
     }
@@ -77,22 +76,18 @@ public class DefaultPrettyPrinter implements ConfigurablePrinter {
      * Returns the Printer configuration
      */
     public PrinterConfiguration getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * set or update the PrettyPrinter configuration
      */
     public Printer setConfiguration(PrinterConfiguration configuration) {
-        this.configuration = configuration;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String print(Node node) {
-        // lazy initialization of visitor which can have a state (like a buffer)
-        VoidVisitor<Void> visitor = visitorFactory.apply(configuration);
-        node.accept(visitor, null);
-        return visitor.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

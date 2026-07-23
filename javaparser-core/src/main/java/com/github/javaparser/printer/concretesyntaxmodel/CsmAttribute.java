@@ -21,7 +21,6 @@
 package com.github.javaparser.printer.concretesyntaxmodel;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
-
 import com.github.javaparser.GeneratedJavaParserConstants;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.IntegerLiteralExpr;
@@ -31,7 +30,7 @@ import com.github.javaparser.printer.SourcePrinter;
 public class CsmAttribute implements CsmElement {
 
     public ObservableProperty getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final ObservableProperty property;
@@ -42,56 +41,15 @@ public class CsmAttribute implements CsmElement {
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        Object value = property.getRawValue(node);
-        printer.print(PrintingHelper.printToString(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Obtain the token type corresponding to the specific value of the attribute.
-     * For example, to the attribute "Operator" different token could correspond like PLUS or MINUS.
-     *
-     * @param tokenText Operator's token text
-     */
     public int getTokenType(Node node, String text, String tokenText) {
-        switch (property) {
-            case IDENTIFIER:
-                return GeneratedJavaParserConstants.IDENTIFIER;
-            case TYPE: {
-                String expectedImage = "\"" + text.toLowerCase() + "\"";
-                for (int i = 0; i < GeneratedJavaParserConstants.tokenImage.length; i++) {
-                    if (GeneratedJavaParserConstants.tokenImage[i].equals(expectedImage)) {
-                        return i;
-                    }
-                }
-                throw new RuntimeException(f(
-                        "Attribute '%s' does not corresponding to any expected value. Text: %s",
-                        property.camelCaseName(), text));
-            }
-            case KEYWORD:
-            case OPERATOR: {
-                String expectedImage = "\"" + tokenText.toLowerCase() + "\"";
-                for (int i = 0; i < GeneratedJavaParserConstants.tokenImage.length; i++) {
-                    if (GeneratedJavaParserConstants.tokenImage[i].equals(expectedImage)) {
-                        return i;
-                    }
-                }
-                throw new RuntimeException(f(
-                        "Attribute '%s' does not corresponding to any expected value. Text: %s",
-                        property.camelCaseName(), tokenText));
-            }
-            case VALUE:
-                if (node instanceof IntegerLiteralExpr) {
-                    return GeneratedJavaParserConstants.INTEGER_LITERAL;
-                }
-            case NAME:
-                return GeneratedJavaParserConstants.IDENTIFIER;
-        }
-        throw new UnsupportedOperationException(
-                "getTokenType does not know how to handle property " + property + " with text: " + text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s(property:%s)", this.getClass().getSimpleName(), getProperty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

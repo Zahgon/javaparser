@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes.modifiers;
 
 import static com.github.javaparser.ast.Modifier.Keyword.PROTECTED;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 
@@ -31,11 +30,11 @@ import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 public interface NodeWithProtectedModifier<N extends Node> extends NodeWithModifiers<N> {
 
     default boolean isProtected() {
-        return hasModifier(PROTECTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setProtected(boolean set) {
-        return setModifier(PROTECTED, set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

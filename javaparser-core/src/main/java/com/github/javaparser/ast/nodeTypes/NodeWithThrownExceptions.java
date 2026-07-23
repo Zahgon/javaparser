@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.StaticJavaParser.parseClassOrInterfaceType;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.type.ReferenceType;
@@ -38,53 +37,23 @@ public interface NodeWithThrownExceptions<N extends Node> {
     void tryAddImportToParentCompilationUnit(Class<?> clazz);
 
     default ReferenceType getThrownException(int i) {
-        return getThrownExceptions().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds this type to the throws clause
-     *
-     * @param throwType the exception type
-     * @return this
-     */
     @SuppressWarnings("unchecked")
     default N addThrownException(ReferenceType throwType) {
-        getThrownExceptions().add(throwType);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds this class to the throws clause
-     *
-     * @param clazz the exception class
-     * @return this
-     */
     default N addThrownException(Class<? extends Throwable> clazz) {
-        tryAddImportToParentCompilationUnit(clazz);
-        return addThrownException(parseClassOrInterfaceType(clazz.getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check whether this elements throws this exception class.
-     * Note that this is simply a text compare of the simple name of the class,
-     * no actual type resolution takes place.
-     *
-     * @param clazz the class of the exception
-     * @return true if found in throws clause, false if not
-     */
     default boolean isThrown(Class<? extends Throwable> clazz) {
-        return isThrown(clazz.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check whether this elements throws this exception class
-     * Note that this is simply a text compare,
-     * no actual type resolution takes place.
-     *
-     * @param throwableName the class of the exception
-     * @return true if found in throws clause, false if not
-     */
     default boolean isThrown(String throwableName) {
-        return getThrownExceptions().stream().anyMatch(t -> t.toString().equals(throwableName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

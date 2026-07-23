@@ -22,7 +22,6 @@ package com.github.javaparser.ast.type;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import static java.util.stream.Collectors.joining;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -68,10 +67,7 @@ import java.util.stream.Collectors;
  *
  * @author Julio Vilmar Gesser
  */
-public class ClassOrInterfaceType extends ReferenceType
-        implements NodeWithSimpleName<ClassOrInterfaceType>,
-                NodeWithAnnotations<ClassOrInterfaceType>,
-                NodeWithTypeArguments<ClassOrInterfaceType> {
+public class ClassOrInterfaceType extends ReferenceType implements NodeWithSimpleName<ClassOrInterfaceType>, NodeWithAnnotations<ClassOrInterfaceType>, NodeWithTypeArguments<ClassOrInterfaceType> {
 
     @OptionalProperty
     private ClassOrInterfaceType scope;
@@ -96,17 +92,12 @@ public class ClassOrInterfaceType extends ReferenceType
         this(null, scope, new SimpleName(name), null, new NodeList<>());
     }
 
-    public ClassOrInterfaceType(
-            final ClassOrInterfaceType scope, final SimpleName name, final NodeList<Type> typeArguments) {
+    public ClassOrInterfaceType(final ClassOrInterfaceType scope, final SimpleName name, final NodeList<Type> typeArguments) {
         this(null, scope, name, typeArguments, new NodeList<>());
     }
 
     @AllFieldsConstructor
-    public ClassOrInterfaceType(
-            final ClassOrInterfaceType scope,
-            final SimpleName name,
-            final NodeList<Type> typeArguments,
-            final NodeList<AnnotationExpr> annotations) {
+    public ClassOrInterfaceType(final ClassOrInterfaceType scope, final SimpleName name, final NodeList<Type> typeArguments, final NodeList<AnnotationExpr> annotations) {
         this(null, scope, name, typeArguments, annotations);
     }
 
@@ -114,12 +105,7 @@ public class ClassOrInterfaceType extends ReferenceType
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public ClassOrInterfaceType(
-            TokenRange tokenRange,
-            ClassOrInterfaceType scope,
-            SimpleName name,
-            NodeList<Type> typeArguments,
-            NodeList<AnnotationExpr> annotations) {
+    public ClassOrInterfaceType(TokenRange tokenRange, ClassOrInterfaceType scope, SimpleName name, NodeList<Type> typeArguments, NodeList<AnnotationExpr> annotations) {
         super(tokenRange, annotations);
         setScope(scope);
         setName(name);
@@ -130,133 +116,71 @@ public class ClassOrInterfaceType extends ReferenceType
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SimpleName getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNameWithScope() {
-        StringBuilder str = new StringBuilder();
-        getScope().ifPresent(s -> str.append(s.getNameWithScope()).append("."));
-        str.append(name.asString());
-        return str.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<ClassOrInterfaceType> getScope() {
-        return Optional.ofNullable(scope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBoxedType() {
-        return PrimitiveType.unboxMap.containsKey(name.getIdentifier());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PrimitiveType toUnboxedType() throws UnsupportedOperationException {
-        if (!isBoxedType()) {
-            throw new UnsupportedOperationException(name + " isn't a boxed type.");
-        }
-        return new PrimitiveType(PrimitiveType.unboxMap.get(name.getIdentifier()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceType setName(final SimpleName name) {
-        assertNotNull(name);
-        if (name == this.name) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.NAME, this.name, name);
-        if (this.name != null) this.name.setParentNode(null);
-        this.name = name;
-        setAsParentNodeOf(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the scope
-     *
-     * @param scope the scope, can be null
-     * @return this, the ClassOrInterfaceType
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceType setScope(final ClassOrInterfaceType scope) {
-        if (scope == this.scope) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.SCOPE, this.scope, scope);
-        if (this.scope != null) this.scope.setParentNode(null);
-        this.scope = scope;
-        setAsParentNodeOf(scope);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<NodeList<Type>> getTypeArguments() {
-        return Optional.ofNullable(typeArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the typeArguments
-     *
-     * @param typeArguments the typeArguments, can be null
-     * @return this, the ClassOrInterfaceType
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceType setTypeArguments(final NodeList<Type> typeArguments) {
-        if (typeArguments == this.typeArguments) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE_ARGUMENTS, this.typeArguments, typeArguments);
-        if (this.typeArguments != null) this.typeArguments.setParentNode(null);
-        this.typeArguments = typeArguments;
-        setAsParentNodeOf(typeArguments);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClassOrInterfaceType setAnnotations(NodeList<AnnotationExpr> annotations) {
-        return (ClassOrInterfaceType) super.setAnnotations(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (scope != null) {
-            if (node == scope) {
-                removeScope();
-                return true;
-            }
-        }
-        if (typeArguments != null) {
-            for (int i = 0; i < typeArguments.size(); i++) {
-                if (typeArguments.get(i) == node) {
-                    typeArguments.remove(i);
-                    return true;
-                }
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        StringBuilder str = new StringBuilder();
-        getScope().ifPresent(s -> str.append(s.asString()).append("."));
-        str.append(name.asString());
-        getTypeArguments()
-                .ifPresent(ta -> str.append(ta.stream().map(Type::asString).collect(joining(",", "<", ">"))));
-        return str.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -265,108 +189,63 @@ public class ClassOrInterfaceType extends ReferenceType
      */
     @Override
     public String toDescriptor() {
-        return String.format(
-                "L%s;", resolve().erasure().asReferenceType().getQualifiedName().replace(".", "/"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public ClassOrInterfaceType removeScope() {
-        return setScope((ClassOrInterfaceType) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ClassOrInterfaceType clone() {
-        return (ClassOrInterfaceType) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ClassOrInterfaceTypeMetaModel getMetaModel() {
-        return JavaParserMetaModel.classOrInterfaceTypeMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == name) {
-            setName((SimpleName) replacementNode);
-            return true;
-        }
-        if (scope != null) {
-            if (node == scope) {
-                setScope((ClassOrInterfaceType) replacementNode);
-                return true;
-            }
-        }
-        if (typeArguments != null) {
-            for (int i = 0; i < typeArguments.size(); i++) {
-                if (typeArguments.get(i) == node) {
-                    typeArguments.set(i, (Type) replacementNode);
-                    return true;
-                }
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isClassOrInterfaceType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ClassOrInterfaceType asClassOrInterfaceType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifClassOrInterfaceType(Consumer<ClassOrInterfaceType> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType resolve() {
-        return getSymbolResolver().toResolvedType(this, ResolvedType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ClassOrInterfaceType> toClassOrInterfaceType() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert a {@link ClassOrInterfaceType} into a {@link ResolvedType}.
-     *
-     * @param classOrInterfaceType  The class of interface type to be converted.
-     * @param context               The current context.
-     *
-     * @return The type resolved.
-     */
     @Override
     public ResolvedType convertToUsage(Context context) {
-        String name = getNameWithScope();
-        SymbolReference<ResolvedTypeDeclaration> ref = context.solveType(name);
-        if (!ref.isSolved()) {
-            throw new UnsolvedSymbolException(name);
-        }
-        ResolvedTypeDeclaration typeDeclaration = ref.getCorrespondingDeclaration();
-        List<ResolvedType> typeParameters = Collections.emptyList();
-        if (getTypeArguments().isPresent()) {
-            typeParameters = getTypeArguments().get().stream()
-                    .map((pt) -> pt.convertToUsage(context))
-                    .collect(Collectors.toList());
-        }
-        if (typeDeclaration.isTypeParameter()) {
-            return new ResolvedTypeVariable(typeDeclaration.asTypeParameter());
-        }
-        return new ReferenceTypeImpl((ResolvedReferenceTypeDeclaration) typeDeclaration, typeParameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

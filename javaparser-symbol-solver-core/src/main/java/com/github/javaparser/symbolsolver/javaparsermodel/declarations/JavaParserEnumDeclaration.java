@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -51,21 +50,19 @@ import java.util.stream.Collectors;
 /**
  * @author Federico Tomassetti
  */
-public class JavaParserEnumDeclaration extends AbstractTypeDeclaration
-        implements ResolvedEnumDeclaration,
-                MethodResolutionCapability,
-                MethodUsageResolutionCapability,
-                SymbolResolutionCapability {
+public class JavaParserEnumDeclaration extends AbstractTypeDeclaration implements ResolvedEnumDeclaration, MethodResolutionCapability, MethodUsageResolutionCapability, SymbolResolutionCapability {
 
     private static final String VALUES = "values";
+
     private static final String VALUE_OF = "valueOf";
 
     private TypeSolver typeSolver;
+
     private EnumDeclaration wrappedNode;
+
     private JavaParserTypeAdapter<com.github.javaparser.ast.body.EnumDeclaration> javaParserTypeAdapter;
 
-    public JavaParserEnumDeclaration(
-            com.github.javaparser.ast.body.EnumDeclaration wrappedNode, TypeSolver typeSolver) {
+    public JavaParserEnumDeclaration(com.github.javaparser.ast.body.EnumDeclaration wrappedNode, TypeSolver typeSolver) {
         this.wrappedNode = wrappedNode;
         this.typeSolver = typeSolver;
         this.javaParserTypeAdapter = new JavaParserTypeAdapter<>(wrappedNode, typeSolver);
@@ -73,198 +70,121 @@ public class JavaParserEnumDeclaration extends AbstractTypeDeclaration
 
     @Override
     public String toString() {
-        return "JavaParserEnumDeclaration{" + "wrappedNode=" + wrappedNode + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedMethodDeclaration> getDeclaredMethods() {
-        return javaParserTypeAdapter.getDeclaredMethods();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Context getContext() {
-        return JavaParserFactory.getContext(wrappedNode, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return wrappedNode.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDirectlyAnnotation(String canonicalName) {
-        return AstResolutionUtils.hasDirectlyAnnotation(wrappedNode, typeSolver, canonicalName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canBeAssignedTo(ResolvedReferenceTypeDeclaration other) {
-        String otherName = other.getQualifiedName();
-        // Enums cannot be extended
-        if (otherName.equals(this.getQualifiedName())) {
-            return true;
-        }
-        if (JAVA_LANG_ENUM.equals(otherName)) {
-            return true;
-        }
-        // Enum implements Comparable and Serializable
-        if (otherName.equals(JAVA_LANG_COMPARABLE)) {
-            return true;
-        }
-        if (otherName.equals(JAVA_IO_SERIALIZABLE)) {
-            return true;
-        }
-        return other.isJavaLangObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClass() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInterface() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPackageName() {
-        return javaParserTypeAdapter.getPackageName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClassName() {
-        return javaParserTypeAdapter.getClassName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getQualifiedName() {
-        return javaParserTypeAdapter.getQualifiedName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedReferenceTypeDeclaration other) {
-        return javaParserTypeAdapter.isAssignableBy(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType type) {
-        return javaParserTypeAdapter.isAssignableBy(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypeParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        JavaParserEnumDeclaration that = (JavaParserEnumDeclaration) o;
-
-        return wrappedNode.equals(that.wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return wrappedNode.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Optional<MethodUsage> solveMethodAsUsage(
-            String name,
-            List<ResolvedType> argumentTypes,
-            Context invokationContext,
-            List<ResolvedType> typeParameters) {
-        if (VALUES.equals(name) && argumentTypes.isEmpty()) {
-            return Optional.of(new MethodUsage(new JavaParserEnumDeclaration.ValuesMethod(this, typeSolver)));
-        }
-        if (VALUE_OF.equals(name) && argumentTypes.size() == 1) {
-            ResolvedType argument = argumentTypes.get(0);
-            if (argument.isReferenceType()
-                    && "java.lang.String".equals(argument.asReferenceType().getQualifiedName())) {
-                return Optional.of(new MethodUsage(new JavaParserEnumDeclaration.ValueOfMethod(this, typeSolver)));
-            }
-        }
-        return getContext().solveMethodAsUsage(name, argumentTypes);
+    public Optional<MethodUsage> solveMethodAsUsage(String name, List<ResolvedType> argumentTypes, Context invokationContext, List<ResolvedType> typeParameters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
-        if (VALUES.equals(name) && argumentsTypes.isEmpty()) {
-            return SymbolReference.solved(new JavaParserEnumDeclaration.ValuesMethod(this, typeSolver));
-        }
-        if (VALUE_OF.equals(name) && argumentsTypes.size() == 1) {
-            ResolvedType argument = argumentsTypes.get(0);
-            if (argument.isReferenceType()
-                    && "java.lang.String".equals(argument.asReferenceType().getQualifiedName())) {
-                return SymbolReference.solved(new JavaParserEnumDeclaration.ValueOfMethod(this, typeSolver));
-            }
-        }
-        return getContext().solveMethod(name, argumentsTypes, staticOnly);
+    public SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name, TypeSolver typeSolver) {
-        return getContext().solveSymbol(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedFieldDeclaration> getAllFields() {
-        List<ResolvedFieldDeclaration> fields = javaParserTypeAdapter.getFieldsForDeclaredVariables();
-
-        this.getAncestors().forEach(a -> fields.addAll(a.getAllFieldsVisibleToInheritors()));
-
-        return fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedReferenceType> getAncestors(boolean acceptIncompleteList) {
-        List<ResolvedReferenceType> ancestors = new ArrayList<>();
-
-        ResolvedReferenceType enumClass =
-                ReflectionFactory.typeUsageFor(Enum.class, typeSolver).asReferenceType();
-        if (enumClass.getTypeDeclaration().isPresent()) {
-            ResolvedTypeParameterDeclaration eTypeParameter =
-                    enumClass.getTypeDeclaration().get().getTypeParameters().get(0);
-            enumClass = enumClass.deriveTypeParameters(new ResolvedTypeParametersMap.Builder()
-                    .setValue(eTypeParameter, new ReferenceTypeImpl(this))
-                    .build());
-            ancestors.add(enumClass);
-        } else {
-            // Consider IllegalStateException or similar?
-        }
-
-        // TODO FIXME: Remove null check -- should be an empty list...
-        if (wrappedNode.getImplementedTypes() != null) {
-            for (ClassOrInterfaceType implementedType : wrappedNode.getImplementedTypes()) {
-                try {
-                    ancestors.add(toReferenceType(implementedType));
-                } catch (UnsolvedSymbolException e) {
-                    if (!acceptIncompleteList) {
-                        throw e;
-                    }
-                }
-            }
-        }
-
-        return ancestors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ResolvedReferenceType toReferenceType(ClassOrInterfaceType classOrInterfaceType) {
@@ -280,9 +200,7 @@ public class JavaParserEnumDeclaration extends AbstractTypeDeclaration
         if (!classOrInterfaceType.getTypeArguments().isPresent()) {
             return new ReferenceTypeImpl(ref.getCorrespondingDeclaration().asReferenceType());
         }
-        List<ResolvedType> superClassTypeParameters = classOrInterfaceType.getTypeArguments().get().stream()
-                .map(ta -> new LazyType(v -> JavaParserFacade.get(typeSolver).convert(ta, ta)))
-                .collect(Collectors.toList());
+        List<ResolvedType> superClassTypeParameters = classOrInterfaceType.getTypeArguments().get().stream().map(ta -> new LazyType(v -> JavaParserFacade.get(typeSolver).convert(ta, ta))).collect(Collectors.toList());
         return new ReferenceTypeImpl(ref.getCorrespondingDeclaration().asReferenceType(), superClassTypeParameters);
     }
 
@@ -303,32 +221,21 @@ public class JavaParserEnumDeclaration extends AbstractTypeDeclaration
         if (ref.isSolved()) {
             return ref;
         }
-
-        return getContext()
-                .getParent()
-                .orElseThrow(() -> new RuntimeException("Parent context unexpectedly empty."))
-                .solveType(name);
+        return getContext().getParent().orElseThrow(() -> new RuntimeException("Parent context unexpectedly empty.")).solveType(name);
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the JavaParser node associated with this JavaParserEnumDeclaration.
-     *
-     * @return A visitable JavaParser node wrapped by this object.
-     */
     public com.github.javaparser.ast.body.EnumDeclaration getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedEnumConstantDeclaration> getEnumConstants() {
-        return wrappedNode.getEntries().stream()
-                .map(entry -> new JavaParserEnumConstantDeclaration(entry, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -344,6 +251,7 @@ public class JavaParserEnumDeclaration extends AbstractTypeDeclaration
     public static class ValuesMethod implements ResolvedMethodDeclaration, TypeVariableResolutionCapability {
 
         private JavaParserEnumDeclaration enumDeclaration;
+
         private TypeSolver typeSolver;
 
         public ValuesMethod(JavaParserEnumDeclaration enumDeclaration, TypeSolver typeSolver) {
@@ -353,81 +261,81 @@ public class JavaParserEnumDeclaration extends AbstractTypeDeclaration
 
         @Override
         public ResolvedReferenceTypeDeclaration declaringType() {
-            return enumDeclaration;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ResolvedType getReturnType() {
-            return new ResolvedArrayType(new ReferenceTypeImpl(enumDeclaration));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getNumberOfParams() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ResolvedParameterDeclaration getParam(int i) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MethodUsage getUsage(Node node) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MethodUsage resolveTypeVariables(Context context, List<ResolvedType> parameterTypes) {
-            return new MethodUsage(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isAbstract() {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isDefaultMethod() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isStatic() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getName() {
-            return VALUES;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AccessSpecifier accessSpecifier() {
-            return enumDeclaration.getWrappedNode().getAccessSpecifier();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getNumberOfSpecifiedExceptions() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ResolvedType getSpecifiedException(int index) {
-            throw new UnsupportedOperationException("The values method of an enum does not throw any exception");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Optional<Node> toAst() {
-            return enumDeclaration.toAst();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toDescriptor() {
-            return String.format("()%s", getReturnType().toDescriptor());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -443,6 +351,7 @@ public class JavaParserEnumDeclaration extends AbstractTypeDeclaration
     public static class ValueOfMethod implements ResolvedMethodDeclaration, TypeVariableResolutionCapability {
 
         private JavaParserEnumDeclaration enumDeclaration;
+
         private TypeSolver typeSolver;
 
         public ValueOfMethod(JavaParserEnumDeclaration enumDeclaration, TypeSolver typeSolver) {
@@ -452,131 +361,106 @@ public class JavaParserEnumDeclaration extends AbstractTypeDeclaration
 
         @Override
         public ResolvedReferenceTypeDeclaration declaringType() {
-            return enumDeclaration;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ResolvedType getReturnType() {
-            return new ReferenceTypeImpl(enumDeclaration);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getNumberOfParams() {
-            return 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ResolvedParameterDeclaration getParam(int i) {
-            if (i == 0) {
-                return new ResolvedParameterDeclaration() {
-
-                    @Override
-                    public String getName() {
-                        return "name";
-                    }
-
-                    @Override
-                    public ResolvedType getType() {
-                        return new ReferenceTypeImpl(typeSolver.solveType("java.lang.String"));
-                    }
-
-                    @Override
-                    public boolean isVariadic() {
-                        return false;
-                    }
-
-                    @Override
-                    public Optional<Node> toAst() {
-                        return enumDeclaration.toAst();
-                    }
-                };
-            }
-
-            throw new IllegalArgumentException("Invalid parameter index!");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MethodUsage getUsage(Node node) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MethodUsage resolveTypeVariables(Context context, List<ResolvedType> parameterTypes) {
-            return new MethodUsage(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isAbstract() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isDefaultMethod() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isStatic() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getName() {
-            return "valueOf";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AccessSpecifier accessSpecifier() {
-            return AccessSpecifier.PUBLIC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int getNumberOfSpecifiedExceptions() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ResolvedType getSpecifiedException(int index) {
-            throw new UnsupportedOperationException("The valueOf method of an enum does not throw any exception");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Optional<Node> toAst() {
-            return enumDeclaration.toAst();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toDescriptor() {
-            return String.format("(Ljava/lang/String;)%s", getReturnType().toDescriptor());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return wrappedNode.getAccessSpecifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedReferenceTypeDeclaration> internalTypes() {
-        return javaParserTypeAdapter.internalTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ResolvedReferenceTypeDeclaration> containerType() {
-        return javaParserTypeAdapter.containerType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedConstructorDeclaration> getConstructors() {
-        return AstResolutionUtils.getConstructors(this.wrappedNode, typeSolver, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

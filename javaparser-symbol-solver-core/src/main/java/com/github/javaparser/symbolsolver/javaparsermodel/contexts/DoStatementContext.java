@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.expr.Expression;
@@ -37,27 +36,8 @@ public class DoStatementContext extends StatementContext<DoStmt> {
         super(wrappedNode, typeSolver);
     }
 
-    /**
-     * The following rule applies to a statement do S while (e):
-     * - A pattern variable is introduced by do S while (e) iff
-     *   (i) it is introduced by e when false and
-     *   (ii) S does not contain a reachable break statement for which the do statement is the break target.
-     *
-     * https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.3.2.4
-     */
     @Override
     public List<TypePatternExpr> getIntroducedTypePatterns() {
-        List<TypePatternExpr> results = new LinkedList<>();
-
-        if (!NormalCompletionVisitor.containsCorrespondingBreak(wrappedNode)) {
-            Expression condition = wrappedNode.getCondition();
-
-            PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
-            PatternVariableResult patternsInScope = condition.accept(variableVisitor, null);
-
-            results.addAll(patternsInScope.getVariablesIntroducedIfFalse());
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes.modifiers;
 
 import static com.github.javaparser.ast.Modifier.Keyword.STRICTFP;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 
@@ -31,11 +30,11 @@ import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 public interface NodeWithStrictfpModifier<N extends Node> extends NodeWithModifiers<N> {
 
     default boolean isStrictfp() {
-        return hasModifier(STRICTFP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setStrictfp(boolean set) {
-        return setModifier(STRICTFP, set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

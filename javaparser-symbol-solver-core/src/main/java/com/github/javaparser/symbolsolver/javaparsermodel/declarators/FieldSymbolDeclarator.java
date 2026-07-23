@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarators;
 
 import com.github.javaparser.ast.body.FieldDeclaration;
@@ -40,10 +39,6 @@ public class FieldSymbolDeclarator extends AbstractSymbolDeclarator<FieldDeclara
 
     @Override
     public List<ResolvedValueDeclaration> getSymbolDeclarations() {
-        List<ResolvedValueDeclaration> symbols = new LinkedList<>();
-        for (VariableDeclarator v : wrappedNode.getVariables()) {
-            symbols.add(JavaParserSymbolDeclaration.field(v, typeSolver));
-        }
-        return symbols;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

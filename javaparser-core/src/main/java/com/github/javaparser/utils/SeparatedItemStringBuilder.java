@@ -41,28 +41,16 @@ public class SeparatedItemStringBuilder {
         this.postfix = postfix;
     }
 
-    /**
-     * Add one item. Either pass a string, or a format for String.format and corresponding arguments.
-     */
     public SeparatedItemStringBuilder append(CharSequence format, Object... args) {
-        if (hasItems) {
-            builder.append(separator);
-        }
-        builder.append(String.format(format.toString(), args));
-        hasItems = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasItems() {
-        return hasItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert the builder into its final string representation.
-     */
     @Override
     public String toString() {
-        // This order of toStringing avoids debuggers from making a mess.
-        return builder.toString() + postfix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

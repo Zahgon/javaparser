@@ -22,7 +22,6 @@ package com.github.javaparser.ast.type;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -72,59 +71,37 @@ public abstract class Type extends Node implements Resolvable<ResolvedType>, Con
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<AnnotationExpr> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AnnotationExpr getAnnotation(int i) {
-        return getAnnotations().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Type setAnnotations(final NodeList<AnnotationExpr> annotations) {
-        assertNotNull(annotations);
-        if (annotations == this.annotations) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ANNOTATIONS, this.annotations, annotations);
-        if (this.annotations != null) this.annotations.setParentNode(null);
-        this.annotations = annotations;
-        setAsParentNodeOf(annotations);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds the element type, meaning: the type without ArrayTypes around it.
-     * <p>
-     * In "{@code int[] a[];}", the element type is int.
-     */
     public Type getElementType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * returns the array level that is 0 for non array type.
      */
     public int getArrayLevel() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toDescriptor() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < annotations.size(); i++) {
-            if (annotations.get(i) == node) {
-                annotations.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract String asString();
@@ -132,240 +109,241 @@ public abstract class Type extends Node implements Resolvable<ResolvedType>, Con
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Type clone() {
-        return (Type) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public TypeMetaModel getMetaModel() {
-        return JavaParserMetaModel.typeMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < annotations.size(); i++) {
-            if (annotations.get(i) == node) {
-                annotations.set(i, (AnnotationExpr) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isArrayType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ArrayType asArrayType() {
-        throw new IllegalStateException(
-                f("%s is not ArrayType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isClassOrInterfaceType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ClassOrInterfaceType asClassOrInterfaceType() {
-        throw new IllegalStateException(f(
-                "%s is not ClassOrInterfaceType, it is %s",
-                this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isIntersectionType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public IntersectionType asIntersectionType() {
-        throw new IllegalStateException(
-                f("%s is not IntersectionType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isPrimitiveType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public PrimitiveType asPrimitiveType() {
-        throw new IllegalStateException(
-                f("%s is not PrimitiveType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isReferenceType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ReferenceType asReferenceType() {
-        throw new IllegalStateException(
-                f("%s is not ReferenceType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTypeParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TypeParameter asTypeParameter() {
-        throw new IllegalStateException(
-                f("%s is not TypeParameter, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isUnionType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public UnionType asUnionType() {
-        throw new IllegalStateException(
-                f("%s is not UnionType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isUnknownType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public UnknownType asUnknownType() {
-        throw new IllegalStateException(
-                f("%s is not UnknownType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isVoidType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public VoidType asVoidType() {
-        throw new IllegalStateException(
-                f("%s is not VoidType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isWildcardType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public WildcardType asWildcardType() {
-        throw new IllegalStateException(
-                f("%s is not WildcardType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifArrayType(Consumer<ArrayType> action) {}
+    public void ifArrayType(Consumer<ArrayType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifClassOrInterfaceType(Consumer<ClassOrInterfaceType> action) {}
+    public void ifClassOrInterfaceType(Consumer<ClassOrInterfaceType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifIntersectionType(Consumer<IntersectionType> action) {}
+    public void ifIntersectionType(Consumer<IntersectionType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifPrimitiveType(Consumer<PrimitiveType> action) {}
+    public void ifPrimitiveType(Consumer<PrimitiveType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifReferenceType(Consumer<ReferenceType> action) {}
+    public void ifReferenceType(Consumer<ReferenceType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifTypeParameter(Consumer<TypeParameter> action) {}
+    public void ifTypeParameter(Consumer<TypeParameter> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifUnionType(Consumer<UnionType> action) {}
+    public void ifUnionType(Consumer<UnionType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifUnknownType(Consumer<UnknownType> action) {}
+    public void ifUnknownType(Consumer<UnknownType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifVoidType(Consumer<VoidType> action) {}
+    public void ifVoidType(Consumer<VoidType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifWildcardType(Consumer<WildcardType> action) {}
+    public void ifWildcardType(Consumer<WildcardType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public abstract ResolvedType resolve();
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ArrayType> toArrayType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ClassOrInterfaceType> toClassOrInterfaceType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<IntersectionType> toIntersectionType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<PrimitiveType> toPrimitiveType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ReferenceType> toReferenceType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TypeParameter> toTypeParameter() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<UnionType> toUnionType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<UnknownType> toUnknownType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<VoidType> toVoidType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<WildcardType> toWildcardType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isVarType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public VarType asVarType() {
-        throw new IllegalStateException(
-                f("%s is not VarType, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<VarType> toVarType() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifVarType(Consumer<VarType> action) {}
+    public void ifVarType(Consumer<VarType> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

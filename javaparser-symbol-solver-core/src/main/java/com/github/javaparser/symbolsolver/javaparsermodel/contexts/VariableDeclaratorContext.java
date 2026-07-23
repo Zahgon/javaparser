@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -38,11 +37,6 @@ public class VariableDeclaratorContext extends AbstractJavaParserContext<Variabl
 
     @Override
     public List<VariableDeclarator> localVariablesExposedToChild(Node child) {
-        if (wrappedNode.getInitializer().isPresent()
-                && wrappedNode.getInitializer().get() == child) {
-            return Collections.singletonList(wrappedNode);
-        }
-
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

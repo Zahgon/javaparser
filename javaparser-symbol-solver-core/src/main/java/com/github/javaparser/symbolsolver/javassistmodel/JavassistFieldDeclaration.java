@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javassistmodel;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -36,7 +35,9 @@ import javassist.bytecode.SignatureAttribute;
  * @author Federico Tomassetti
  */
 public class JavassistFieldDeclaration implements ResolvedFieldDeclaration {
+
     private CtField ctField;
+
     private TypeSolver typeSolver;
 
     public JavassistFieldDeclaration(CtField ctField, TypeSolver typeSolver) {
@@ -46,56 +47,46 @@ public class JavassistFieldDeclaration implements ResolvedFieldDeclaration {
 
     @Override
     public ResolvedType getType() {
-        try {
-            String signature = ctField.getGenericSignature();
-            if (signature == null) {
-                signature = ctField.getSignature();
-            }
-            SignatureAttribute.Type genericSignatureType = SignatureAttribute.toTypeSignature(signature);
-            return JavassistUtils.signatureTypeToType(
-                    genericSignatureType, typeSolver, (ResolvedTypeParametrizable) declaringType());
-        } catch (BadBytecode e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStatic() {
-        return Modifier.isStatic(ctField.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isVolatile() {
-        return Modifier.isVolatile(ctField.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return ctField.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return JavassistFactory.modifiersToAccessLevel(ctField.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeDeclaration declaringType() {
-        return JavassistFactory.toTypeDeclaration(ctField.getDeclaringClass(), typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

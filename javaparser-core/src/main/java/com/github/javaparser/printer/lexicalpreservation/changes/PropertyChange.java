@@ -42,22 +42,19 @@ public class PropertyChange implements Change {
 
     @Override
     public ObservableProperty getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getOldValue() {
-        return oldValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getNewValue() {
-        return newValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getValue(ObservableProperty property, Node node) {
-        if (property == this.property) {
-            return newValue;
-        }
-        return property.getRawValue(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,7 +22,6 @@ package com.github.javaparser.ast.body;
 
 import static com.github.javaparser.utils.Utils.assertNonEmpty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -57,10 +56,7 @@ import java.util.Optional;
  *
  * @author Julio Vilmar Gesser
  */
-public class VariableDeclarator extends Node
-        implements NodeWithType<VariableDeclarator, Type>,
-                NodeWithSimpleName<VariableDeclarator>,
-                Resolvable<ResolvedValueDeclaration> {
+public class VariableDeclarator extends Node implements NodeWithType<VariableDeclarator, Type>, NodeWithSimpleName<VariableDeclarator>, Resolvable<ResolvedValueDeclaration> {
 
     private SimpleName name;
 
@@ -112,179 +108,86 @@ public class VariableDeclarator extends Node
 
     @Override
     protected void customInitialization() {
-        // We register an observer on the type property. When it is changed the MaximumCommonType is changes as well,
-        // because it is derived from the type of the variables it contains, for this reason we notify about the change
-        register(new AstObserverAdapter() {
-
-            @Override
-            public void propertyChange(
-                    Node observedNode, ObservableProperty property, Object oldValue, Object newValue) {
-                if (property == ObservableProperty.TYPE) {
-                    VariableDeclarator vd = VariableDeclarator.this;
-                    if (vd.getParentNode().isPresent() && vd.getParentNode().get() instanceof NodeWithVariables) {
-                        NodeWithVariables<?> nodeWithVariables =
-                                (NodeWithVariables<?>) vd.getParentNode().get();
-                        // We calculate the value the property will assume after the change will be completed
-                        Optional<Type> currentMaxCommonType = nodeWithVariables.getMaximumCommonType();
-                        List<Type> types = new LinkedList<>();
-                        int index = nodeWithVariables.getVariables().indexOf(vd);
-                        for (int i = 0; i < nodeWithVariables.getVariables().size(); i++) {
-                            if (i == index) {
-                                types.add((Type) newValue);
-                            } else {
-                                types.add(nodeWithVariables.getVariable(i).getType());
-                            }
-                        }
-                        Optional<Type> newMaxCommonType = NodeWithVariables.calculateMaximumCommonType(types);
-                        ((Node) nodeWithVariables)
-                                .notifyPropertyChange(
-                                        ObservableProperty.MAXIMUM_COMMON_TYPE,
-                                        currentMaxCommonType.orElse(null),
-                                        newMaxCommonType.orElse(null));
-                    }
-                }
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<Expression> getInitializer() {
-        return Optional.ofNullable(initializer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SimpleName getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public VariableDeclarator setName(final SimpleName name) {
-        assertNotNull(name);
-        if (name == this.name) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.NAME, this.name, name);
-        if (this.name != null) this.name.setParentNode(null);
-        this.name = name;
-        setAsParentNodeOf(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the initializer expression
-     *
-     * @param initializer the initializer expression, can be null
-     * @return this, the VariableDeclarator
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public VariableDeclarator setInitializer(final Expression initializer) {
-        if (initializer == this.initializer) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.INITIALIZER, this.initializer, initializer);
-        if (this.initializer != null) this.initializer.setParentNode(null);
-        this.initializer = initializer;
-        setAsParentNodeOf(initializer);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Will create a {@link NameExpr} with the initializer param
-     *
-     * @param init the initializer expression, can be null
-     * @return this, the VariableDeclarator
-     */
     public VariableDeclarator setInitializer(String init) {
-        return setInitializer(new NameExpr(assertNonEmpty(init)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public VariableDeclarator setType(final Type type) {
-        assertNotNull(type);
-        if (type == this.type) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
-        if (this.type != null) this.type.setParentNode(null);
-        this.type = type;
-        setAsParentNodeOf(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (initializer != null) {
-            if (node == initializer) {
-                removeInitializer();
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public VariableDeclarator removeInitializer() {
-        return setInitializer((Expression) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public VariableDeclarator clone() {
-        return (VariableDeclarator) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public VariableDeclaratorMetaModel getMetaModel() {
-        return JavaParserMetaModel.variableDeclaratorMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (initializer != null) {
-            if (node == initializer) {
-                setInitializer((Expression) replacementNode);
-                return true;
-            }
-        }
-        if (node == name) {
-            setName((SimpleName) replacementNode);
-            return true;
-        }
-        if (node == type) {
-            setType((Type) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedValueDeclaration resolve() {
-        return getSymbolResolver().resolveDeclaration(this, ResolvedValueDeclaration.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

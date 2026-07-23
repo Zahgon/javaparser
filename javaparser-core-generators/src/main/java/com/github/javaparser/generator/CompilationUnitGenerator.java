@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator;
 
 import com.github.javaparser.ParseResult;
@@ -34,10 +33,7 @@ public abstract class CompilationUnitGenerator extends Generator {
 
     @Override
     public void generate() throws Exception {
-        List<ParseResult<CompilationUnit>> parsedCus = sourceRoot.tryToParse();
-        for (ParseResult<CompilationUnit> cu : parsedCus) {
-            cu.ifSuccessful(this::generateCompilationUnit);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract void generateCompilationUnit(CompilationUnit compilationUnit);

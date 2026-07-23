@@ -37,31 +37,30 @@ public class NullType implements ResolvedType {
 
     @Override
     public boolean isArray() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNull() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReferenceType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return "null";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypeVariable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        throw new UnsupportedOperationException(
-                "It does not make sense to assign a value to null, it can only be assigned");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

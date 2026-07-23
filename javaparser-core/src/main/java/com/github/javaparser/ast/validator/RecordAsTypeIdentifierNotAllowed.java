@@ -39,18 +39,12 @@ public class RecordAsTypeIdentifierNotAllowed extends VisitorValidator {
 
     @Override
     public void visit(Name n, ProblemReporter arg) {
-        if ("record".equals(n.getIdentifier()) && !validUsage(n)) {
-            arg.report(n, error);
-        }
-        super.visit(n, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(SimpleName n, ProblemReporter arg) {
-        if ("record".equals(n.getIdentifier()) && !validUsage(n)) {
-            arg.report(n, error);
-        }
-        super.visit(n, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean validUsage(Node node) {

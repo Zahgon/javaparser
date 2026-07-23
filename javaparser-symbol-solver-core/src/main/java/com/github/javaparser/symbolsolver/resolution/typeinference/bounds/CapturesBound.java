@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference.bounds;
 
 import com.github.javaparser.resolution.types.ResolvedType;
@@ -35,7 +34,9 @@ import java.util.Set;
  * @author Federico Tomassetti
  */
 public class CapturesBound extends Bound {
+
     private List<InferenceVariable> inferenceVariables;
+
     private List<ResolvedType> typesOrWildcards;
 
     public CapturesBound(List<InferenceVariable> inferenceVariables, List<ResolvedType> typesOrWildcards) {
@@ -45,44 +46,34 @@ public class CapturesBound extends Bound {
 
     @Override
     public boolean isSatisfied(InferenceVariableSubstitution inferenceVariableSubstitution) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<InferenceVariable> usedInferenceVariables() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<InferenceVariable> getInferenceVariables() {
-        return inferenceVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolvedType> getTypesOrWildcards() {
-        return typesOrWildcards;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        CapturesBound that = (CapturesBound) o;
-
-        if (!inferenceVariables.equals(that.inferenceVariables)) return false;
-        return typesOrWildcards.equals(that.typesOrWildcards);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = inferenceVariables.hashCode();
-        result = 31 * result + typesOrWildcards.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "CapturesBound{" + "inferenceVariables="
-                + inferenceVariables + ", typesOrWildcards="
-                + typesOrWildcards + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

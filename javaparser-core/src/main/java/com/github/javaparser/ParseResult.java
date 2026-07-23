@@ -61,83 +61,40 @@ public class ParseResult<T> {
         this.problems = problems;
     }
 
-    /**
-     * @return if parsing was successful, meaning no errors of any kind were encountered.
-     */
     public boolean isSuccessful() {
-        return problems.isEmpty() && result != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calls the consumer with the result if parsing was succesful.
-     */
     public void ifSuccessful(Consumer<T> consumer) {
-        if (isSuccessful()) {
-            consumer.accept(result);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Associates a source path with this parse result. Returns {@code this} for chaining.
-     * <p>
-     * Notes:
-     * - Intended for use by infrastructure (e.g., {@code SourceRoot}) to publish the originating file path.
-     * - Should be called immediately after parsing and not modified afterwards to avoid surprises in concurrent contexts.
-     * - The provided path is expected to be absolute.
-     */
     public ParseResult<T> setSourcePath(Path sourcePath) {
-        this.sourcePath = sourcePath;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the list of encountered parsing problems. Empty when no problems were encountered.
-     */
     public List<Problem> getProblems() {
-        return problems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the {@code i}'th encountered parsing problem. May throw <code>IndexOutOfBoundsException</code>.
-     */
     public Problem getProblem(int i) {
-        return getProblems().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the complete collection of comments encountered while parsing.
-     */
     public Optional<CommentsCollection> getCommentsCollection() {
-        return Optional.ofNullable(commentsCollection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the AST of the parsed source code, or empty if parsing failed completely.
-     */
     public Optional<T> getResult() {
-        return Optional.ofNullable(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the absolute path to the source file this parse result originates from, or empty if no file parsing.
-     */
     public Optional<Path> getSourcePath() {
-        return Optional.ofNullable(this.sourcePath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        if (isSuccessful()) {
-            return "Parsing successful";
-        }
-        StringBuilder message = new StringBuilder("Parsing failed");
-        if (sourcePath != null) {
-            message.append(" for ").append(sourcePath);
-        }
-        message.append(":").append(LineSeparator.SYSTEM);
-        for (Problem problem : problems) {
-            message.append(problem.toString()).append(LineSeparator.SYSTEM);
-        }
-        return message.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

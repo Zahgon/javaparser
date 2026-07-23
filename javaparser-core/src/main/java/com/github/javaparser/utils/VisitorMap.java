@@ -52,32 +52,32 @@ public class VisitorMap<N extends Node, V> implements Map<N, V> {
 
     @Override
     public int size() {
-        return innerMap.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return innerMap.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsKey(Object key) {
-        return innerMap.containsKey(new EqualsHashcodeOverridingFacade((N) key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsValue(Object value) {
-        return innerMap.containsValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V get(Object key) {
-        return innerMap.get(new EqualsHashcodeOverridingFacade((N) key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V put(N key, V value) {
-        return innerMap.put(new EqualsHashcodeOverridingFacade(key), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class EqualsHashcodeOverridingFacade implements Visitable {
@@ -90,57 +90,52 @@ public class VisitorMap<N extends Node, V> implements Map<N, V> {
 
         @Override
         public <R, A> R accept(GenericVisitor<R, A> v, A arg) {
-            throw new AssertionError();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <A> void accept(VoidVisitor<A> v, A arg) {
-            throw new AssertionError();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final int hashCode() {
-            return overridden.accept(hashcodeVisitor, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(final Object obj) {
-            if (obj == null || !(obj instanceof VisitorMap.EqualsHashcodeOverridingFacade)) {
-                return false;
-            }
-            return overridden.accept(equalsVisitor, ((EqualsHashcodeOverridingFacade) obj).overridden);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public V remove(Object key) {
-        return innerMap.remove(new EqualsHashcodeOverridingFacade((N) key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putAll(Map<? extends N, ? extends V> m) {
-        m.forEach(this::put);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        innerMap.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<N> keySet() {
-        return innerMap.keySet().stream().map(k -> k.overridden).collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<V> values() {
-        return innerMap.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Entry<N, V>> entrySet() {
-        return innerMap.entrySet().stream()
-                .map(e -> new HashMap.SimpleEntry<>(e.getKey().overridden, e.getValue()))
-                .collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

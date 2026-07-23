@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import static com.github.javaparser.resolution.Navigator.demandParentNode;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.Parameter;
 import com.github.javaparser.ast.body.VariableDeclarator;
@@ -39,32 +37,23 @@ import com.github.javaparser.resolution.TypeSolver;
 public final class JavaParserSymbolDeclaration {
 
     public static JavaParserFieldDeclaration field(VariableDeclarator wrappedNode, TypeSolver typeSolver) {
-        return new JavaParserFieldDeclaration(wrappedNode, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JavaParserParameterDeclaration parameter(Parameter parameter, TypeSolver typeSolver) {
-        return new JavaParserParameterDeclaration(parameter, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JavaParserVariableDeclaration localVar(VariableDeclarator variableDeclarator, TypeSolver typeSolver) {
-        return new JavaParserVariableDeclaration(variableDeclarator, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JavaParserTypePatternDeclaration patternVar(TypePatternExpr typePatternExpr, TypeSolver typeSolver) {
-        return new JavaParserTypePatternDeclaration(typePatternExpr, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int getParamPos(Parameter parameter) {
-        int pos = 0;
-        for (Node node : demandParentNode(parameter).getChildNodes()) {
-            if (node == parameter) {
-                return pos;
-            }
-            if (node instanceof Parameter) {
-                pos++;
-            }
-        }
-        return pos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JavaParserSymbolDeclaration() {

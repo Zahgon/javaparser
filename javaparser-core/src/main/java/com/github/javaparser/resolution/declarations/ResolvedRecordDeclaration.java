@@ -33,17 +33,16 @@ import java.util.Optional;
  * @author Federico Tomassetti
  * @author Johannes Coetzee
  */
-public interface ResolvedRecordDeclaration
-        extends ResolvedReferenceTypeDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
+public interface ResolvedRecordDeclaration extends ResolvedReferenceTypeDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
 
     @Override
     default boolean isRecord() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ResolvedRecordDeclaration asRecord() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

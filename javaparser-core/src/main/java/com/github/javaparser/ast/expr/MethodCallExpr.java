@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.expr;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -53,12 +52,7 @@ import java.util.function.Consumer;
  *
  * @author Julio Vilmar Gesser
  */
-public class MethodCallExpr extends Expression
-        implements NodeWithTypeArguments<MethodCallExpr>,
-                NodeWithArguments<MethodCallExpr>,
-                NodeWithSimpleName<MethodCallExpr>,
-                NodeWithOptionalScope<MethodCallExpr>,
-                Resolvable<ResolvedMethodDeclaration> {
+public class MethodCallExpr extends Expression implements NodeWithTypeArguments<MethodCallExpr>, NodeWithArguments<MethodCallExpr>, NodeWithSimpleName<MethodCallExpr>, NodeWithOptionalScope<MethodCallExpr>, Resolvable<ResolvedMethodDeclaration> {
 
     @OptionalProperty
     private Expression scope;
@@ -90,11 +84,7 @@ public class MethodCallExpr extends Expression
         this(null, scope, null, new SimpleName(name), arguments);
     }
 
-    public MethodCallExpr(
-            final Expression scope,
-            final NodeList<Type> typeArguments,
-            final String name,
-            final NodeList<Expression> arguments) {
+    public MethodCallExpr(final Expression scope, final NodeList<Type> typeArguments, final String name, final NodeList<Expression> arguments) {
         this(null, scope, typeArguments, new SimpleName(name), arguments);
     }
 
@@ -103,11 +93,7 @@ public class MethodCallExpr extends Expression
     }
 
     @AllFieldsConstructor
-    public MethodCallExpr(
-            final Expression scope,
-            final NodeList<Type> typeArguments,
-            final SimpleName name,
-            final NodeList<Expression> arguments) {
+    public MethodCallExpr(final Expression scope, final NodeList<Type> typeArguments, final SimpleName name, final NodeList<Expression> arguments) {
         this(null, scope, typeArguments, name, arguments);
     }
 
@@ -115,12 +101,7 @@ public class MethodCallExpr extends Expression
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public MethodCallExpr(
-            TokenRange tokenRange,
-            Expression scope,
-            NodeList<Type> typeArguments,
-            SimpleName name,
-            NodeList<Expression> arguments) {
+    public MethodCallExpr(TokenRange tokenRange, Expression scope, NodeList<Type> typeArguments, SimpleName name, NodeList<Expression> arguments) {
         super(tokenRange);
         setScope(scope);
         setTypeArguments(typeArguments);
@@ -132,210 +113,111 @@ public class MethodCallExpr extends Expression
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Expression> getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SimpleName getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<Expression> getScope() {
-        return Optional.ofNullable(scope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public MethodCallExpr setArguments(final NodeList<Expression> arguments) {
-        assertNotNull(arguments);
-        if (arguments == this.arguments) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ARGUMENTS, this.arguments, arguments);
-        if (this.arguments != null) this.arguments.setParentNode(null);
-        this.arguments = arguments;
-        setAsParentNodeOf(arguments);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public MethodCallExpr setName(final SimpleName name) {
-        assertNotNull(name);
-        if (name == this.name) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.NAME, this.name, name);
-        if (this.name != null) this.name.setParentNode(null);
-        this.name = name;
-        setAsParentNodeOf(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public MethodCallExpr setScope(final Expression scope) {
-        if (scope == this.scope) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.SCOPE, this.scope, scope);
-        if (this.scope != null) this.scope.setParentNode(null);
-        this.scope = scope;
-        setAsParentNodeOf(scope);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<NodeList<Type>> getTypeArguments() {
-        return Optional.ofNullable(typeArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the typeArguments
-     *
-     * @param typeArguments the typeArguments, can be null
-     * @return this, the MethodCallExpr
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public MethodCallExpr setTypeArguments(final NodeList<Type> typeArguments) {
-        if (typeArguments == this.typeArguments) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE_ARGUMENTS, this.typeArguments, typeArguments);
-        if (this.typeArguments != null) this.typeArguments.setParentNode(null);
-        this.typeArguments = typeArguments;
-        setAsParentNodeOf(typeArguments);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < arguments.size(); i++) {
-            if (arguments.get(i) == node) {
-                arguments.remove(i);
-                return true;
-            }
-        }
-        if (scope != null) {
-            if (node == scope) {
-                removeScope();
-                return true;
-            }
-        }
-        if (typeArguments != null) {
-            for (int i = 0; i < typeArguments.size(); i++) {
-                if (typeArguments.get(i) == node) {
-                    typeArguments.remove(i);
-                    return true;
-                }
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public MethodCallExpr removeScope() {
-        return setScope((Expression) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MethodCallExpr clone() {
-        return (MethodCallExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public MethodCallExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.methodCallExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < arguments.size(); i++) {
-            if (arguments.get(i) == node) {
-                arguments.set(i, (Expression) replacementNode);
-                return true;
-            }
-        }
-        if (node == name) {
-            setName((SimpleName) replacementNode);
-            return true;
-        }
-        if (scope != null) {
-            if (node == scope) {
-                setScope((Expression) replacementNode);
-                return true;
-            }
-        }
-        if (typeArguments != null) {
-            for (int i = 0; i < typeArguments.size(); i++) {
-                if (typeArguments.get(i) == node) {
-                    typeArguments.set(i, (Type) replacementNode);
-                    return true;
-                }
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isMethodCallExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public MethodCallExpr asMethodCallExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifMethodCallExpr(Consumer<MethodCallExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Attempts to resolve the declaration corresponding to the invoked method. If successful, a
-     * {@link ResolvedMethodDeclaration} representing the declaration of the constructor invoked by this
-     * {@code MethodCallExpr} is returned. Otherwise, an {@link UnsolvedSymbolException} is thrown.
-     *
-     * @return a {@link ResolvedMethodDeclaration} representing the declaration of the invoked method.
-     * @throws UnsolvedSymbolException if the declaration corresponding to the method call expression could not be
-     *                                 resolved.
-     * @see NameExpr#resolve()
-     * @see FieldAccessExpr#resolve()
-     * @see ObjectCreationExpr#resolve()
-     * @see ExplicitConstructorInvocationStmt#resolve()
-     */
     @Override
     public ResolvedMethodDeclaration resolve() {
-        return getSymbolResolver().resolveDeclaration(this, ResolvedMethodDeclaration.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<MethodCallExpr> toMethodCallExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -349,27 +231,7 @@ public class MethodCallExpr extends Expression
      */
     @Override
     public boolean isPolyExpression() {
-        // A method invocation expression is a poly expression if all of the following are true:
-        //
-        // 1. The invocation appears in an assignment context or an invocation context (§5.2, §5.3).
-        if (!(appearsInAssignmentContext() || appearsInInvocationContext())) {
-            return false;
-        }
-        // 2. If the invocation is qualified (that is, any form of MethodInvocation except for the form [MethodName (
-        // [ArgumentList] )]), then the invocation elides TypeArguments to the left of the Identifier.
-        if (isQualified() && !elidesTypeArguments()) {
-            return false;
-        }
-        // 3. The method to be invoked, as determined by the following subsections, is generic (§8.4.4) and has a
-        // return type that mentions at least one of the method's type parameters.
-        // A method is generic if it declares one or more type variables (§4.4).
-        if (isGenericMethod()
-                && hasParameterwithSameTypeThanResultType(resolve().getReturnType())) {
-            // it's a poly expression
-            return true;
-        }
-        // Otherwise, the method invocation expression is a standalone expression.
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -384,9 +246,7 @@ public class MethodCallExpr extends Expression
      *  return true if at least one of the method's type parameters has the same type as the specified type .
      */
     private boolean hasParameterwithSameTypeThanResultType(ResolvedType resolvedReturnType) {
-        return getTypeArguments().isPresent()
-                && getTypeArguments().get().stream()
-                        .anyMatch(argType -> argType.resolve().isAssignableBy(resolvedReturnType));
+        return getTypeArguments().isPresent() && getTypeArguments().get().stream().anyMatch(argType -> argType.resolve().isAssignableBy(resolvedReturnType));
     }
 
     /*
@@ -396,6 +256,6 @@ public class MethodCallExpr extends Expression
      */
     @Override
     protected boolean isInvocationContext() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

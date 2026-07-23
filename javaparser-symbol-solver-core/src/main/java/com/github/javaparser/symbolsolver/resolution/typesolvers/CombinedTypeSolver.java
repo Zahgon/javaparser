@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typesolvers;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -41,6 +40,7 @@ public class CombinedTypeSolver implements TypeSolver {
     private final Cache<String, SymbolReference<ResolvedReferenceTypeDeclaration>> typeCache;
 
     private TypeSolver parent;
+
     private List<TypeSolver> elements = new ArrayList<>();
 
     /**
@@ -69,7 +69,9 @@ public class CombinedTypeSolver implements TypeSolver {
         this(ExceptionHandlers.IGNORE_NONE, elements);
     }
 
-    /** @see #exceptionHandler */
+    /**
+     * @see #exceptionHandler
+     */
     public CombinedTypeSolver(Predicate<Exception> exceptionHandler, Iterable<TypeSolver> elements) {
         this(exceptionHandler, elements, InMemoryCache.create());
     }
@@ -83,155 +85,59 @@ public class CombinedTypeSolver implements TypeSolver {
      *
      * @see #exceptionHandler
      */
-    public CombinedTypeSolver(
-            Predicate<Exception> exceptionHandler,
-            Iterable<TypeSolver> elements,
-            Cache<String, SymbolReference<ResolvedReferenceTypeDeclaration>> typeCache) {
+    public CombinedTypeSolver(Predicate<Exception> exceptionHandler, Iterable<TypeSolver> elements, Cache<String, SymbolReference<ResolvedReferenceTypeDeclaration>> typeCache) {
         Objects.requireNonNull(typeCache, "The typeCache can't be null.");
-
         setExceptionHandler(exceptionHandler);
         this.typeCache = typeCache;
-
         for (TypeSolver el : elements) {
             add(el, false);
         }
     }
 
-    /** @see #exceptionHandler */
     public void setExceptionHandler(Predicate<Exception> exceptionHandler) {
-        this.exceptionHandler = exceptionHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeSolver getParent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setParent(TypeSolver parent) {
-        Objects.requireNonNull(parent);
-        if (this.parent != null) {
-            throw new IllegalStateException("This TypeSolver already has a parent.");
-        }
-        if (parent == this) {
-            throw new IllegalStateException("The parent of this TypeSolver cannot be itself.");
-        }
-        this.parent = parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Append a type solver to the current solver.
-     *
-     * @param typeSolver The type solver to be appended.
-     * @param resetCache If should reset the cache when the solver is inserted.
-     */
     public void add(TypeSolver typeSolver, boolean resetCache) {
-        Objects.requireNonNull(typeSolver, "The type solver can't be null");
-
-        this.elements.add(typeSolver);
-        typeSolver.setParent(this);
-
-        // Check if the cache should be reset after inserting
-        if (resetCache) {
-            typeCache.removeAll();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Append a type solver to the current solver.
-     * <br>
-     * By default the cached values will be removed.
-     *
-     * @param typeSolver The type solver to be appended.
-     */
     public void add(TypeSolver typeSolver) {
-        add(typeSolver, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveType(String name) {
-        Optional<SymbolReference<ResolvedReferenceTypeDeclaration>> cachedSymbol = typeCache.get(name);
-        if (cachedSymbol.isPresent()) {
-            return cachedSymbol.get();
-        }
-
-        // If the symbol is not cached
-        for (TypeSolver ts : elements) {
-            try {
-                SymbolReference<ResolvedReferenceTypeDeclaration> res = ts.tryToSolveType(name);
-                if (res.isSolved()) {
-                    typeCache.put(name, res);
-                    return res;
-                }
-            } catch (Exception e) {
-                if (!exceptionHandler.test(e)) { // we shouldn't ignore this exception
-                    throw e;
-                }
-            }
-        }
-
-        // When unable to solve, cache the value with unsolved symbol
-        SymbolReference<ResolvedReferenceTypeDeclaration> unsolvedSymbol = SymbolReference.unsolved();
-        typeCache.put(name, unsolvedSymbol);
-        return unsolvedSymbol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create the key that should be used for module cache lookups.
-     */
     public static String createModuleTypeName(String moduleQualifiedName, String simpleTypeName) {
-        return String.format("<%s>.%s", moduleQualifiedName, simpleTypeName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(
-            String moduleQualifiedName, String simpleTypeName) {
-        String cacheName = createModuleTypeName(moduleQualifiedName, simpleTypeName);
-
-        Optional<SymbolReference<ResolvedReferenceTypeDeclaration>> cachedType = typeCache.get(cacheName);
-        if (cachedType.isPresent()) {
-            return cachedType.get();
-        }
-
-        for (TypeSolver ts : elements) {
-            try {
-                SymbolReference<ResolvedReferenceTypeDeclaration> res =
-                        ts.tryToSolveTypeInModule(moduleQualifiedName, simpleTypeName);
-                if (res.isSolved()) {
-                    typeCache.put(cacheName, res);
-                    return res;
-                }
-            } catch (Exception e) {
-                if (!exceptionHandler.test(e)) { // we shouldn't ignore this exception
-                    throw e;
-                }
-            }
-        }
-
-        // When unable to solve, cache the value with unsolved symbol
-        SymbolReference<ResolvedReferenceTypeDeclaration> unsolvedSymbol = SymbolReference.unsolved();
-        typeCache.put(cacheName, unsolvedSymbol);
-        return unsolvedSymbol;
+    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(String moduleQualifiedName, String simpleTypeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceTypeDeclaration solveType(String name) throws UnsolvedSymbolException {
-        SymbolReference<ResolvedReferenceTypeDeclaration> res = tryToSolveType(name);
-        if (res.isSolved()) {
-            return res.getCorrespondingDeclaration();
-        }
-        throw new UnsolvedSymbolException(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ResolvedReferenceTypeDeclaration solveTypeInModule(String moduleQualifiedName, String simpleTypeName)
-            throws UnsolvedSymbolException {
-        SymbolReference<ResolvedReferenceTypeDeclaration> res =
-                tryToSolveTypeInModule(moduleQualifiedName, simpleTypeName);
-        if (res.isSolved()) {
-            return res.getCorrespondingDeclaration();
-        }
-        throw new UnsolvedSymbolException("module=" + moduleQualifiedName + " type=" + simpleTypeName);
+    public ResolvedReferenceTypeDeclaration solveTypeInModule(String moduleQualifiedName, String simpleTypeName) throws UnsolvedSymbolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,10 +146,14 @@ public class CombinedTypeSolver implements TypeSolver {
      */
     public static class ExceptionHandlers {
 
-        /** Doesn't ignore any exceptions (default) */
+        /**
+         * Doesn't ignore any exceptions (default)
+         */
         public static final Predicate<Exception> IGNORE_NONE = e -> false;
 
-        /** Ignores all exceptions */
+        /**
+         * Ignores all exceptions
+         */
         public static final Predicate<Exception> IGNORE_ALL = e -> true;
 
         /**
@@ -252,8 +162,7 @@ public class CombinedTypeSolver implements TypeSolver {
          *
          * @see #getTypeBasedWhitelist(Class...)
          */
-        public static final Predicate<Exception> IGNORE_UNSUPPORTED_OPERATION =
-                getTypeBasedWhitelist(UnsupportedOperationException.class);
+        public static final Predicate<Exception> IGNORE_UNSUPPORTED_OPERATION = getTypeBasedWhitelist(UnsupportedOperationException.class);
 
         /**
          * Ignores any exception that is {@link Class#isAssignableFrom(Class) assignable from}
@@ -261,8 +170,7 @@ public class CombinedTypeSolver implements TypeSolver {
          *
          * @see #getTypeBasedWhitelist(Class...)
          */
-        public static final Predicate<Exception> IGNORE_UNSOLVED_SYMBOL =
-                getTypeBasedWhitelist(UnsolvedSymbolException.class);
+        public static final Predicate<Exception> IGNORE_UNSOLVED_SYMBOL = getTypeBasedWhitelist(UnsolvedSymbolException.class);
 
         /**
          * Ignores any exception that is {@link Class#isAssignableFrom(Class) assignable from} either
@@ -272,45 +180,14 @@ public class CombinedTypeSolver implements TypeSolver {
          * @see #IGNORE_UNSUPPORTED_OPERATION
          * @see #getTypeBasedWhitelist(Class...)
          */
-        public static final Predicate<Exception> IGNORE_UNSUPPORTED_AND_UNSOLVED =
-                getTypeBasedWhitelist(UnsupportedOperationException.class, UnsolvedSymbolException.class);
+        public static final Predicate<Exception> IGNORE_UNSUPPORTED_AND_UNSOLVED = getTypeBasedWhitelist(UnsupportedOperationException.class, UnsolvedSymbolException.class);
 
-        /**
-         * @see CombinedTypeSolver#setExceptionHandler(Predicate)
-         * @see #getTypeBasedWhitelist(Class...)
-         *
-         * @return A filter that ignores an exception if <b>none</b> of the listed classes are
-         *         {@link Class#isAssignableFrom(Class) assignable from}
-         *         the thrown exception class.
-         */
         public static Predicate<Exception> getTypeBasedBlacklist(Class<? extends Exception>... blacklist) {
-            return e -> {
-                for (Class<? extends Exception> clazz : blacklist) {
-                    if (clazz.isAssignableFrom(e.getClass())) {
-                        return false;
-                    }
-                }
-                return true;
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @see CombinedTypeSolver#setExceptionHandler(Predicate)
-         * @see #getTypeBasedBlacklist(Class...)
-         *
-         * @return A filter that ignores an exception if <b>any</b> of the listed classes are
-         *         {@link Class#isAssignableFrom(Class) assignable from}
-         *         the thrown exception class.
-         */
         public static Predicate<Exception> getTypeBasedWhitelist(Class<? extends Exception>... whitelist) {
-            return e -> {
-                for (Class<? extends Exception> clazz : whitelist) {
-                    if (clazz.isAssignableFrom(e.getClass())) {
-                        return true;
-                    }
-                }
-                return false;
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

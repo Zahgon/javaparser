@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.core.node;
 
 import com.github.javaparser.ast.CompilationUnit;
@@ -28,13 +27,13 @@ import com.github.javaparser.metamodel.BaseNodeMetaModel;
 import com.github.javaparser.utils.SourceRoot;
 
 public class NodeModifierGenerator extends NodeGenerator {
+
     public NodeModifierGenerator(SourceRoot sourceRoot) {
         super(sourceRoot);
     }
 
     @Override
-    protected void generateNode(
-            BaseNodeMetaModel nodeMetaModel, CompilationUnit nodeCu, ClassOrInterfaceDeclaration nodeCoid) {
-        nodeCoid.setFinal(false).setPublic(true);
+    protected void generateNode(BaseNodeMetaModel nodeMetaModel, CompilationUnit nodeCu, ClassOrInterfaceDeclaration nodeCoid) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

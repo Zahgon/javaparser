@@ -25,12 +25,12 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class PatternVariableResult {
+
     private List<TypePatternExpr> variablesIntroducedIfTrue;
+
     private List<TypePatternExpr> variablesIntroducedIfFalse;
 
-    public PatternVariableResult(
-            LinkedList<TypePatternExpr> variablesIntroducedIfTrue,
-            LinkedList<TypePatternExpr> variablesIntroducedIfFalse) {
+    public PatternVariableResult(LinkedList<TypePatternExpr> variablesIntroducedIfTrue, LinkedList<TypePatternExpr> variablesIntroducedIfFalse) {
         this.variablesIntroducedIfTrue = variablesIntroducedIfTrue;
         this.variablesIntroducedIfFalse = variablesIntroducedIfFalse;
     }
@@ -41,32 +41,30 @@ public class PatternVariableResult {
     }
 
     public List<TypePatternExpr> getVariablesIntroducedIfTrue() {
-        return variablesIntroducedIfTrue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypePatternExpr> getVariablesIntroducedIfFalse() {
-        return variablesIntroducedIfFalse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addVariablesIntroducedIfTrue(List<TypePatternExpr> patterns) {
-        variablesIntroducedIfTrue.addAll(patterns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addVariablesIntroducedIfFalse(List<TypePatternExpr> patterns) {
-        variablesIntroducedIfFalse.addAll(patterns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clearVariablesIntroducedIfTrue() {
-        variablesIntroducedIfTrue.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clearVariablesIntroducedIfFalse() {
-        variablesIntroducedIfFalse.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void swapTrueAndFalse() {
-        List<TypePatternExpr> temp = variablesIntroducedIfTrue;
-        variablesIntroducedIfTrue = variablesIntroducedIfFalse;
-        variablesIntroducedIfFalse = temp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

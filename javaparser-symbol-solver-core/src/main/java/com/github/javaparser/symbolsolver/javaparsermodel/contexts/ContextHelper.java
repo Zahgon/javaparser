@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.resolution.Context;
@@ -38,17 +37,7 @@ public class ContextHelper {
         // prevent instantiation
     }
 
-    public static Optional<MethodUsage> solveMethodAsUsage(
-            ResolvedTypeDeclaration typeDeclaration,
-            String name,
-            List<ResolvedType> argumentsTypes,
-            Context invokationContext,
-            List<ResolvedType> typeParameters) {
-
-        if (typeDeclaration instanceof MethodUsageResolutionCapability) {
-            return ((MethodUsageResolutionCapability) typeDeclaration)
-                    .solveMethodAsUsage(name, argumentsTypes, invokationContext, typeParameters);
-        }
-        throw new UnsupportedOperationException(typeDeclaration.toString());
+    public static Optional<MethodUsage> solveMethodAsUsage(ResolvedTypeDeclaration typeDeclaration, String name, List<ResolvedType> argumentsTypes, Context invokationContext, List<ResolvedType> typeParameters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -64,12 +64,11 @@ public class UnsolvedSymbolException extends RuntimeException {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "UnsolvedSymbolException{" + "context='" + context + "'" + ", name='" + name + "'" + ", cause='" + cause
-                + "'" + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

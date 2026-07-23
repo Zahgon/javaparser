@@ -69,153 +69,70 @@ public class MarkdownComment extends JavadocComment {
         customInitialization();
     }
 
-    /**
-     * Returns the Markdown content of this comment as defined in <a href="https://openjdk.org/jeps/467">JEP 467</a>:
-     * <blockquote cite="https://openjdk.org/jeps/467">
-     *     Because horizontal whitespace at the beginning and end of each line of Markdown text may be significant,
-     *     the content of a Markdown documentation comment is determined as follows:
-     *     -- Any leading whitespace and the three initial / characters are removed from each line.
-     *     -- The lines are shifted left, by removing leading whitespace characters, until the non-blank line with the
-     *        least leading whitespace has no remaining leading whitespace.
-     *     -- Additional leading whitespace and any trailing whitespace in each line is preserved, because it may be
-     *        significant. For example, whitespace at the beginning of a line may indicate an indented code block or the
-     *        continuation of a list item, and whitespace at the end of a line may indicate a hard line break.
-     *     </blockquote>
-     */
     public String getMarkdownContent() {
-        String content = getContent();
-        // Start by isolating the lines to make calculating and stripping leading whitespace easier
-        ArrayList<String> commentLines = new ArrayList<>();
-        commentLines.addAll(Arrays.asList(content.split("(\r\n|\r|\n)")));
-        ArrayList<String> formattedLines = new ArrayList<>();
-        for (String line : commentLines) {
-            // Use pattern matching to strip leading whitespace followed by /// for each of the lines.
-            Matcher matcher = markdownLinePattern.matcher(line);
-            if (matcher.matches()) {
-                formattedLines.add(matcher.group(1));
-            } else {
-                formattedLines.add(line);
-            }
-        }
-        // Find the length of the shortest whitespace prefix for all the lines so that this can be stripped according
-        // to the Java specification. For example, treating . as whitespace in the example below, 2 spaces will be
-        // stripped:
-        // ///....prefix_length=4
-        // ///......prefix_length=8
-        // ///..prefix_length=2
-        int shortestWhitespacePrefix = Integer.MAX_VALUE;
-        for (String line : formattedLines) {
-            for (int i = 0; i < line.length(); i++) {
-                if (!Character.isWhitespace(line.charAt(i))) {
-                    shortestWhitespacePrefix = Math.min(shortestWhitespacePrefix, i);
-                    break;
-                }
-            }
-        }
-        StringBuilder contentBuilder = new StringBuilder();
-        LineSeparator lineSeparator = LineSeparator.detect(content);
-        // Reassemble the content with the whitespace prefix stripped and without adding back the /// removed by the
-        // pattern match above.
-        for (int i = 0; i < formattedLines.size(); i++) {
-            String line = formattedLines.get(i);
-            if (line.trim().isEmpty()) {
-                contentBuilder.append(line);
-            } else {
-                contentBuilder.append(line.substring(shortestWhitespacePrefix));
-            }
-            if (i != formattedLines.size() - 1) {
-                contentBuilder.append(lineSeparator.asRawString());
-            }
-        }
-        return contentBuilder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * For other comment types, the header is the character sequence that starts the comment, i.e. /* for block
-     * comments and // for line comments and the footer is the character sequence that ends the comment, i.e. * / for
-     * block comments, but empty for line comments. These comments can then be reconstructed with
-     *   c.getHeader() + c.getContent() + c.getFooter().
-     * For Markdown comments, this model doesn't fit as well, since the header is now a character sequence that
-     * appears at the start of each line. For ease of use, the leading /// is now included in the comment content,
-     * returned by the getContent() method, while the getMarkdownContent() method returns the comment content with the
-     * leading /// stripped from each line.
-     *
-     * @return the empty string
-     */
     @Override
     public String getHeader() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Markdown comments are not terminated by a specific character sequence, so just use the empty string as a footer.
-     * @return the empty string
-     */
     @Override
     public String getFooter() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        String content = getContent();
-        // Try to preserve line separators
-        String lineSeparator = getLineEndingStyle().asRawString();
-        String[] lines = content.split(lineSeparator);
-        StringBuilder builder = new StringBuilder();
-        for (String line : lines) {
-            builder.append(getHeader());
-            builder.append(line);
-            builder.append(lineSeparator);
-        }
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isMarkdownComment() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public MarkdownComment asMarkdownComment() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<MarkdownComment> toMarkdownComment() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifMarkdownComment(Consumer<MarkdownComment> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MarkdownComment clone() {
-        return (MarkdownComment) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public MarkdownCommentMetaModel getMetaModel() {
-        return JavaParserMetaModel.markdownCommentMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,12 +29,12 @@ public interface ResolvedAnnotationDeclaration extends ResolvedReferenceTypeDecl
 
     @Override
     default boolean isAnnotation() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ResolvedAnnotationDeclaration asAnnotation() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<ResolvedAnnotationMemberDeclaration> getAnnotationMembers();

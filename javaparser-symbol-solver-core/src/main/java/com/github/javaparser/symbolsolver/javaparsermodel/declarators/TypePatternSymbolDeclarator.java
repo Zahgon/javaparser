@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarators;
 
 import com.github.javaparser.ast.expr.TypePatternExpr;
@@ -39,8 +38,6 @@ public class TypePatternSymbolDeclarator extends AbstractSymbolDeclarator<TypePa
 
     @Override
     public List<ResolvedValueDeclaration> getSymbolDeclarations() {
-        List<ResolvedValueDeclaration> symbols = new LinkedList<>();
-        symbols.add(JavaParserSymbolDeclaration.patternVar(wrappedNode, typeSolver));
-        return symbols;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

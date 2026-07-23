@@ -22,7 +22,6 @@ package com.github.javaparser.ast.body;
 
 import static com.github.javaparser.ast.Modifier.Keyword.PUBLIC;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.*;
 import com.github.javaparser.ast.Modifier.Keyword;
@@ -57,21 +56,7 @@ import java.util.function.Consumer;
  *
  * @author Julio Vilmar Gesser
  */
-public class MethodDeclaration extends CallableDeclaration<MethodDeclaration>
-        implements NodeWithType<MethodDeclaration, Type>,
-                NodeWithOptionalBlockStmt<MethodDeclaration>,
-                NodeWithJavadoc<MethodDeclaration>,
-                NodeWithDeclaration,
-                NodeWithSimpleName<MethodDeclaration>,
-                NodeWithParameters<MethodDeclaration>,
-                NodeWithThrownExceptions<MethodDeclaration>,
-                NodeWithTypeParameters<MethodDeclaration>,
-                NodeWithAccessModifiers<MethodDeclaration>,
-                NodeWithAbstractModifier<MethodDeclaration>,
-                NodeWithStaticModifier<MethodDeclaration>,
-                NodeWithFinalModifier<MethodDeclaration>,
-                NodeWithStrictfpModifier<MethodDeclaration>,
-                Resolvable<ResolvedMethodDeclaration> {
+public class MethodDeclaration extends CallableDeclaration<MethodDeclaration> implements NodeWithType<MethodDeclaration, Type>, NodeWithOptionalBlockStmt<MethodDeclaration>, NodeWithJavadoc<MethodDeclaration>, NodeWithDeclaration, NodeWithSimpleName<MethodDeclaration>, NodeWithParameters<MethodDeclaration>, NodeWithThrownExceptions<MethodDeclaration>, NodeWithTypeParameters<MethodDeclaration>, NodeWithAccessModifiers<MethodDeclaration>, NodeWithAbstractModifier<MethodDeclaration>, NodeWithStaticModifier<MethodDeclaration>, NodeWithFinalModifier<MethodDeclaration>, NodeWithStrictfpModifier<MethodDeclaration>, Resolvable<ResolvedMethodDeclaration> {
 
     private Type type;
 
@@ -79,111 +64,32 @@ public class MethodDeclaration extends CallableDeclaration<MethodDeclaration>
     private BlockStmt body;
 
     public MethodDeclaration() {
-        this(
-                null,
-                new NodeList<>(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new ClassOrInterfaceType(),
-                new SimpleName(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new BlockStmt(),
-                null);
+        this(null, new NodeList<>(), new NodeList<>(), new NodeList<>(), new ClassOrInterfaceType(), new SimpleName(), new NodeList<>(), new NodeList<>(), new BlockStmt(), null);
     }
 
     public MethodDeclaration(final NodeList<Modifier> modifiers, final Type type, final String name) {
-        this(
-                null,
-                modifiers,
-                new NodeList<>(),
-                new NodeList<>(),
-                type,
-                new SimpleName(name),
-                new NodeList<>(),
-                new NodeList<>(),
-                new BlockStmt(),
-                null);
+        this(null, modifiers, new NodeList<>(), new NodeList<>(), type, new SimpleName(name), new NodeList<>(), new NodeList<>(), new BlockStmt(), null);
     }
 
-    public MethodDeclaration(
-            final NodeList<Modifier> modifiers,
-            final String name,
-            final Type type,
-            final NodeList<Parameter> parameters) {
-        this(
-                null,
-                modifiers,
-                new NodeList<>(),
-                new NodeList<>(),
-                type,
-                new SimpleName(name),
-                parameters,
-                new NodeList<>(),
-                new BlockStmt(),
-                null);
+    public MethodDeclaration(final NodeList<Modifier> modifiers, final String name, final Type type, final NodeList<Parameter> parameters) {
+        this(null, modifiers, new NodeList<>(), new NodeList<>(), type, new SimpleName(name), parameters, new NodeList<>(), new BlockStmt(), null);
     }
 
-    public MethodDeclaration(
-            final NodeList<Modifier> modifiers,
-            final NodeList<AnnotationExpr> annotations,
-            final NodeList<TypeParameter> typeParameters,
-            final Type type,
-            final SimpleName name,
-            final NodeList<Parameter> parameters,
-            final NodeList<ReferenceType> thrownExceptions,
-            final BlockStmt body) {
+    public MethodDeclaration(final NodeList<Modifier> modifiers, final NodeList<AnnotationExpr> annotations, final NodeList<TypeParameter> typeParameters, final Type type, final SimpleName name, final NodeList<Parameter> parameters, final NodeList<ReferenceType> thrownExceptions, final BlockStmt body) {
         this(null, modifiers, annotations, typeParameters, type, name, parameters, thrownExceptions, body, null);
     }
 
     @AllFieldsConstructor
-    public MethodDeclaration(
-            final NodeList<Modifier> modifiers,
-            final NodeList<AnnotationExpr> annotations,
-            final NodeList<TypeParameter> typeParameters,
-            final Type type,
-            final SimpleName name,
-            final NodeList<Parameter> parameters,
-            final NodeList<ReferenceType> thrownExceptions,
-            final BlockStmt body,
-            ReceiverParameter receiverParameter) {
-        this(
-                null,
-                modifiers,
-                annotations,
-                typeParameters,
-                type,
-                name,
-                parameters,
-                thrownExceptions,
-                body,
-                receiverParameter);
+    public MethodDeclaration(final NodeList<Modifier> modifiers, final NodeList<AnnotationExpr> annotations, final NodeList<TypeParameter> typeParameters, final Type type, final SimpleName name, final NodeList<Parameter> parameters, final NodeList<ReferenceType> thrownExceptions, final BlockStmt body, ReceiverParameter receiverParameter) {
+        this(null, modifiers, annotations, typeParameters, type, name, parameters, thrownExceptions, body, receiverParameter);
     }
 
     /**
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public MethodDeclaration(
-            TokenRange tokenRange,
-            NodeList<Modifier> modifiers,
-            NodeList<AnnotationExpr> annotations,
-            NodeList<TypeParameter> typeParameters,
-            Type type,
-            SimpleName name,
-            NodeList<Parameter> parameters,
-            NodeList<ReferenceType> thrownExceptions,
-            BlockStmt body,
-            ReceiverParameter receiverParameter) {
-        super(
-                tokenRange,
-                modifiers,
-                annotations,
-                typeParameters,
-                name,
-                parameters,
-                thrownExceptions,
-                receiverParameter);
+    public MethodDeclaration(TokenRange tokenRange, NodeList<Modifier> modifiers, NodeList<AnnotationExpr> annotations, NodeList<TypeParameter> typeParameters, Type type, SimpleName name, NodeList<Parameter> parameters, NodeList<ReferenceType> thrownExceptions, BlockStmt body, ReceiverParameter receiverParameter) {
+        super(tokenRange, modifiers, annotations, typeParameters, name, parameters, thrownExceptions, receiverParameter);
         setType(type);
         setBody(body);
         customInitialization();
@@ -192,136 +98,63 @@ public class MethodDeclaration extends CallableDeclaration<MethodDeclaration>
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<BlockStmt> getBody() {
-        return Optional.ofNullable(body);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the body
-     *
-     * @param body the body, can be null
-     * @return this, the MethodDeclaration
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public MethodDeclaration setBody(final BlockStmt body) {
-        if (body == this.body) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.BODY, this.body, body);
-        if (this.body != null) this.body.setParentNode(null);
-        this.body = body;
-        setAsParentNodeOf(body);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public MethodDeclaration setType(final Type type) {
-        assertNotNull(type);
-        if (type == this.type) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
-        if (this.type != null) this.type.setParentNode(null);
-        this.type = type;
-        setAsParentNodeOf(type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodDeclaration setModifiers(final NodeList<Modifier> modifiers) {
-        return super.setModifiers(modifiers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodDeclaration setName(final SimpleName name) {
-        return super.setName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodDeclaration setParameters(final NodeList<Parameter> parameters) {
-        return super.setParameters(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodDeclaration setThrownExceptions(final NodeList<ReferenceType> thrownExceptions) {
-        return super.setThrownExceptions(thrownExceptions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodDeclaration setTypeParameters(final NodeList<TypeParameter> typeParameters) {
-        return super.setTypeParameters(typeParameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The declaration returned has this schema:
-     * <p>
-     * [accessSpecifier] [static] [abstract] [final] [native]
-     * [synchronized] returnType methodName ([paramType [paramName]])
-     * [throws exceptionsList]
-     *
-     * @return method declaration as String
-     */
     @Override
-    public String getDeclarationAsString(
-            boolean includingModifiers, boolean includingThrows, boolean includingParameterName) {
-        StringBuilder sb = new StringBuilder();
-        if (includingModifiers) {
-            AccessSpecifier accessSpecifier = getAccessSpecifier();
-            sb.append(accessSpecifier.asString()).append(" ");
-            if (isStatic()) {
-                sb.append("static ");
-            }
-            if (isAbstract()) {
-                sb.append("abstract ");
-            }
-            if (isFinal()) {
-                sb.append("final ");
-            }
-            if (isNative()) {
-                sb.append("native ");
-            }
-            if (isSynchronized()) {
-                sb.append("synchronized ");
-            }
-        }
-        sb.append(getType().toString(prettyPrinterNoCommentsConfiguration));
-        sb.append(" ");
-        sb.append(getName().toString(prettyPrinterNoCommentsConfiguration));
-        sb.append("(");
-        boolean firstParam = true;
-        for (Parameter param : getParameters()) {
-            if (firstParam) {
-                firstParam = false;
-            } else {
-                sb.append(", ");
-            }
-            if (includingParameterName) {
-                sb.append(param.toString(prettyPrinterNoCommentsConfiguration));
-            } else {
-                sb.append(param.getType().toString(prettyPrinterNoCommentsConfiguration));
-                if (param.isVarArgs()) {
-                    sb.append("...");
-                }
-            }
-        }
-        sb.append(")");
-        sb.append(appendThrowsIfRequested(includingThrows));
-        return sb.toString();
+    public String getDeclarationAsString(boolean includingModifiers, boolean includingThrows, boolean includingParameterName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -331,14 +164,7 @@ public class MethodDeclaration extends CallableDeclaration<MethodDeclaration>
      * Note that the internal forms of the binary names of Thread and Object are used.
      */
     public String toDescriptor() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("(");
-        for (int i = 0; i < getParameters().size(); i++) {
-            sb.append(getParameter(i).getType().toDescriptor());
-        }
-        sb.append(")");
-        sb.append(getType().toDescriptor());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -348,14 +174,11 @@ public class MethodDeclaration extends CallableDeclaration<MethodDeclaration>
      */
     @Override
     public boolean isPublic() {
-        return hasModifier(PUBLIC) || isImplicitlyPublic();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isImplicitlyPublic() {
-        return getAccessSpecifier() == AccessSpecifier.NONE
-                && hasParentNode()
-                && getParentNode().get() instanceof ClassOrInterfaceDeclaration
-                && ((ClassOrInterfaceDeclaration) getParentNode().get()).isInterface();
+        return getAccessSpecifier() == AccessSpecifier.NONE && hasParentNode() && getParentNode().get() instanceof ClassOrInterfaceDeclaration && ((ClassOrInterfaceDeclaration) getParentNode().get()).isInterface();
     }
 
     /*
@@ -364,118 +187,92 @@ public class MethodDeclaration extends CallableDeclaration<MethodDeclaration>
      */
     @Override
     public boolean isAbstract() {
-        return super.isAbstract() || isImplicitlyAbstract();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isImplicitlyAbstract() {
-        return hasParentNode()
-                && getParentNode().get() instanceof ClassOrInterfaceDeclaration
-                && ((ClassOrInterfaceDeclaration) getParentNode().get()).isInterface()
-                && Arrays.asList(Keyword.STATIC, Keyword.DEFAULT, Keyword.PRIVATE).stream()
-                        .noneMatch(modifier -> hasModifier(modifier));
+        return hasParentNode() && getParentNode().get() instanceof ClassOrInterfaceDeclaration && ((ClassOrInterfaceDeclaration) getParentNode().get()).isInterface() && Arrays.asList(Keyword.STATIC, Keyword.DEFAULT, Keyword.PRIVATE).stream().noneMatch(modifier -> hasModifier(modifier));
     }
 
     public boolean isNative() {
-        return hasModifier(Modifier.Keyword.NATIVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSynchronized() {
-        return hasModifier(Modifier.Keyword.SYNCHRONIZED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDefault() {
-        return hasModifier(Modifier.Keyword.DEFAULT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodDeclaration setNative(boolean set) {
-        return setModifier(Modifier.Keyword.NATIVE, set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodDeclaration setSynchronized(boolean set) {
-        return setModifier(Modifier.Keyword.SYNCHRONIZED, set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodDeclaration setDefault(boolean set) {
-        return setModifier(Modifier.Keyword.DEFAULT, set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (body != null) {
-            if (node == body) {
-                removeBody();
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public MethodDeclaration removeBody() {
-        return setBody((BlockStmt) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MethodDeclaration clone() {
-        return (MethodDeclaration) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public MethodDeclarationMetaModel getMetaModel() {
-        return JavaParserMetaModel.methodDeclarationMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (body != null) {
-            if (node == body) {
-                setBody((BlockStmt) replacementNode);
-                return true;
-            }
-        }
-        if (node == type) {
-            setType((Type) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isMethodDeclaration() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public MethodDeclaration asMethodDeclaration() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifMethodDeclaration(Consumer<MethodDeclaration> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedMethodDeclaration resolve() {
-        return getSymbolResolver().resolveDeclaration(this, ResolvedMethodDeclaration.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<MethodDeclaration> toMethodDeclaration() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

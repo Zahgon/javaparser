@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.core.node;
 
 import static com.github.javaparser.StaticJavaParser.parseType;
@@ -27,7 +26,6 @@ import static com.github.javaparser.ast.Modifier.Keyword.PUBLIC;
 import static com.github.javaparser.ast.Modifier.createModifierList;
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
 import static com.github.javaparser.utils.Utils.camelCaseToScreaming;
-
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
@@ -47,6 +45,7 @@ import java.util.*;
 public class PropertyGenerator extends NodeGenerator {
 
     private final Map<String, PropertyMetaModel> declaredProperties = new HashMap<>();
+
     private final Map<String, PropertyMetaModel> derivedProperties = new HashMap<>();
 
     public PropertyGenerator(SourceRoot sourceRoot) {
@@ -54,59 +53,39 @@ public class PropertyGenerator extends NodeGenerator {
     }
 
     @Override
-    protected void generateNode(
-            BaseNodeMetaModel nodeMetaModel, CompilationUnit nodeCu, ClassOrInterfaceDeclaration nodeCoid) {
-        for (PropertyMetaModel property : nodeMetaModel.getDeclaredPropertyMetaModels()) {
-            generateGetter(nodeMetaModel, nodeCoid, property);
-            generateSetter(nodeMetaModel, nodeCoid, property);
-        }
-        nodeMetaModel.getDerivedPropertyMetaModels().forEach(p -> derivedProperties.put(p.getName(), p));
+    protected void generateNode(BaseNodeMetaModel nodeMetaModel, CompilationUnit nodeCu, ClassOrInterfaceDeclaration nodeCoid) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void generateSetter(
-            BaseNodeMetaModel nodeMetaModel, ClassOrInterfaceDeclaration nodeCoid, PropertyMetaModel property) {
+    private void generateSetter(BaseNodeMetaModel nodeMetaModel, ClassOrInterfaceDeclaration nodeCoid, PropertyMetaModel property) {
         // Ensure the relevant imports have been added for the methods/annotations used
         nodeCoid.findCompilationUnit().get().addImport(ObservableProperty.class);
-
         final String name = property.getName();
         // Fill body
         final String observableName = camelCaseToScreaming(name.startsWith("is") ? name.substring(2) : name);
         declaredProperties.put(observableName, property);
-
         if (property == JavaParserMetaModel.nodeMetaModel.commentPropertyMetaModel) {
             // Node.comment has a very specific setter that we shouldn't overwrite.
             return;
         }
-
-        final MethodDeclaration setter = new MethodDeclaration(
-                createModifierList(PUBLIC),
-                parseType(property.getContainingNodeMetaModel().getTypeNameGenerified()),
-                property.getSetterMethodName());
+        final MethodDeclaration setter = new MethodDeclaration(createModifierList(PUBLIC), parseType(property.getContainingNodeMetaModel().getTypeNameGenerified()), property.getSetterMethodName());
         annotateWhenOverridden(nodeMetaModel, setter);
         if (property.getContainingNodeMetaModel().hasWildcard()) {
             setter.setType(parseType("T"));
         }
-        setter.addAndGetParameter(property.getTypeNameForSetter(), property.getName())
-                .addModifier(FINAL);
-
+        setter.addAndGetParameter(property.getTypeNameForSetter(), property.getName()).addModifier(FINAL);
         final BlockStmt body = setter.getBody().get();
         body.getStatements().clear();
-
         if (property.isRequired()) {
             Class<?> type = property.getType();
             if (property.isNonEmpty() && property.isSingular()) {
-                nodeCoid.findCompilationUnit()
-                        .get()
-                        .addImport("com.github.javaparser.utils.Utils.assertNonEmpty", true, false);
+                nodeCoid.findCompilationUnit().get().addImport("com.github.javaparser.utils.Utils.assertNonEmpty", true, false);
                 body.addStatement(f("assertNonEmpty(%s);", name));
             } else if (type != boolean.class && type != int.class) {
-                nodeCoid.findCompilationUnit()
-                        .get()
-                        .addImport("com.github.javaparser.utils.Utils.assertNotNull", true, false);
+                nodeCoid.findCompilationUnit().get().addImport("com.github.javaparser.utils.Utils.assertNotNull", true, false);
                 body.addStatement(f("assertNotNull(%s);", name));
             }
         }
-
         // Check if the new value is the same as the old value
         String returnValue = CodeUtils.castValue("this", setter.getType(), nodeMetaModel.getTypeName());
         if (property.getType().equals(String.class)) {
@@ -114,7 +93,6 @@ public class PropertyGenerator extends NodeGenerator {
         } else {
             body.addStatement(f("if (%s == this.%s) { return %s; }", name, name, returnValue));
         }
-
         body.addStatement(f("notifyPropertyChange(ObservableProperty.%s, this.%s, %s);", observableName, name, name));
         if (property.isNode()) {
             body.addStatement(f("if (this.%s != null) this.%s.setParentNode(null);", name, name));
@@ -134,10 +112,8 @@ public class PropertyGenerator extends NodeGenerator {
         }
     }
 
-    private void generateGetter(
-            BaseNodeMetaModel nodeMetaModel, ClassOrInterfaceDeclaration nodeCoid, PropertyMetaModel property) {
-        final MethodDeclaration getter = new MethodDeclaration(
-                createModifierList(PUBLIC), parseType(property.getTypeNameForGetter()), property.getGetterMethodName());
+    private void generateGetter(BaseNodeMetaModel nodeMetaModel, ClassOrInterfaceDeclaration nodeCoid, PropertyMetaModel property) {
+        final MethodDeclaration getter = new MethodDeclaration(createModifierList(PUBLIC), parseType(property.getTypeNameForGetter()), property.getGetterMethodName());
         annotateWhenOverridden(nodeMetaModel, getter);
         final BlockStmt body = getter.getBody().get();
         body.getStatements().clear();
@@ -151,8 +127,7 @@ public class PropertyGenerator extends NodeGenerator {
         addOrReplaceWhenSameSignature(nodeCoid, getter);
     }
 
-    private void generateObservableProperty(
-            EnumDeclaration observablePropertyEnum, PropertyMetaModel property, boolean derived) {
+    private void generateObservableProperty(EnumDeclaration observablePropertyEnum, PropertyMetaModel property, boolean derived) {
         boolean isAttribute = !Node.class.isAssignableFrom(property.getType());
         String name = property.getName();
         String constantName = camelCaseToScreaming(name.startsWith("is") ? name.substring(2) : name);
@@ -173,24 +148,6 @@ public class PropertyGenerator extends NodeGenerator {
 
     @Override
     protected void after() throws Exception {
-        CompilationUnit observablePropertyCu = sourceRoot
-                .tryToParse("com.github.javaparser.ast.observer", "ObservableProperty.java")
-                .getResult()
-                .get();
-        EnumDeclaration observablePropertyEnum =
-                observablePropertyCu.getEnumByName("ObservableProperty").get();
-        observablePropertyEnum.getEntries().clear();
-        List<String> observablePropertyNames = new LinkedList<>(declaredProperties.keySet());
-        observablePropertyNames.sort(String::compareTo);
-        for (String propName : observablePropertyNames) {
-            generateObservableProperty(observablePropertyEnum, declaredProperties.get(propName), false);
-        }
-        List<String> derivedPropertyNames = new LinkedList<>(derivedProperties.keySet());
-        derivedPropertyNames.sort(String::compareTo);
-        for (String propName : derivedPropertyNames) {
-            generateObservableProperty(observablePropertyEnum, derivedProperties.get(propName), true);
-        }
-        observablePropertyEnum.addEnumConstant("RANGE");
-        observablePropertyEnum.addEnumConstant("COMMENTED_NODE");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

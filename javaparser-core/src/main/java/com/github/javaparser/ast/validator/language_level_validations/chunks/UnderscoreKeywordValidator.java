@@ -30,14 +30,12 @@ public class UnderscoreKeywordValidator extends VisitorValidator {
 
     @Override
     public void visit(Name n, ProblemReporter arg) {
-        validateIdentifier(n, n.getIdentifier(), arg);
-        super.visit(n, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(SimpleName n, ProblemReporter arg) {
-        validateIdentifier(n, n.getIdentifier(), arg);
-        super.visit(n, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void validateIdentifier(Node n, String id, ProblemReporter arg) {

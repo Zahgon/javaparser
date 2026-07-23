@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -41,22 +40,11 @@ public class ExpressionContext<N extends Expression> extends AbstractJavaParserC
 
     @Override
     public Optional<Value> solveSymbolAsValue(String name) {
-        SymbolReference<? extends ResolvedValueDeclaration> solvedSymbol = solveSymbol(name);
-        return solvedSymbol.getDeclaration().map(Value::from);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name) {
-        Optional<Node> maybeParent = getParent().map(Context::getWrappedNode);
-
-        if (maybeParent.isPresent()) {
-            SymbolReference<? extends ResolvedValueDeclaration> symbolFromPattern =
-                    findExposedPatternInParentContext(maybeParent.get(), name);
-            if (symbolFromPattern.isSolved()) {
-                return symbolFromPattern;
-            }
-        }
-
-        return solveSymbolInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

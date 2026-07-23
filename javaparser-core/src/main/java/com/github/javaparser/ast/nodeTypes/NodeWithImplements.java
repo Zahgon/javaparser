@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.StaticJavaParser.parseClassOrInterfaceType;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.type.ClassOrInterfaceType;
@@ -34,7 +33,7 @@ public interface NodeWithImplements<N extends Node> {
     NodeList<ClassOrInterfaceType> getImplementedTypes();
 
     default ClassOrInterfaceType getImplementedTypes(int i) {
-        return getImplementedTypes().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     N setImplementedTypes(NodeList<ClassOrInterfaceType> implementsList);
@@ -43,50 +42,28 @@ public interface NodeWithImplements<N extends Node> {
 
     @SuppressWarnings("unchecked")
     default N setImplementedType(int i, ClassOrInterfaceType implement) {
-        getImplementedTypes().set(i, implement);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N addImplementedType(ClassOrInterfaceType implement) {
-        getImplementedTypes().add(implement);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @deprecated use addImplementedType instead
-     */
     default N addImplements(String name) {
-        return addImplementedType(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @deprecated use addImplementedType instead
-     */
     default N addImplements(Class<?> clazz) {
-        return addImplementedType(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an implements to this
-     *
-     * @param name the name of the type to extends from
-     * @return this
-     */
     @SuppressWarnings("unchecked")
     default N addImplementedType(String name) {
-        getImplementedTypes().add(parseClassOrInterfaceType(name));
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an implements to this and automatically add the import
-     *
-     * @param clazz the type to implements from
-     * @return this
-     */
     default N addImplementedType(Class<?> clazz) {
-        tryAddImportToParentCompilationUnit(clazz);
-        return addImplementedType(clazz.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

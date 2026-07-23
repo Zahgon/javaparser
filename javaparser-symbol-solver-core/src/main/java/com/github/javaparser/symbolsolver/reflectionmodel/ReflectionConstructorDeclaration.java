@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import static com.github.javaparser.symbolsolver.logic.AbstractTypeDeclaration.isRecordType;
-
 import com.github.javaparser.ast.AccessSpecifier;
 import com.github.javaparser.resolution.TypeSolver;
 import com.github.javaparser.resolution.declarations.*;
@@ -38,6 +36,7 @@ import java.util.stream.Collectors;
 public class ReflectionConstructorDeclaration implements ResolvedConstructorDeclaration {
 
     private Constructor<?> constructor;
+
     private TypeSolver typeSolver;
 
     public ReflectionConstructorDeclaration(Constructor<?> constructor, TypeSolver typeSolver) {
@@ -47,63 +46,41 @@ public class ReflectionConstructorDeclaration implements ResolvedConstructorDecl
 
     @Override
     public ResolvedReferenceTypeDeclaration declaringType() {
-        if (isRecordType(constructor.getDeclaringClass())) {
-            return new ReflectionRecordDeclaration(constructor.getDeclaringClass(), typeSolver);
-        } else {
-            return new ReflectionClassDeclaration(constructor.getDeclaringClass(), typeSolver);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfParams() {
-        return constructor.getParameterCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedParameterDeclaration getParam(int i) {
-        if (i < 0 || i >= getNumberOfParams()) {
-            throw new IllegalArgumentException(
-                    String.format("No param with index %d. Number of params: %d", i, getNumberOfParams()));
-        }
-        boolean variadic = false;
-        if (constructor.isVarArgs()) {
-            variadic = i == (constructor.getParameterCount() - 1);
-        }
-        return new ReflectionParameterDeclaration(
-                constructor.getParameterTypes()[i],
-                constructor.getGenericParameterTypes()[i],
-                typeSolver,
-                variadic,
-                constructor.getParameters()[i].getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return constructor.getDeclaringClass().getSimpleName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return ReflectionFactory.modifiersToAccessLevel(constructor.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return Arrays.stream(constructor.getTypeParameters())
-                .map((refTp) -> new ReflectionTypeParameter(refTp, false, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfSpecifiedExceptions() {
-        return this.constructor.getExceptionTypes().length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getSpecifiedException(int index) {
-        if (index < 0 || index >= getNumberOfSpecifiedExceptions()) {
-            throw new IllegalArgumentException();
-        }
-        return ReflectionFactory.typeUsageFor(this.constructor.getExceptionTypes()[index], typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

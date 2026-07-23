@@ -32,16 +32,10 @@ public interface NodeWithBody<N extends Node> {
     N setBody(final Statement body);
 
     default BlockStmt createBlockStatementAsBody() {
-        BlockStmt b = new BlockStmt();
-        setBody(b);
-        return b;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if the body is an {@link EmptyStmt} or an empty {@link BlockStmt}
-     */
     default boolean hasEmptyBody() {
-        Statement body = getBody();
-        return body.toBlockStmt().map(bs -> bs.isEmpty()).orElse(body.isEmptyStmt());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.stmt;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -103,10 +102,8 @@ import java.util.Optional;
 public class SwitchEntry extends Node implements NodeWithStatements<SwitchEntry> {
 
     public enum Type {
-        STATEMENT_GROUP,
-        EXPRESSION,
-        BLOCK,
-        THROWS_STATEMENT
+
+        STATEMENT_GROUP, EXPRESSION, BLOCK, THROWS_STATEMENT
     }
 
     private NodeList<Expression> labels;
@@ -128,11 +125,7 @@ public class SwitchEntry extends Node implements NodeWithStatements<SwitchEntry>
      * This constructor exists for backwards compatibility for code that instantiated `SwitchEntries` before
      * the `isDefault` and guard fields were added.
      */
-    public SwitchEntry(
-            final TokenRange tokenRange,
-            final NodeList<Expression> labels,
-            final Type type,
-            final NodeList<Statement> statements) {
+    public SwitchEntry(final TokenRange tokenRange, final NodeList<Expression> labels, final Type type, final NodeList<Statement> statements) {
         this(tokenRange, labels, type, statements, false, null);
     }
 
@@ -145,12 +138,7 @@ public class SwitchEntry extends Node implements NodeWithStatements<SwitchEntry>
     }
 
     @AllFieldsConstructor
-    public SwitchEntry(
-            final NodeList<Expression> labels,
-            final Type type,
-            final NodeList<Statement> statements,
-            final boolean isDefault,
-            final Expression guard) {
+    public SwitchEntry(final NodeList<Expression> labels, final Type type, final NodeList<Statement> statements, final boolean isDefault, final Expression guard) {
         this(null, labels, type, statements, isDefault, guard);
     }
 
@@ -158,13 +146,7 @@ public class SwitchEntry extends Node implements NodeWithStatements<SwitchEntry>
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public SwitchEntry(
-            TokenRange tokenRange,
-            NodeList<Expression> labels,
-            Type type,
-            NodeList<Statement> statements,
-            boolean isDefault,
-            Expression guard) {
+    public SwitchEntry(TokenRange tokenRange, NodeList<Expression> labels, Type type, NodeList<Statement> statements, boolean isDefault, Expression guard) {
         super(tokenRange);
         setLabels(labels);
         setType(type);
@@ -174,202 +156,107 @@ public class SwitchEntry extends Node implements NodeWithStatements<SwitchEntry>
         customInitialization();
     }
 
-    /**
-     * This is required for the ConcreteSyntaxModel, specifically to determine whether this
-     * entry uses the classic switch statement syntax (e.g. `case X: ...`) or the newer
-     * switch expression syntax (`case X -> ...`).
-     *
-     * The entry type is STATEMENT_GROUP in the switch statement case and all other values
-     * are for the various switch expressions.
-     */
     @DerivedProperty
     public boolean isSwitchStatementEntry() {
-        return type == Type.STATEMENT_GROUP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Expression> getLabels() {
-        return labels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Statement> getStatements() {
-        return statements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the label
-     *
-     * @param labels the label, can be null
-     * @return this, the SwitchEntry
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SwitchEntry setLabels(final NodeList<Expression> labels) {
-        assertNotNull(labels);
-        if (labels == this.labels) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.LABELS, this.labels, labels);
-        if (this.labels != null) this.labels.setParentNode(null);
-        this.labels = labels;
-        setAsParentNodeOf(labels);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SwitchEntry setStatements(final NodeList<Statement> statements) {
-        assertNotNull(statements);
-        if (statements == this.statements) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.STATEMENTS, this.statements, statements);
-        if (this.statements != null) this.statements.setParentNode(null);
-        this.statements = statements;
-        setAsParentNodeOf(statements);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (guard != null) {
-            if (node == guard) {
-                removeGuard();
-                return true;
-            }
-        }
-        for (int i = 0; i < labels.size(); i++) {
-            if (labels.get(i) == node) {
-                labels.remove(i);
-                return true;
-            }
-        }
-        for (int i = 0; i < statements.size(); i++) {
-            if (statements.get(i) == node) {
-                statements.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public SwitchEntry clone() {
-        return (SwitchEntry) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public SwitchEntryMetaModel getMetaModel() {
-        return JavaParserMetaModel.switchEntryMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SwitchEntry setType(final Type type) {
-        assertNotNull(type);
-        if (type == this.type) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
-        this.type = type;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (guard != null) {
-            if (node == guard) {
-                setGuard((Expression) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < labels.size(); i++) {
-            if (labels.get(i) == node) {
-                labels.set(i, (Expression) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < statements.size(); i++) {
-            if (statements.get(i) == node) {
-                statements.set(i, (Statement) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public boolean isDefault() {
-        return isDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SwitchEntry setDefault(final boolean isDefault) {
-        if (isDefault == this.isDefault) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.DEFAULT, this.isDefault, isDefault);
-        this.isDefault = isDefault;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<Expression> getGuard() {
-        return Optional.ofNullable(guard);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SwitchEntry setGuard(final Expression guard) {
-        if (guard == this.guard) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.GUARD, this.guard, guard);
-        if (this.guard != null) this.guard.setParentNode(null);
-        this.guard = guard;
-        setAsParentNodeOf(guard);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public SwitchEntry removeGuard() {
-        return setGuard((Expression) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public SwitchEntry(
-            TokenRange tokenRange,
-            NodeList<Expression> labels,
-            Type type,
-            NodeList<Statement> statements,
-            boolean isDefault) {
+    public SwitchEntry(TokenRange tokenRange, NodeList<Expression> labels, Type type, NodeList<Statement> statements, boolean isDefault) {
         super(tokenRange);
         setLabels(labels);
         setType(type);

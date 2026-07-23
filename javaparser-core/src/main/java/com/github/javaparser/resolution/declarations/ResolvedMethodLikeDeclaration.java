@@ -31,54 +31,26 @@ import java.util.Optional;
  *
  * @author Federico Tomassetti
  */
-public interface ResolvedMethodLikeDeclaration
-        extends ResolvedDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
+public interface ResolvedMethodLikeDeclaration extends ResolvedDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
 
-    /**
-     * The package name of the declaring type.
-     */
     default String getPackageName() {
-        return declaringType().getPackageName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The class(es) wrapping the declaring type.
-     */
     default String getClassName() {
-        return declaringType().getClassName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The qualified name of the method composed by the qualfied name of the declaring type
-     * followed by a dot and the name of the method.
-     */
     default String getQualifiedName() {
-        return declaringType().getQualifiedName() + "." + this.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The signature of the method.
-     */
     default String getSignature() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getName());
-        sb.append("(");
-        for (int i = 0; i < getNumberOfParams(); i++) {
-            if (i != 0) {
-                sb.append(", ");
-            }
-            sb.append(getParam(i).describeType());
-        }
-        sb.append(")");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The qualified signature of the method. It is composed by the qualified name of the declaring type
-     * followed by the signature of the method.
-     */
     default String getQualifiedSignature() {
-        return declaringType().getId() + "." + this.getSignature();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,52 +68,24 @@ public interface ResolvedMethodLikeDeclaration
      */
     ResolvedParameterDeclaration getParam(int i);
 
-    /**
-     * Utility method to get the last ParameterDeclaration. It throws UnsupportedOperationException if the method
-     * has no parameters.
-     * The last parameter can be variadic and sometimes it needs to be handled in a special way.
-     */
     default ResolvedParameterDeclaration getLastParam() {
-        if (getNumberOfParams() == 0) {
-            throw new UnsupportedOperationException(
-                    "This method has no typeParametersValues, therefore it has no a last parameter");
-        }
-        return getParam(getNumberOfParams() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns the list of formal parameter types
      */
     default List<ResolvedType> formalParameterTypes() {
-        if (getNumberOfParams() == 0) {
-            return Collections.emptyList();
-        }
-        List<ResolvedType> types = new ArrayList<>();
-        for (int i = 0; i < getNumberOfParams(); i++) {
-            types.add(getParam(i).getType());
-        }
-        return types;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Has the method or construcor a variadic parameter?
-     * Note that when a method has a variadic parameter it should have an array type.
-     */
     default boolean hasVariadicParameter() {
-        if (getNumberOfParams() == 0) {
-            return false;
-        }
-        return getParam(getNumberOfParams() - 1).isVariadic();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Optional<ResolvedTypeParameterDeclaration> findTypeParameter(String name) {
-        for (ResolvedTypeParameterDeclaration tp : this.getTypeParameters()) {
-            if (tp.getName().equals(name)) {
-                return Optional.of(tp);
-            }
-        }
-        return declaringType().findTypeParameter(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,13 +103,6 @@ public interface ResolvedMethodLikeDeclaration
     ResolvedType getSpecifiedException(int index);
 
     default List<ResolvedType> getSpecifiedExceptions() {
-        if (getNumberOfSpecifiedExceptions() == 0) {
-            return Collections.emptyList();
-        }
-        List<ResolvedType> exceptions = new ArrayList<>();
-        for (int i = 0; i < getNumberOfSpecifiedExceptions(); i++) {
-            exceptions.add(getSpecifiedException(i));
-        }
-        return exceptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

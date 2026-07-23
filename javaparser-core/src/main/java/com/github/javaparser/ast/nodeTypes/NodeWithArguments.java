@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.StaticJavaParser.parseExpression;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.expr.Expression;
@@ -37,31 +36,29 @@ public interface NodeWithArguments<N extends Node> {
     NodeList<Expression> getArguments();
 
     default Expression getArgument(int i) {
-        return getArguments().get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N addArgument(String arg) {
-        return addArgument(parseExpression(arg));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N addArgument(Expression arg) {
-        getArguments().add(arg);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setArgument(int i, Expression arg) {
-        getArguments().set(i, arg);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns the position of the argument in the object's argument list.
      */
     default int getArgumentPosition(Expression argument) {
-        return getArgumentPosition(argument, expr -> expr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -70,14 +67,6 @@ public interface NodeWithArguments<N extends Node> {
      * function.
      */
     default int getArgumentPosition(Expression argument, Function<Expression, Expression> converter) {
-        if (argument == null) {
-            throw new IllegalStateException();
-        }
-        for (int i = 0; i < getArguments().size(); i++) {
-            Expression expression = getArguments().get(i);
-            expression = converter.apply(expression);
-            if (expression == argument) return i;
-        }
-        throw new IllegalStateException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

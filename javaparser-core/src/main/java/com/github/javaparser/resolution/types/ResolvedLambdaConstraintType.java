@@ -30,34 +30,34 @@ public class ResolvedLambdaConstraintType implements ResolvedType {
 
     @Override
     public String describe() {
-        return "? super " + bound.describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getBound() {
-        return bound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isConstraint() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedLambdaConstraintType asConstraintType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResolvedLambdaConstraintType bound(ResolvedType bound) {
-        return new ResolvedLambdaConstraintType(bound);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        return bound.isAssignableBy(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "LambdaConstraintType{" + "bound=" + bound + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

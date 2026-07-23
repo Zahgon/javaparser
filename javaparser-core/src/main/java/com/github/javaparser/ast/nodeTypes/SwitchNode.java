@@ -50,11 +50,8 @@ public interface SwitchNode {
 
     Optional<Comment> getComment();
 
-    /**
-     * @return true if there are no labels or anything contained in this switch.
-     */
     default boolean isEmpty() {
-        return getEntries().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
     // Too bad Node isn't an interface, or this could have easily inherited all of its methods.
     // Add more when required.

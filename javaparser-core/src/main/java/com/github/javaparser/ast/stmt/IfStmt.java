@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.stmt;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -80,182 +79,115 @@ public class IfStmt extends Statement implements NodeWithCondition<IfStmt> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Expression getCondition() {
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<Statement> getElseStmt() {
-        return Optional.ofNullable(elseStmt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Statement getThenStmt() {
-        return thenStmt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public IfStmt setCondition(final Expression condition) {
-        assertNotNull(condition);
-        if (condition == this.condition) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.CONDITION, this.condition, condition);
-        if (this.condition != null) this.condition.setParentNode(null);
-        this.condition = condition;
-        setAsParentNodeOf(condition);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the elseStmt
-     *
-     * @param elseStmt the elseStmt, can be null
-     * @return this, the IfStmt
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public IfStmt setElseStmt(final Statement elseStmt) {
-        if (elseStmt == this.elseStmt) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ELSE_STMT, this.elseStmt, elseStmt);
-        if (this.elseStmt != null) this.elseStmt.setParentNode(null);
-        this.elseStmt = elseStmt;
-        setAsParentNodeOf(elseStmt);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public IfStmt setThenStmt(final Statement thenStmt) {
-        assertNotNull(thenStmt);
-        if (thenStmt == this.thenStmt) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.THEN_STMT, this.thenStmt, thenStmt);
-        if (this.thenStmt != null) this.thenStmt.setParentNode(null);
-        this.thenStmt = thenStmt;
-        setAsParentNodeOf(thenStmt);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (elseStmt != null) {
-            if (node == elseStmt) {
-                removeElseStmt();
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public IfStmt removeElseStmt() {
-        return setElseStmt((Statement) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This method returns true if the then branch (which should be always present) is a block statement.
-     */
     @DerivedProperty
     public boolean hasThenBlock() {
-        return thenStmt instanceof BlockStmt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This method returns true if the If Statement has an else branch and that branch is a block statement.
-     */
     @DerivedProperty
     public boolean hasElseBlock() {
-        return elseStmt instanceof BlockStmt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This method returns true if the If Statement has an else branch and that branch is another If Statement.
-     */
     @DerivedProperty
     public boolean hasCascadingIfStmt() {
-        return elseStmt instanceof IfStmt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This method returns true if the If Statement has an else branch.
-     */
     @DerivedProperty
     public boolean hasElseBranch() {
-        return elseStmt != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public IfStmt clone() {
-        return (IfStmt) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public IfStmtMetaModel getMetaModel() {
-        return JavaParserMetaModel.ifStmtMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == condition) {
-            setCondition((Expression) replacementNode);
-            return true;
-        }
-        if (elseStmt != null) {
-            if (node == elseStmt) {
-                setElseStmt((Statement) replacementNode);
-                return true;
-            }
-        }
-        if (node == thenStmt) {
-            setThenStmt((Statement) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isIfStmt() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public IfStmt asIfStmt() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifIfStmt(Consumer<IfStmt> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<IfStmt> toIfStmt() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

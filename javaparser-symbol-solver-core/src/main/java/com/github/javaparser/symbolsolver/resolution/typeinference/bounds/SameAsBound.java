@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference.bounds;
 
 import static com.github.javaparser.symbolsolver.resolution.typeinference.TypeHelper.isProperType;
-
 import com.github.javaparser.resolution.types.ResolvedType;
 import com.github.javaparser.symbolsolver.resolution.typeinference.*;
 import java.util.HashSet;
@@ -35,7 +33,9 @@ import java.util.Set;
  * @author Federico Tomassetti
  */
 public class SameAsBound extends Bound {
+
     private ResolvedType s;
+
     private ResolvedType t;
 
     public SameAsBound(ResolvedType s, ResolvedType t) {
@@ -48,61 +48,44 @@ public class SameAsBound extends Bound {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        SameAsBound that = (SameAsBound) o;
-
-        if (!s.equals(that.s)) return false;
-        return t.equals(that.t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "SameAsBound{" + "s=" + s + ", t=" + t + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = s.hashCode();
-        result = 31 * result + t.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<InferenceVariable> usedInferenceVariables() {
-        Set<InferenceVariable> variables = new HashSet<>();
-        variables.addAll(TypeHelper.usedInferenceVariables(s));
-        variables.addAll(TypeHelper.usedInferenceVariables(t));
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getS() {
-        return s;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getT() {
-        return t;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isADependency() {
-        return !isAnInstantiation().isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Instantiation> isAnInstantiation() {
-        if (s.isInferenceVariable() && isProperType(t)) {
-            return Optional.of(new Instantiation((InferenceVariable) s, t));
-        }
-        if (isProperType(s) && t.isInferenceVariable()) {
-            return Optional.of(new Instantiation((InferenceVariable) t, s));
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSatisfied(InferenceVariableSubstitution inferenceVariableSubstitution) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

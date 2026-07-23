@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes.modifiers;
 
 import static com.github.javaparser.ast.Modifier.Keyword.ABSTRACT;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 
@@ -31,11 +30,11 @@ import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 public interface NodeWithAbstractModifier<N extends Node> extends NodeWithModifiers<N> {
 
     default boolean isAbstract() {
-        return hasModifier(ABSTRACT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setAbstract(boolean set) {
-        return setModifier(ABSTRACT, set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

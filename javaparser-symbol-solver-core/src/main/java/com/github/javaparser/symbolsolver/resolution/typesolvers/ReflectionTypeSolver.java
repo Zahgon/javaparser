@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typesolvers;
 
 import com.github.javaparser.symbolsolver.utils.ModuleLayerHelper;
@@ -35,16 +34,20 @@ import java.util.stream.Stream;
  * @author Federico Tomassetti
  */
 public class ReflectionTypeSolver extends ClassLoaderTypeSolver {
+
     private final Predicate<String> classFilter;
+
     /**
      * Class name filter matching all classes.
      */
     public static final Predicate<String> ALL_CLASSES = name -> true;
+
     /**
      * Class name filter matching classes in the core Java standard library.
      * This includes everything under {@code java.} and {@code javax.}.
      */
     public static final Predicate<String> JRE_ONLY = name -> name.startsWith("java.") || name.startsWith("javax.");
+
     /**
      * Class name filter matching classes in the Java Class Library.
      * The Java Class Library is the Java standard library; this filter includes all
@@ -52,23 +55,7 @@ public class ReflectionTypeSolver extends ClassLoaderTypeSolver {
      * {@code java.corba} as of Java 9. In this way, it encompasses the JCL of all
      * Java version from Java 8 to 21.
      */
-    public static final Predicate<String> JCL_ONLY = name -> Stream.of(
-                    "java.",
-                    "javax.",
-                    "org.ietf.jgss.",
-                    "org.omg.COBRA.",
-                    "org.omg.COBRA_2_3.",
-                    "org.omg.CosNaming.",
-                    "org.omg.Dynamic.",
-                    "org.omg.DynamicAny.",
-                    "org.omg.IOP.",
-                    "org.omg.Messaging.",
-                    "org.omg.PortableInterceptor.",
-                    "org.omg.PortableServer.",
-                    "org.omg.stub.java.rmi.",
-                    "org.w3c.dom.",
-                    "org.xml.sax.")
-            .anyMatch(name::startsWith);
+    public static final Predicate<String> JCL_ONLY = name -> Stream.of("java.", "javax.", "org.ietf.jgss.", "org.omg.COBRA.", "org.omg.COBRA_2_3.", "org.omg.CosNaming.", "org.omg.Dynamic.", "org.omg.DynamicAny.", "org.omg.IOP.", "org.omg.Messaging.", "org.omg.PortableInterceptor.", "org.omg.PortableServer.", "org.omg.stub.java.rmi.", "org.w3c.dom.", "org.xml.sax.").anyMatch(name::startsWith);
 
     /**
      * @param classFilter a name-based filter indicating which types to resolve.
@@ -80,7 +67,6 @@ public class ReflectionTypeSolver extends ClassLoaderTypeSolver {
     public ReflectionTypeSolver(Predicate<String> classFilter) {
         super(ReflectionTypeSolver.class.getClassLoader());
         this.classFilter = classFilter;
-
         Optional<Object> bootModuleLayer = ModuleLayerHelper.getBootModuleLayer();
         if (bootModuleLayer.isPresent()) {
             ArrayList<Object> moduleLayers = new ArrayList<>(1);
@@ -108,6 +94,6 @@ public class ReflectionTypeSolver extends ClassLoaderTypeSolver {
 
     @Override
     protected boolean filterName(String name) {
-        return classFilter.test(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

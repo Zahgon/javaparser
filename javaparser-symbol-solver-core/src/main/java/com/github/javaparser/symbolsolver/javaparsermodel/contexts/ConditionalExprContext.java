@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -36,26 +35,8 @@ public class ConditionalExprContext extends ExpressionContext<ConditionalExpr> {
         super(wrappedNode, typeSolver);
     }
 
-    /**
-     * The following rules apply to a conditional expression a ? b : c:
-     * - A pattern variable introduced by a when true is definitely matched at b.
-     * - A pattern variable introduced by a when false is definitely matched at c.
-     *
-     * https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.3.1.4
-     */
     @Override
     public List<TypePatternExpr> typePatternExprsExposedToChild(Node child) {
-        List<TypePatternExpr> results = new LinkedList<>();
-
-        PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
-        PatternVariableResult patternsInScope = wrappedNode.getCondition().accept(variableVisitor, null);
-
-        if (wrappedNode.getThenExpr().containsWithinRange(child)) {
-            results.addAll(patternsInScope.getVariablesIntroducedIfTrue());
-        } else if (wrappedNode.getElseExpr().containsWithinRange(child)) {
-            results.addAll(patternsInScope.getVariablesIntroducedIfFalse());
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

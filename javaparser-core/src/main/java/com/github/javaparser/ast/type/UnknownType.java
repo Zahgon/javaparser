@@ -64,67 +64,64 @@ public class UnknownType extends Type {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UnknownType setAnnotations(NodeList<AnnotationExpr> annotations) {
-        if (annotations.size() > 0) {
-            throw new IllegalStateException("Inferred lambda types cannot be annotated.");
-        }
-        return (UnknownType) super.setAnnotations(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public UnknownType clone() {
-        return (UnknownType) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public UnknownTypeMetaModel getMetaModel() {
-        return JavaParserMetaModel.unknownTypeMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isUnknownType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public UnknownType asUnknownType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifUnknownType(Consumer<UnknownType> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType resolve() {
-        return getSymbolResolver().toResolvedType(this, ResolvedReferenceType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<UnknownType> toUnknownType() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -132,19 +129,11 @@ public class UnknownType extends Type {
      */
     @Override
     public boolean isPhantom() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * A {@link UnknownType} cannot be convertible to {@link ResolvedType}.
-     *
-     * @param type      The type to be converted.
-     * @param context   The current context.
-     *
-     * @return The type resolved.
-     */
     @Override
     public ResolvedType convertToUsage(Context context) {
-        throw new IllegalArgumentException("Inferred lambda parameter type");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -36,6 +36,6 @@ public interface NodeWithOptionalScope<N extends Node> extends NodeWithTraversab
     N removeScope();
 
     default Optional<Expression> traverseScope() {
-        return getScope();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typesolvers;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -52,32 +51,28 @@ public class AarTypeSolver implements TypeSolver {
         JarFile jarFile = new JarFile(aarFile);
         ZipEntry classesJarEntry = jarFile.getEntry("classes.jar");
         if (classesJarEntry == null) {
-            throw new IllegalArgumentException(String.format(
-                    "The given file (%s) is malformed: entry classes.jar was not found", aarFile.getAbsolutePath()));
+            throw new IllegalArgumentException(String.format("The given file (%s) is malformed: entry classes.jar was not found", aarFile.getAbsolutePath()));
         }
         delegate = new JarTypeSolver(jarFile.getInputStream(classesJarEntry));
     }
 
     @Override
     public TypeSolver getParent() {
-        return delegate.getParent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setParent(TypeSolver parent) {
-        if (parent == this) throw new IllegalStateException("The parent of this TypeSolver cannot be itself.");
-
-        delegate.setParent(parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveType(String name) {
-        return delegate.tryToSolveType(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(
-            String qualifiedModuleName, String simpleTypeName) {
-        return delegate.tryToSolveTypeInModule(qualifiedModuleName, simpleTypeName);
+    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(String qualifiedModuleName, String simpleTypeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

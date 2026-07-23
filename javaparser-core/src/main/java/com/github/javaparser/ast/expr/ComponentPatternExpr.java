@@ -74,42 +74,43 @@ import java.util.function.Consumer;
 public abstract class ComponentPatternExpr extends Expression {
 
     @AllFieldsConstructor
-    public ComponentPatternExpr() {}
+    public ComponentPatternExpr() {
+    }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isComponentPatternExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ComponentPatternExpr asComponentPatternExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ComponentPatternExpr> toComponentPatternExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifComponentPatternExpr(Consumer<ComponentPatternExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ComponentPatternExpr clone() {
-        return (ComponentPatternExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ComponentPatternExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.componentPatternExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

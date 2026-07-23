@@ -32,14 +32,12 @@ public abstract class TextElement implements TextElementMatcher, PrintableTextEl
     abstract boolean isToken(int tokenKind);
 
     final boolean isCommentToken() {
-        return isToken(GeneratedJavaParserConstants.JAVADOC_COMMENT)
-                || isToken(GeneratedJavaParserConstants.SINGLE_LINE_COMMENT)
-                || isToken(GeneratedJavaParserConstants.MULTI_LINE_COMMENT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean match(TextElement textElement) {
-        return this.equals(textElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     abstract boolean isNode(Node node);
@@ -63,7 +61,7 @@ public abstract class TextElement implements TextElementMatcher, PrintableTextEl
     public abstract boolean isPrimitive();
 
     public final boolean isWhiteSpaceOrComment() {
-        return isWhiteSpace() || isComment();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,22 +70,12 @@ public abstract class TextElement implements TextElementMatcher, PrintableTextEl
     public abstract boolean isChildOfClass(Class<? extends Node> nodeClass);
 
     public boolean isChild() {
-        return isChildOfClass(Node.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     abstract Optional<Range> getRange();
 
-    /**
-     * Creates a {@link TextElementMatcher} that matches any TextElement with the same range as this TextElement.<br>
-     * This can be used to curry another TextElementMatcher.<br>
-     * e.g. {@code someTextElementMatcher.and(textElement.matchByRange());}
-     *
-     * @return TextElementMatcher that matches any TextElement with the same Range
-     */
     TextElementMatcher matchByRange() {
-        return ( // We're missing range information. This may happen when a node is manually instantiated. Don't be too
-                // harsh on that:
-                TextElement textElement) ->
-                getRange().flatMap(r1 -> textElement.getRange().map(r1::equals)).orElse(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

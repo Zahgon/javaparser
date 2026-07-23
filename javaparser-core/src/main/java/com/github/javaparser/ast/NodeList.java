@@ -44,8 +44,7 @@ import java.util.stream.Stream;
  *
  * @param <N> the type of nodes contained.
  */
-public class NodeList<N extends Node>
-        implements List<N>, Iterable<N>, HasParentNode<NodeList<N>>, Visitable, Observable {
+public class NodeList<N extends Node> implements List<N>, Iterable<N>, HasParentNode<NodeList<N>>, Visitable, Observable {
 
     @InternalProperty
     private final List<N> innerList = new ArrayList<>(0);
@@ -69,9 +68,7 @@ public class NodeList<N extends Node>
 
     @Override
     public boolean add(N node) {
-        notifyElementAdded(innerList.size(), node);
-        own(node);
-        return innerList.add(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void own(N node) {
@@ -82,405 +79,235 @@ public class NodeList<N extends Node>
     }
 
     public boolean remove(Node node) {
-        int index = innerList.indexOf(node);
-        if (index != -1) {
-            notifyElementRemoved(index, node);
-            node.setParentNode(null);
-        }
-        return innerList.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public N removeFirst() {
-        return remove(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public N removeLast() {
-        return remove(innerList.size() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     public static <X extends Node> NodeList<X> nodeList(X... nodes) {
-        final NodeList<X> nodeList = new NodeList<>();
-        Collections.addAll(nodeList, nodes);
-        return nodeList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <X extends Node> NodeList<X> nodeList(Collection<X> nodes) {
-        final NodeList<X> nodeList = new NodeList<>();
-        nodeList.addAll(nodes);
-        return nodeList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <X extends Node> NodeList<X> nodeList(NodeList<X> nodes) {
-        final NodeList<X> nodeList = new NodeList<>();
-        nodeList.addAll(nodes);
-        return nodeList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean contains(N node) {
-        return innerList.contains(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return innerList.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public N get(int i) {
-        return innerList.get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<N> iterator() {
-        // Custom iterator required, to ensure that the relevant `notifyElement...` methods are called.
-        return new NodeListIterator(innerList);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public N set(int index, N element) {
-        if (index < 0 || index >= innerList.size()) {
-            throw new IllegalArgumentException("Illegal index. The index should be between 0 and " + innerList.size()
-                    + " excluded. It is instead " + index);
-        }
-        if (element == innerList.get(index)) {
-            return element;
-        }
-        notifyElementReplaced(index, element);
-        innerList.get(index).setParentNode(null);
-        setAsParentNodeOf(element);
-        return innerList.set(index, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public N remove(int index) {
-        notifyElementRemoved(index, innerList.get(index));
-        N remove = innerList.remove(index);
-        if (remove != null) remove.setParentNode(null);
-        return remove;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return innerList.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void sort(Comparator<? super N> comparator) {
-        innerList.sort(comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAll(NodeList<N> otherList) {
-        for (N node : otherList) {
-            add(node);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(int index, N node) {
-        notifyElementAdded(index, node);
-        own(node);
-        innerList.add(index, node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Inserts the node before all other nodes.
-     */
     public NodeList<N> addFirst(N node) {
-        add(0, node);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Inserts the node after all other nodes. (This is simply an alias for add.)
-     */
     public NodeList<N> addLast(N node) {
-        add(node);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Inserts the node after afterThisNode.
-     *
-     * @throws IllegalArgumentException when afterThisNode is not in this list.
-     */
     public NodeList<N> addAfter(N node, N afterThisNode) {
-        int i = indexOf(afterThisNode);
-        if (i == -1) {
-            throw new IllegalArgumentException("Can't find node to insert after.");
-        }
-        add(i + 1, node);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Inserts the node before beforeThisNode.
-     *
-     * @throws IllegalArgumentException when beforeThisNode is not in this list.
-     */
     public NodeList<N> addBefore(N node, N beforeThisNode) {
-        int i = indexOf(beforeThisNode);
-        if (i == -1) {
-            throw new IllegalArgumentException("Can't find node to insert before.");
-        }
-        add(i, node);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the first node, or empty if the list is empty.
-     */
     public Optional<N> getFirst() {
-        if (isEmpty()) {
-            return Optional.empty();
-        }
-        return Optional.of(get(0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the last node, or empty if the list is empty.
-     */
     public Optional<N> getLast() {
-        if (isEmpty()) {
-            return Optional.empty();
-        }
-        return Optional.of(get(size() - 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> getParentNode() {
-        return Optional.ofNullable(parentNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the parentNode
-     *
-     * @param parentNode the parentNode
-     * @return this, the NodeList
-     */
     @Override
     public NodeList<N> setParentNode(Node parentNode) {
-        this.parentNode = parentNode;
-        setAsParentNodeOf(innerList);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Node getParentNodeForChildren() {
-        return parentNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.lang.Iterable#forEach(java.util.function.Consumer)
-     */
     @Override
     public void forEach(Consumer<? super N> action) {
-        innerList.forEach(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#contains(java.lang.Object)
-     */
     @Override
     public boolean contains(Object o) {
-        return innerList.contains(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#toArray()
-     */
     @Override
     public Object[] toArray() {
-        return innerList.toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#toArray(java.lang.Object[])
-     */
     @Override
     public <T> T[] toArray(T[] a) {
-        return innerList.toArray(a);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#remove(java.lang.Object)
-     */
     @Override
     public boolean remove(Object o) {
-        if (o instanceof Node) {
-            return remove((Node) o);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#containsAll(java.util.Collection)
-     */
     @Override
     public boolean containsAll(Collection<?> c) {
-        return innerList.containsAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#addAll(java.util.Collection)
-     */
     @Override
     public boolean addAll(Collection<? extends N> c) {
-        c.forEach(this::add);
-        return !c.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#addAll(int, java.util.Collection)
-     */
     @Override
     public boolean addAll(int index, Collection<? extends N> c) {
-        for (N e : c) {
-            add(index++, e);
-        }
-        return !c.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#removeAll(java.util.Collection)
-     */
     @Override
     public boolean removeAll(Collection<?> c) {
-        boolean changed = false;
-        for (Object e : c) {
-            changed = remove(e) || changed;
-        }
-        return changed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#retainAll(java.util.Collection)
-     */
     @Override
     public boolean retainAll(Collection<?> c) {
-        boolean changed = false;
-        for (Object e : this.stream().filter(it -> !c.contains(it)).toArray()) {
-            if (!c.contains(e)) {
-                changed = remove(e) || changed;
-            }
-        }
-        return changed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#replaceAll(java.util.function.UnaryOperator)
-     */
     @Override
     public void replaceAll(UnaryOperator<N> operator) {
-        for (int i = 0; i < this.size(); i++) {
-            set(i, operator.apply(this.get(i)));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.Collection#removeIf(java.util.function.Predicate)
-     */
     @Override
     public boolean removeIf(Predicate<? super N> filter) {
-        boolean changed = false;
-        for (Object e : this.stream().filter(filter).toArray()) {
-            changed = remove(e) || changed;
-        }
-        return changed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#clear()
-     */
     @Override
     public void clear() {
-        while (!isEmpty()) {
-            remove(0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#equals(java.lang.Object)
-     */
     @Override
     public boolean equals(Object o) {
-        return innerList.equals(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#hashCode()
-     */
     @Override
     public int hashCode() {
-        return innerList.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#indexOf(java.lang.Object)
-     */
     @Override
     public int indexOf(Object o) {
-        return innerList.indexOf(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#lastIndexOf(java.lang.Object)
-     */
     @Override
     public int lastIndexOf(Object o) {
-        return innerList.lastIndexOf(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#listIterator()
-     */
     @Override
     public ListIterator<N> listIterator() {
-        // Custom iterator required, to ensure that the relevant `notifyElement...` methods are called.
-        return new NodeListIterator(innerList);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#listIterator(int)
-     */
     @Override
     public ListIterator<N> listIterator(int index) {
-        // Custom iterator required, to ensure that the relevant `notifyElement...` methods are called.
-        return new NodeListIterator(innerList, index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.Collection#parallelStream()
-     */
     @Override
     public Stream<N> parallelStream() {
-        return innerList.parallelStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#subList(int, int)
-     */
     @Override
     public List<N> subList(int fromIndex, int toIndex) {
-        return innerList.subList(fromIndex, toIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see java.util.List#spliterator()
-     */
     @Override
     public Spliterator<N> spliterator() {
-        return innerList.spliterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void notifyElementAdded(int index, Node nodeAddedOrRemoved) {
@@ -497,51 +324,33 @@ public class NodeList<N extends Node>
 
     @Override
     public void unregister(AstObserver observer) {
-        this.observers.remove(observer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void register(AstObserver observer) {
-        if (!this.observers.contains(observer)) {
-            this.observers.add(observer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRegistered(AstObserver observer) {
-        return this.observers.contains(observer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replaces the first node that is equal to "old" with "replacement".
-     *
-     * @return true if a replacement has happened.
-     */
     public boolean replace(N old, N replacement) {
-        int i = indexOf(old);
-        if (i == -1) {
-            return false;
-        }
-        set(i, replacement);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the opposite of isEmpty()
-     */
     public boolean isNonEmpty() {
-        return !isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ifNonEmpty(Consumer<? super NodeList<N>> consumer) {
-        if (isNonEmpty()) consumer.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T extends Node> Collector<T, NodeList<T>, NodeList<T>> toNodeList() {
-        return Collector.of(NodeList::new, NodeList::add, (left, right) -> {
-            left.addAll(right);
-            return left;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setAsParentNodeOf(List<? extends Node> childNodes) {
@@ -560,7 +369,7 @@ public class NodeList<N extends Node>
 
     @Override
     public String toString() {
-        return innerList.stream().map(Node::toString).collect(Collectors.joining(", ", "[", "]"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected class NodeListIterator implements ListIterator<N> {
@@ -580,71 +389,52 @@ public class NodeList<N extends Node>
 
         @Override
         public boolean hasNext() {
-            return iterator.hasNext();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public N next() {
-            current = iterator.next();
-            return current;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean hasPrevious() {
-            return iterator.hasPrevious();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public N previous() {
-            current = iterator.previous();
-            return current;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int nextIndex() {
-            return iterator.nextIndex();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int previousIndex() {
-            return iterator.previousIndex();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void remove() {
-            int index = innerList.indexOf(current);
-            if (index != -1) {
-                notifyElementRemoved(index, current);
-                current.setParentNode(null);
-            }
-            iterator.remove();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void set(N n) {
-            int index = innerList.indexOf(current);
-            if (index < 0 || index >= innerList.size()) {
-                throw new IllegalArgumentException("Illegal index. The index should be between 0 and "
-                        + innerList.size() + " excluded. It is instead " + index);
-            }
-            if (n != innerList.get(index)) {
-                notifyElementReplaced(index, n);
-                innerList.get(index).setParentNode(null);
-                setAsParentNodeOf(n);
-                iterator.set(n);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void add(N n) {
-            notifyElementAdded(innerList.size(), n);
-            own(n);
-            iterator.add(n);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void forEachRemaining(Consumer<? super N> action) {
-            iterator.forEachRemaining(action);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

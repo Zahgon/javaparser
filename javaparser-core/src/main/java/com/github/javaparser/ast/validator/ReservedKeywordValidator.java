@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.validator;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
-
 import com.github.javaparser.ast.expr.Name;
 import com.github.javaparser.ast.expr.SimpleName;
 
@@ -42,17 +41,11 @@ public class ReservedKeywordValidator extends VisitorValidator {
 
     @Override
     public void visit(Name n, ProblemReporter arg) {
-        if (n.getIdentifier().equals(keyword)) {
-            arg.report(n, error);
-        }
-        super.visit(n, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(SimpleName n, ProblemReporter arg) {
-        if (n.getIdentifier().equals(keyword)) {
-            arg.report(n, error);
-        }
-        super.visit(n, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

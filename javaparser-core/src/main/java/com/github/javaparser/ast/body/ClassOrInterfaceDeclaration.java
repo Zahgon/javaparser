@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.body;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.*;
 import com.github.javaparser.ast.expr.AnnotationExpr;
@@ -51,13 +50,7 @@ import java.util.function.Consumer;
  *
  * @author Julio Vilmar Gesser
  */
-public class ClassOrInterfaceDeclaration extends TypeDeclaration<ClassOrInterfaceDeclaration>
-        implements NodeWithImplements<ClassOrInterfaceDeclaration>,
-                NodeWithExtends<ClassOrInterfaceDeclaration>,
-                NodeWithTypeParameters<ClassOrInterfaceDeclaration>,
-                NodeWithAbstractModifier<ClassOrInterfaceDeclaration>,
-                NodeWithFinalModifier<ClassOrInterfaceDeclaration>,
-                Resolvable<ResolvedReferenceTypeDeclaration> {
+public class ClassOrInterfaceDeclaration extends TypeDeclaration<ClassOrInterfaceDeclaration> implements NodeWithImplements<ClassOrInterfaceDeclaration>, NodeWithExtends<ClassOrInterfaceDeclaration>, NodeWithTypeParameters<ClassOrInterfaceDeclaration>, NodeWithAbstractModifier<ClassOrInterfaceDeclaration>, NodeWithFinalModifier<ClassOrInterfaceDeclaration>, Resolvable<ResolvedReferenceTypeDeclaration> {
 
     private boolean isInterface;
 
@@ -73,100 +66,27 @@ public class ClassOrInterfaceDeclaration extends TypeDeclaration<ClassOrInterfac
     private NodeList<ClassOrInterfaceType> permittedTypes;
 
     public ClassOrInterfaceDeclaration() {
-        this(
-                null,
-                new NodeList<>(),
-                new NodeList<>(),
-                false,
-                new SimpleName(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new NodeList<>());
+        this(null, new NodeList<>(), new NodeList<>(), false, new SimpleName(), new NodeList<>(), new NodeList<>(), new NodeList<>(), new NodeList<>(), new NodeList<>());
     }
 
-    public ClassOrInterfaceDeclaration(
-            final NodeList<Modifier> modifiers, final boolean isInterface, final String name) {
-        this(
-                null,
-                modifiers,
-                new NodeList<>(),
-                isInterface,
-                new SimpleName(name),
-                new NodeList<>(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new NodeList<>(),
-                new NodeList<>());
+    public ClassOrInterfaceDeclaration(final NodeList<Modifier> modifiers, final boolean isInterface, final String name) {
+        this(null, modifiers, new NodeList<>(), isInterface, new SimpleName(name), new NodeList<>(), new NodeList<>(), new NodeList<>(), new NodeList<>(), new NodeList<>());
     }
 
     @AllFieldsConstructor
-    public ClassOrInterfaceDeclaration(
-            final NodeList<Modifier> modifiers,
-            final NodeList<AnnotationExpr> annotations,
-            final boolean isInterface,
-            final SimpleName name,
-            final NodeList<TypeParameter> typeParameters,
-            final NodeList<ClassOrInterfaceType> extendedTypes,
-            final NodeList<ClassOrInterfaceType> implementedTypes,
-            final NodeList<ClassOrInterfaceType> permittedTypes,
-            final NodeList<BodyDeclaration<?>> members,
-            final boolean isCompact) {
-        this(
-                null,
-                modifiers,
-                annotations,
-                isInterface,
-                name,
-                typeParameters,
-                extendedTypes,
-                implementedTypes,
-                permittedTypes,
-                members,
-                isCompact);
+    public ClassOrInterfaceDeclaration(final NodeList<Modifier> modifiers, final NodeList<AnnotationExpr> annotations, final boolean isInterface, final SimpleName name, final NodeList<TypeParameter> typeParameters, final NodeList<ClassOrInterfaceType> extendedTypes, final NodeList<ClassOrInterfaceType> implementedTypes, final NodeList<ClassOrInterfaceType> permittedTypes, final NodeList<BodyDeclaration<?>> members, final boolean isCompact) {
+        this(null, modifiers, annotations, isInterface, name, typeParameters, extendedTypes, implementedTypes, permittedTypes, members, isCompact);
     }
 
-    public ClassOrInterfaceDeclaration(
-            final NodeList<Modifier> modifiers,
-            final NodeList<AnnotationExpr> annotations,
-            final boolean isInterface,
-            final SimpleName name,
-            final NodeList<TypeParameter> typeParameters,
-            final NodeList<ClassOrInterfaceType> extendedTypes,
-            final NodeList<ClassOrInterfaceType> implementedTypes,
-            final NodeList<ClassOrInterfaceType> permittedTypes,
-            final NodeList<BodyDeclaration<?>> members) {
-        this(
-                null,
-                modifiers,
-                annotations,
-                isInterface,
-                name,
-                typeParameters,
-                extendedTypes,
-                implementedTypes,
-                permittedTypes,
-                members,
-                false);
+    public ClassOrInterfaceDeclaration(final NodeList<Modifier> modifiers, final NodeList<AnnotationExpr> annotations, final boolean isInterface, final SimpleName name, final NodeList<TypeParameter> typeParameters, final NodeList<ClassOrInterfaceType> extendedTypes, final NodeList<ClassOrInterfaceType> implementedTypes, final NodeList<ClassOrInterfaceType> permittedTypes, final NodeList<BodyDeclaration<?>> members) {
+        this(null, modifiers, annotations, isInterface, name, typeParameters, extendedTypes, implementedTypes, permittedTypes, members, false);
     }
 
     /**
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public ClassOrInterfaceDeclaration(
-            TokenRange tokenRange,
-            NodeList<Modifier> modifiers,
-            NodeList<AnnotationExpr> annotations,
-            boolean isInterface,
-            SimpleName name,
-            NodeList<TypeParameter> typeParameters,
-            NodeList<ClassOrInterfaceType> extendedTypes,
-            NodeList<ClassOrInterfaceType> implementedTypes,
-            NodeList<ClassOrInterfaceType> permittedTypes,
-            NodeList<BodyDeclaration<?>> members,
-            boolean isCompact) {
+    public ClassOrInterfaceDeclaration(TokenRange tokenRange, NodeList<Modifier> modifiers, NodeList<AnnotationExpr> annotations, boolean isInterface, SimpleName name, NodeList<TypeParameter> typeParameters, NodeList<ClassOrInterfaceType> extendedTypes, NodeList<ClassOrInterfaceType> implementedTypes, NodeList<ClassOrInterfaceType> permittedTypes, NodeList<BodyDeclaration<?>> members, boolean isCompact) {
         super(tokenRange, modifiers, annotations, name, members);
         setInterface(isInterface);
         setTypeParameters(typeParameters);
@@ -177,17 +97,7 @@ public class ClassOrInterfaceDeclaration extends TypeDeclaration<ClassOrInterfac
         customInitialization();
     }
 
-    public ClassOrInterfaceDeclaration(
-            TokenRange tokenRange,
-            NodeList<Modifier> modifiers,
-            NodeList<AnnotationExpr> annotations,
-            boolean isInterface,
-            SimpleName name,
-            NodeList<TypeParameter> typeParameters,
-            NodeList<ClassOrInterfaceType> extendedTypes,
-            NodeList<ClassOrInterfaceType> implementedTypes,
-            NodeList<ClassOrInterfaceType> permittedTypes,
-            NodeList<BodyDeclaration<?>> members) {
+    public ClassOrInterfaceDeclaration(TokenRange tokenRange, NodeList<Modifier> modifiers, NodeList<AnnotationExpr> annotations, boolean isInterface, SimpleName name, NodeList<TypeParameter> typeParameters, NodeList<ClassOrInterfaceType> extendedTypes, NodeList<ClassOrInterfaceType> implementedTypes, NodeList<ClassOrInterfaceType> permittedTypes, NodeList<BodyDeclaration<?>> members) {
         super(tokenRange, modifiers, annotations, name, members);
         setInterface(isInterface);
         setTypeParameters(typeParameters);
@@ -221,288 +131,144 @@ public class ClassOrInterfaceDeclaration extends TypeDeclaration<ClassOrInterfac
 
     @Override
     public void customInitialization() {
-        // The LPP crashes if the name or modifiers of a class don't have a range, but since the compact class name
-        // is synthetic, this will always be the case for the implicit name and final modifier. There is already
-        // a mechanism to handle this case in the LPP in the form of the `PHANTOM_KEY` data property. If this is
-        // set to true for a given, the LPP does not attempt to find the range for this node.
-        // To handle this for classes, an observer is created for all ClassOrInterfaceDeclarations to monitor
-        // name/modifier changes along with the isCompact field and to set these as phantom or not when appropriate.
-        // Another option would be to override the setName, setCompact etc. methods to include this functionality,
-        // but a mechanism to stop the code generators from overwriting these methods would be necessary.
-        register(
-                new AstObserverAdapter() {
-
-                    @Override
-                    public void propertyChange(
-                            Node observedNode, ObservableProperty property, Object oldValue, Object newValue) {
-                        if (!(observedNode instanceof ClassOrInterfaceDeclaration)) {
-                            throw new IllegalStateException(
-                                    "It should not be possible for a compact class observer to be added to anything other than a ClassOrInterfaceDeclaration");
-                        }
-                        if (property.equals(ObservableProperty.NAME)) {
-                            // If the name of the class changes, mark it as a phantom node if the class is compact
-                            SimpleName newName = (SimpleName) newValue;
-                            newName.setData(PHANTOM_KEY, isCompact);
-                        } else if (property.equals(ObservableProperty.MODIFIERS)) {
-                            // If modifiers change, mark them as phantom nodes if the class is compact
-                            @SuppressWarnings("unchecked")
-                            NodeList<Modifier> newModifiers = (NodeList<Modifier>) newValue;
-                            newModifiers.forEach(modifier -> {
-                                if (modifier.getKeyword().equals(Modifier.Keyword.FINAL)) {
-                                    modifier.setData(PHANTOM_KEY, isCompact);
-                                }
-                            });
-                        } else if (property.equals(ObservableProperty.COMPACT)) {
-                            // If a compact class is made non-compact or vice versa, handle it properly
-                            processIsCompactChange((boolean) newValue);
-                        }
-                    }
-                },
-                ObserverRegistrationMode.JUST_THIS_NODE);
-        processIsCompactChange(isCompact());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<ClassOrInterfaceType> getExtendedTypes() {
-        return extendedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<ClassOrInterfaceType> getImplementedTypes() {
-        return implementedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<ClassOrInterfaceType> getPermittedTypes() {
-        return permittedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<TypeParameter> getTypeParameters() {
-        return typeParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public boolean isInterface() {
-        return isInterface;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceDeclaration setExtendedTypes(final NodeList<ClassOrInterfaceType> extendedTypes) {
-        assertNotNull(extendedTypes);
-        if (extendedTypes == this.extendedTypes) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.EXTENDED_TYPES, this.extendedTypes, extendedTypes);
-        if (this.extendedTypes != null) this.extendedTypes.setParentNode(null);
-        this.extendedTypes = extendedTypes;
-        setAsParentNodeOf(extendedTypes);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceDeclaration setImplementedTypes(final NodeList<ClassOrInterfaceType> implementedTypes) {
-        assertNotNull(implementedTypes);
-        if (implementedTypes == this.implementedTypes) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.IMPLEMENTED_TYPES, this.implementedTypes, implementedTypes);
-        if (this.implementedTypes != null) this.implementedTypes.setParentNode(null);
-        this.implementedTypes = implementedTypes;
-        setAsParentNodeOf(implementedTypes);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceDeclaration setPermittedTypes(final NodeList<ClassOrInterfaceType> permittedTypes) {
-        assertNotNull(permittedTypes);
-        if (permittedTypes == this.permittedTypes) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.PERMITTED_TYPES, this.permittedTypes, permittedTypes);
-        if (this.permittedTypes != null) this.permittedTypes.setParentNode(null);
-        this.permittedTypes = permittedTypes;
-        setAsParentNodeOf(permittedTypes);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceDeclaration setInterface(final boolean isInterface) {
-        if (isInterface == this.isInterface) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.INTERFACE, this.isInterface, isInterface);
-        this.isInterface = isInterface;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceDeclaration setTypeParameters(final NodeList<TypeParameter> typeParameters) {
-        assertNotNull(typeParameters);
-        if (typeParameters == this.typeParameters) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.TYPE_PARAMETERS, this.typeParameters, typeParameters);
-        if (this.typeParameters != null) this.typeParameters.setParentNode(null);
-        this.typeParameters = typeParameters;
-        setAsParentNodeOf(typeParameters);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < extendedTypes.size(); i++) {
-            if (extendedTypes.get(i) == node) {
-                extendedTypes.remove(i);
-                return true;
-            }
-        }
-        for (int i = 0; i < implementedTypes.size(); i++) {
-            if (implementedTypes.get(i) == node) {
-                implementedTypes.remove(i);
-                return true;
-            }
-        }
-        for (int i = 0; i < permittedTypes.size(); i++) {
-            if (permittedTypes.get(i) == node) {
-                permittedTypes.remove(i);
-                return true;
-            }
-        }
-        for (int i = 0; i < typeParameters.size(); i++) {
-            if (typeParameters.get(i) == node) {
-                typeParameters.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return is this class's parent a LocalClassDeclarationStmt ?
-     */
     public boolean isLocalClassDeclaration() {
-        return getParentNode().map(p -> p instanceof LocalClassDeclarationStmt).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getFullyQualifiedName() {
-        if (isLocalClassDeclaration()) {
-            return Optional.empty();
-        }
-        return super.getFullyQualifiedName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return is this an inner class?
-     * NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
-     */
     public boolean isInnerClass() {
-        return isNestedType() && !isInterface && !isStatic();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ClassOrInterfaceDeclaration clone() {
-        return (ClassOrInterfaceDeclaration) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ClassOrInterfaceDeclarationMetaModel getMetaModel() {
-        return JavaParserMetaModel.classOrInterfaceDeclarationMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < extendedTypes.size(); i++) {
-            if (extendedTypes.get(i) == node) {
-                extendedTypes.set(i, (ClassOrInterfaceType) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < implementedTypes.size(); i++) {
-            if (implementedTypes.get(i) == node) {
-                implementedTypes.set(i, (ClassOrInterfaceType) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < permittedTypes.size(); i++) {
-            if (permittedTypes.get(i) == node) {
-                permittedTypes.set(i, (ClassOrInterfaceType) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < typeParameters.size(); i++) {
-            if (typeParameters.get(i) == node) {
-                typeParameters.set(i, (TypeParameter) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isClassOrInterfaceDeclaration() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ClassOrInterfaceDeclaration asClassOrInterfaceDeclaration() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifClassOrInterfaceDeclaration(Consumer<ClassOrInterfaceDeclaration> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceTypeDeclaration resolve() {
-        return getSymbolResolver().resolveDeclaration(this, ResolvedReferenceTypeDeclaration.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ClassOrInterfaceDeclaration> toClassOrInterfaceDeclaration() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public boolean isCompact() {
-        return isCompact;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ClassOrInterfaceDeclaration setCompact(final boolean isCompact) {
-        if (isCompact == this.isCompact) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.COMPACT, this.isCompact, isCompact);
-        this.isCompact = isCompact;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

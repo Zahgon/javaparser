@@ -30,6 +30,7 @@ import java.util.Optional;
  * @author Federico Tomassetti
  */
 public enum ResolvedPrimitiveType implements ResolvedType {
+
     BYTE("byte", Byte.class, Collections.emptyList()),
     SHORT("short", Short.class, Collections.singletonList(BYTE)),
     CHAR("char", Character.class, Collections.emptyList()),
@@ -55,124 +56,86 @@ public enum ResolvedPrimitiveType implements ResolvedType {
     }
 
     public static ResolvedType byName(String name) {
-        name = name.toLowerCase();
-        for (ResolvedPrimitiveType ptu : values()) {
-            if (ptu.describe().equals(name)) {
-                return ptu;
-            }
-        }
-        throw new IllegalArgumentException("Name " + name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns true if the specified type is a boxed type of a primitive type.
      */
     public static boolean isBoxType(ResolvedType type) {
-        if (!type.isReferenceType()) {
-            return false;
-        }
-        String qName = type.asReferenceType().getQualifiedName();
-        for (ResolvedPrimitiveType ptu : values()) {
-            if (ptu.getBoxTypeQName().equals(qName)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns the primitive type corresponding to the specified boxed type canonical name.
      */
     public static Optional<ResolvedType> byBoxTypeQName(String qName) {
-        for (ResolvedPrimitiveType ptu : values()) {
-            if (ptu.getBoxTypeQName().equals(qName)) {
-                return Optional.of(ptu);
-            }
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns an array containing all numeric types
      */
     public static ResolvedPrimitiveType[] getNumericPrimitiveTypes() {
-        return new ResolvedPrimitiveType[] {BYTE, SHORT, INT, LONG, FLOAT, DOUBLE, CHAR};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "PrimitiveTypeUsage{" + "name='" + name + '\'' + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedPrimitiveType asPrimitive() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isArray() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPrimitive() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReferenceType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypeVariable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        if (other.isPrimitive()) {
-            return this == other || promotionTypes.contains(other);
-        }
-        if (other.isReferenceType()) {
-            if (other.asReferenceType().getQualifiedName().equals(getBoxTypeQName())) {
-                return true;
-            }
-            for (ResolvedPrimitiveType promotion : promotionTypes) {
-                if (other.asReferenceType().getQualifiedName().equals(promotion.getBoxTypeQName())) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        return other.isConstraint()
-                && this.isAssignableBy(other.asConstraintType().getBound());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBoxTypeQName() {
-        return boxTypeClass.getCanonicalName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns the boxed class of the primitive type.
      */
     public Class getBoxTypeClass() {
-        return boxTypeClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNumeric() {
-        return Arrays.asList(getNumericPrimitiveTypes()).contains(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is this a boolean type?
-     */
     public boolean isBoolean() {
-        return this == BOOLEAN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -180,68 +143,25 @@ public enum ResolvedPrimitiveType implements ResolvedType {
      * If any operand is of a reference type, it is subjected to unboxing conversion (§5.1.8).
      */
     public ResolvedPrimitiveType bnp(ResolvedPrimitiveType other) {
-        if (this == ResolvedPrimitiveType.DOUBLE || other == ResolvedPrimitiveType.DOUBLE) {
-            return ResolvedPrimitiveType.DOUBLE;
-            // Otherwise, if either operand is of type float, the other is converted to float.
-        }
-        if (this == ResolvedPrimitiveType.FLOAT || other == ResolvedPrimitiveType.FLOAT) {
-            return ResolvedPrimitiveType.FLOAT;
-            // Otherwise, if either operand is of type long, the other is converted to long.
-        }
-        if (this == ResolvedPrimitiveType.LONG || other == ResolvedPrimitiveType.LONG) {
-            return ResolvedPrimitiveType.LONG;
-        }
-        // Otherwise, both operands are converted to type int.
-        return ResolvedPrimitiveType.INT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Unary primitive promotion (see https://docs.oracle.com/javase/specs/jls/se9/html/jls-5.html#jls-5.6.1)
      */
     public static ResolvedType unp(ResolvedType type) {
-        boolean isUnboxable = type.isReferenceType() && type.asReferenceType().isUnboxable();
-        // If the operand is of compile-time type Byte, Short, Character, or Integer, it is subjected to unboxing
-        // conversion (§5.1.8).
-        // The result is then promoted to a value of type int by a widening primitive conversion (§5.1.2) or an identity
-        // conversion (§5.1.1).
-        if (isUnboxable
-                && type.asReferenceType().toUnboxedType().get().in(new ResolvedPrimitiveType[] {
-                    ResolvedPrimitiveType.BYTE,
-                    ResolvedPrimitiveType.SHORT,
-                    ResolvedPrimitiveType.CHAR,
-                    ResolvedPrimitiveType.INT
-                })) {
-            return ResolvedPrimitiveType.INT;
-        }
-        // Otherwise, if the operand is of compile-time type Long, Float, or Double, it is subjected to unboxing
-        // conversion (§5.1.8).
-        if (isUnboxable
-                && type.asReferenceType().toUnboxedType().get().in(new ResolvedPrimitiveType[] {
-                    ResolvedPrimitiveType.LONG, ResolvedPrimitiveType.FLOAT, ResolvedPrimitiveType.DOUBLE
-                })) {
-            return type.asReferenceType().toUnboxedType().get();
-        }
-        // Otherwise, if the operand is of compile-time type byte, short, or char, it is promoted to a value of type int
-        // by a widening primitive conversion (§5.1.2).
-        if (type.isPrimitive()
-                && type.asPrimitive().in(new ResolvedPrimitiveType[] {
-                    ResolvedPrimitiveType.BYTE, ResolvedPrimitiveType.CHAR, ResolvedPrimitiveType.SHORT
-                })) {
-            return ResolvedPrimitiveType.INT;
-        }
-        // Otherwise, a unary numeric operand remains as is and is not converted.
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Verify if the ResolvedPrimitiveType is in the list of ResolvedPrimitiveType
      */
     public boolean in(ResolvedPrimitiveType... types) {
-        return Arrays.stream(types).anyMatch(type -> this == type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDescriptor() {
-        return TypeUtils.getPrimitiveTypeDescriptor(boxTypeClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

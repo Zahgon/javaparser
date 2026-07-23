@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.StaticJavaParser.parseExpression;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.Expression;
 
@@ -35,6 +34,6 @@ public interface NodeWithExpression<N extends Node> {
     N setExpression(Expression expression);
 
     default N setExpression(String expression) {
-        return setExpression(parseExpression(expression));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

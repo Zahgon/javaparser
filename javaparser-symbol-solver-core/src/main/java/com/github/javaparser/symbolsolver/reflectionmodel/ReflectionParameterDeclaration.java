@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -30,22 +29,25 @@ import java.util.Objects;
  * @author Federico Tomassetti
  */
 public class ReflectionParameterDeclaration implements ResolvedParameterDeclaration {
+
     private Class<?> type;
+
     private java.lang.reflect.Type genericType;
+
     private TypeSolver typeSolver;
+
     private boolean variadic;
+
     private String name;
 
     /**
-     *
      * @param type
      * @param genericType
      * @param typeSolver
      * @param variadic
      * @param name can potentially be null
      */
-    public ReflectionParameterDeclaration(
-            Class<?> type, java.lang.reflect.Type genericType, TypeSolver typeSolver, boolean variadic, String name) {
+    public ReflectionParameterDeclaration(Class<?> type, java.lang.reflect.Type genericType, TypeSolver typeSolver, boolean variadic, String name) {
         this.type = type;
         this.genericType = genericType;
         this.typeSolver = typeSolver;
@@ -53,64 +55,53 @@ public class ReflectionParameterDeclaration implements ResolvedParameterDeclarat
         this.name = name;
     }
 
-    /**
-     *
-     * @return the name, which can be potentially null
-     */
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasName() {
-        return name != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "{" + "type=" + type + ", name=" + name + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isVariadic() {
-        return variadic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getType() {
-        return ReflectionFactory.typeUsageFor(genericType, typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        ReflectionParameterDeclaration that = (ReflectionParameterDeclaration) o;
-        return variadic == that.variadic
-                && Objects.equals(type, that.type)
-                && Objects.equals(genericType, that.genericType)
-                && Objects.equals(typeSolver, that.typeSolver)
-                && Objects.equals(name, that.name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, genericType, typeSolver, variadic, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

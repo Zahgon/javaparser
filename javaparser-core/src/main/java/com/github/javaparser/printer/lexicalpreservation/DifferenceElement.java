@@ -25,15 +25,15 @@ import com.github.javaparser.printer.concretesyntaxmodel.CsmElement;
 public interface DifferenceElement {
 
     static DifferenceElement added(CsmElement element) {
-        return new Added(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static DifferenceElement removed(CsmElement element) {
-        return new Removed(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static DifferenceElement kept(CsmElement element) {
-        return new Kept(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +48,7 @@ public interface DifferenceElement {
     boolean isKept();
 
     default boolean isChild() {
-        return getElement() instanceof LexicalDifferenceCalculator.CsmChild;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -57,6 +57,6 @@ public interface DifferenceElement {
      * separator. By default this method returns the instance itself.
      */
     default DifferenceElement replaceEolTokens(CsmElement lineSeparator) {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -46,47 +46,46 @@ public class LambdaArgumentTypePlaceholder implements ResolvedType {
         this.bodyBlockHasExplicitNonVoidReturn = Optional.empty();
     }
 
-    public LambdaArgumentTypePlaceholder(
-            int pos, int parameterCount, Optional<Boolean> bodyBlockHasExplicitNonVoidReturn) {
+    public LambdaArgumentTypePlaceholder(int pos, int parameterCount, Optional<Boolean> bodyBlockHasExplicitNonVoidReturn) {
         this.pos = pos;
         this.parameterCount = Optional.of(parameterCount);
         this.bodyBlockHasExplicitNonVoidReturn = bodyBlockHasExplicitNonVoidReturn;
     }
 
     public Optional<Integer> getParameterCount() {
-        return parameterCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Boolean> bodyBlockHasExplicitNonVoidReturn() {
-        return bodyBlockHasExplicitNonVoidReturn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isArray() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReferenceType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypeVariable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethod(SymbolReference<? extends ResolvedMethodLikeDeclaration> method) {
-        this.method = method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

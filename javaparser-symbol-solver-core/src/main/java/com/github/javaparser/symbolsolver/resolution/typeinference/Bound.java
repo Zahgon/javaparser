@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import com.github.javaparser.symbolsolver.resolution.typeinference.bounds.FalseBound;
@@ -35,15 +34,13 @@ public abstract class Bound {
     ///
     /// Creation of bounds
     ///
-
     static Bound falseBound() {
-        return FalseBound.getInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ///
     /// Satisfiability
     ///
-
     /**
      * A bound is satisfied by an inference variable substitution if, after applying the substitution,
      * the assertion is true.
@@ -53,73 +50,40 @@ public abstract class Bound {
     ///
     /// Classification of bounds
     ///
-
-    /**
-     * Given a bound of the form α = T or T = α, we say T is an instantiation of α.
-     *
-     * Return empty if it is not an instantiation. Otherwise it returns the variable of which this is an
-     * instantiation.
-     */
     public Optional<Instantiation> isAnInstantiation() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isAnInstantiationFor(InferenceVariable v) {
-        return isAnInstantiation().isPresent()
-                && isAnInstantiation().get().getInferenceVariable().equals(v);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Given a bound of the form α &lt;: T, we say T is a proper upper bound of α.
-     *
-     * Return empty if it is not a proper upper bound. Otherwise it returns the variable of which this is an
-     * proper upper bound.
-     */
     public Optional<ProperUpperBound> isProperUpperBound() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Given a bound of the form T &lt;: α, we say T is a proper lower bound of α.
-     *
-     * Return empty if it is not a proper lower bound. Otherwise it returns the variable of which this is an
-     * proper lower bound.
-     */
     public Optional<ProperLowerBound> isProperLowerBound() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Optional<ProperLowerBound> isProperLowerBoundFor(InferenceVariable inferenceVariable) {
-        Optional<ProperLowerBound> partial = isProperLowerBound();
-        if (partial.isPresent() && partial.get().getInferenceVariable().equals(inferenceVariable)) {
-            return partial;
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Optional<ProperUpperBound> isProperUpperBoundFor(InferenceVariable inferenceVariable) {
-        Optional<ProperUpperBound> partial = isProperUpperBound();
-        if (partial.isPresent() && partial.get().getInferenceVariable().equals(inferenceVariable)) {
-            return partial;
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Other bounds relate two inference variables, or an inference variable to a type that contains inference
-     * variables. Such bounds, of the form S = T or S &lt;: T, are called dependencies.
-     */
     public boolean isADependency() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isThrowsBoundOn(InferenceVariable inferenceVariable) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ///
     /// Other methods
     ///
-
     public abstract Set<InferenceVariable> usedInferenceVariables();
 }

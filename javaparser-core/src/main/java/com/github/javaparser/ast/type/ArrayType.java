@@ -22,7 +22,6 @@ package com.github.javaparser.ast.type;
 
 import static com.github.javaparser.ast.NodeList.nodeList;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -53,7 +52,7 @@ public class ArrayType extends ReferenceType implements NodeWithAnnotations<Arra
 
     @Override
     public ResolvedArrayType resolve() {
-        return getSymbolResolver().toResolvedType(this, ResolvedArrayType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,94 +97,44 @@ public class ArrayType extends ReferenceType implements NodeWithAnnotations<Arra
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Type getComponentType() {
-        return componentType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ArrayType setComponentType(final Type componentType) {
-        assertNotNull(componentType);
-        if (componentType == this.componentType) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.COMPONENT_TYPE, this.componentType, componentType);
-        if (this.componentType != null) this.componentType.setParentNode(null);
-        this.componentType = componentType;
-        setAsParentNodeOf(componentType);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Takes lists of arrayBracketPairs, assumes the lists are ordered outer to inner and the pairs are ordered left to
-     * right. The type gets wrapped in ArrayTypes so that the outermost ArrayType corresponds to the leftmost
-     * ArrayBracketPair in the first list.
-     */
     @SafeVarargs
     public static Type wrapInArrayTypes(Type type, List<ArrayBracketPair>... arrayBracketPairLists) {
-        TokenRange outerMostTokenRange = null;
-        for (int i = arrayBracketPairLists.length - 1; i >= 0; i--) {
-            final List<ArrayBracketPair> arrayBracketPairList = arrayBracketPairLists[i];
-            if (arrayBracketPairList != null) {
-                for (int j = arrayBracketPairList.size() - 1; j >= 0; j--) {
-                    ArrayBracketPair pair = arrayBracketPairList.get(j);
-                    if (type.getTokenRange().isPresent() && pair.getTokenRange().isPresent()) {
-                        TokenRange currentTokenRange = new TokenRange(
-                                type.getTokenRange().get().getBegin(),
-                                pair.getTokenRange().get().getEnd());
-                        // The end range must be equals to the last array bracket pair in the list
-                        // in the example below:
-                        // Long[][]
-                        //        ^
-                        //        |
-                        // this is the outermost range for the ArrayType
-                        outerMostTokenRange = getOuterMostTokenRange(currentTokenRange, outerMostTokenRange);
-                    }
-                    type = new ArrayType(outerMostTokenRange, type, pair.getOrigin(), pair.getAnnotations());
-                }
-            }
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns a {@code TokenRange} with the outermost ending token
      */
     private static TokenRange getOuterMostTokenRange(TokenRange tokenRange1, TokenRange tokenRange2) {
-        if (tokenRange2 == null) return tokenRange1;
-        if (tokenRange1
-                .getEnd()
-                .getRange()
-                .get()
-                .isAfter(tokenRange2.getEnd().getRange().get())) {
+        if (tokenRange2 == null)
+            return tokenRange1;
+        if (tokenRange1.getEnd().getRange().get().isAfter(tokenRange2.getEnd().getRange().get())) {
             return tokenRange1;
         }
         return new TokenRange(tokenRange1.getBegin(), tokenRange2.getEnd());
     }
 
-    /**
-     * Takes a type that may be an ArrayType. Unwraps ArrayTypes until the element type is found.
-     *
-     * @return a pair of the element type, and the unwrapped ArrayTypes, if any.
-     */
     public static Pair<Type, List<ArrayBracketPair>> unwrapArrayTypes(Type type) {
-        final List<ArrayBracketPair> arrayBracketPairs = new ArrayList<>(0);
-        while (type instanceof ArrayType) {
-            ArrayType arrayType = (ArrayType) type;
-            arrayBracketPairs.add(new ArrayBracketPair(
-                    type.getTokenRange().orElse(null), arrayType.getOrigin(), arrayType.getAnnotations()));
-            type = arrayType.getComponentType();
-        }
-        return new Pair<>(type, arrayBracketPairs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,136 +156,109 @@ public class ArrayType extends ReferenceType implements NodeWithAnnotations<Arra
         }
 
         public NodeList<AnnotationExpr> getAnnotations() {
-            return annotations;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ArrayBracketPair setAnnotations(NodeList<AnnotationExpr> annotations) {
-            this.annotations = assertNotNull(annotations);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ArrayBracketPair setTokenRange(TokenRange range) {
-            this.tokenRange = range;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<TokenRange> getTokenRange() {
-            return Optional.ofNullable(tokenRange);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Origin getOrigin() {
-            return origin;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ArrayBracketPair setOrigin(Origin origin) {
-            this.origin = assertNotNull(origin);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public ArrayType setAnnotations(NodeList<AnnotationExpr> annotations) {
-        return (ArrayType) super.setAnnotations(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Origin getOrigin() {
-        return origin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ArrayType setOrigin(final Origin origin) {
-        assertNotNull(origin);
-        if (origin == this.origin) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.ORIGIN, this.origin, origin);
-        this.origin = origin;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        return componentType.asString() + "[]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDescriptor() {
-        StringBuffer sb = new StringBuffer();
-        sb.append("[");
-        sb.append(componentType.toDescriptor());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ArrayType clone() {
-        return (ArrayType) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ArrayTypeMetaModel getMetaModel() {
-        return JavaParserMetaModel.arrayTypeMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == componentType) {
-            setComponentType((Type) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isArrayType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ArrayType asArrayType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifArrayType(Consumer<ArrayType> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ArrayType> toArrayType() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds the element type, meaning: the type without ArrayTypes around it.
-     * <p>
-     * In "{@code int[] a[];}", the element type is int.
-     */
     @Override
     public Type getElementType() {
-        return this.getComponentType().getElementType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the array level that is 0 for non array type.
-     */
     @Override
     public int getArrayLevel() {
-        return 1 + this.getComponentType().getArrayLevel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType convertToUsage(Context context) {
-        return new ResolvedArrayType(getComponentType().convertToUsage(context));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

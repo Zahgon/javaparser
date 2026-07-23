@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.utils.Utils.assertNonEmpty;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.NameExpr;
 import com.github.javaparser.ast.expr.SimpleName;
@@ -39,15 +38,14 @@ public interface NodeWithSimpleName<N extends Node> {
 
     @SuppressWarnings("unchecked")
     default N setName(String name) {
-        assertNonEmpty(name);
-        return setName(new SimpleName(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String getNameAsString() {
-        return getName().getIdentifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default NameExpr getNameAsExpression() {
-        return new NameExpr(getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -33,18 +33,16 @@ public class CsmChar implements CsmElement {
     }
 
     public ObservableProperty getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        printer.print("'");
-        printer.print(property.getValueAsStringAttribute(node));
-        printer.print("'");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s(property:%s)", this.getClass().getSimpleName(), getProperty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

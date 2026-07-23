@@ -65,10 +65,7 @@ public class WildcardType extends Type implements NodeWithAnnotations<WildcardTy
     }
 
     @AllFieldsConstructor
-    public WildcardType(
-            final ReferenceType extendedType,
-            final ReferenceType superType,
-            final NodeList<AnnotationExpr> annotations) {
+    public WildcardType(final ReferenceType extendedType, final ReferenceType superType, final NodeList<AnnotationExpr> annotations) {
         this(null, extendedType, superType, annotations);
     }
 
@@ -76,11 +73,7 @@ public class WildcardType extends Type implements NodeWithAnnotations<WildcardTy
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public WildcardType(
-            TokenRange tokenRange,
-            ReferenceType extendedType,
-            ReferenceType superType,
-            NodeList<AnnotationExpr> annotations) {
+    public WildcardType(TokenRange tokenRange, ReferenceType extendedType, ReferenceType superType, NodeList<AnnotationExpr> annotations) {
         super(tokenRange, annotations);
         setExtendedType(extendedType);
         setSuperType(superType);
@@ -90,136 +83,77 @@ public class WildcardType extends Type implements NodeWithAnnotations<WildcardTy
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<ReferenceType> getExtendedType() {
-        return Optional.ofNullable(extendedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<ReferenceType> getSuperType() {
-        return Optional.ofNullable(superType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the extended type
-     *
-     * @param extendedType the extends, can be null
-     * @return this, the WildcardType
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public WildcardType setExtendedType(final ReferenceType extendedType) {
-        if (extendedType == this.extendedType) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.EXTENDED_TYPE, this.extendedType, extendedType);
-        if (this.extendedType != null) this.extendedType.setParentNode(null);
-        this.extendedType = extendedType;
-        setAsParentNodeOf(extendedType);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the supertype
-     *
-     * @param superType the super, can be null
-     * @return this, the WildcardType
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public WildcardType setSuperType(final ReferenceType superType) {
-        if (superType == this.superType) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.SUPER_TYPE, this.superType, superType);
-        if (this.superType != null) this.superType.setParentNode(null);
-        this.superType = superType;
-        setAsParentNodeOf(superType);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WildcardType setAnnotations(NodeList<AnnotationExpr> annotations) {
-        return (WildcardType) super.setAnnotations(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (extendedType != null) {
-            if (node == extendedType) {
-                removeExtendedType();
-                return true;
-            }
-        }
-        if (superType != null) {
-            if (node == superType) {
-                removeSuperType();
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        StringBuilder str = new StringBuilder("?");
-        getExtendedType().ifPresent(t -> str.append(" extends ").append(t.asString()));
-        getSuperType().ifPresent(t -> str.append(" super ").append(t.asString()));
-        return str.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public WildcardType removeExtendedType() {
-        return setExtendedType((ReferenceType) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public WildcardType removeSuperType() {
-        return setSuperType((ReferenceType) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public WildcardType clone() {
-        return (WildcardType) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public WildcardTypeMetaModel getMetaModel() {
-        return JavaParserMetaModel.wildcardTypeMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (extendedType != null) {
-            if (node == extendedType) {
-                setExtendedType((ReferenceType) replacementNode);
-                return true;
-            }
-        }
-        if (superType != null) {
-            if (node == superType) {
-                setSuperType((ReferenceType) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,53 +170,34 @@ public class WildcardType extends Type implements NodeWithAnnotations<WildcardTy
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isWildcardType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public WildcardType asWildcardType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifWildcardType(Consumer<WildcardType> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedWildcard resolve() {
-        return getSymbolResolver().toResolvedType(this, ResolvedWildcard.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<WildcardType> toWildcardType() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert a {@link WildcardType} into a {@link ResolvedType}.
-     *
-     * @param wildcardType  The wildcard type to be converted.
-     * @param context       The current context.
-     *
-     * @return The type resolved.
-     */
     @Override
     public ResolvedType convertToUsage(Context context) {
-        if (getExtendedType().isPresent() && !getSuperType().isPresent()) {
-            // removed (ReferenceTypeImpl)
-            return ResolvedWildcard.extendsBound(getExtendedType().get().convertToUsage(context));
-        }
-        if (!getExtendedType().isPresent() && getSuperType().isPresent()) {
-            // removed (ReferenceTypeImpl)
-            return ResolvedWildcard.superBound(getSuperType().get().convertToUsage(context));
-        }
-        if (!getExtendedType().isPresent() && !getSuperType().isPresent()) {
-            return ResolvedWildcard.UNBOUNDED;
-        }
-        throw new UnsupportedOperationException(toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

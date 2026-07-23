@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import java.util.Arrays;
@@ -33,35 +32,29 @@ import java.util.List;
 public abstract class ConstraintFormula {
 
     public static class ReductionResult {
+
         private BoundSet boundSet;
+
         private List<ConstraintFormula> constraintFormulas;
 
         public BoundSet getBoundSet() {
-            return boundSet;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<ConstraintFormula> getConstraintFormulas() {
-            return constraintFormulas;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ReductionResult empty() {
-            return new ReductionResult();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ReductionResult withConstraint(ConstraintFormula constraintFormula) {
-            ReductionResult newInstance = new ReductionResult();
-            newInstance.boundSet = this.boundSet;
-            newInstance.constraintFormulas = new LinkedList<>();
-            newInstance.constraintFormulas.addAll(this.constraintFormulas);
-            newInstance.constraintFormulas.add(constraintFormula);
-            return newInstance;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ReductionResult withBound(Bound bound) {
-            ReductionResult newInstance = new ReductionResult();
-            newInstance.boundSet = this.boundSet.withBound(bound);
-            newInstance.constraintFormulas = this.constraintFormulas;
-            return newInstance;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private ReductionResult() {
@@ -70,66 +63,50 @@ public abstract class ConstraintFormula {
         }
 
         public static ReductionResult trueResult() {
-            return empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ReductionResult falseResult() {
-            return empty().withBound(Bound.falseBound());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-
-            ReductionResult that = (ReductionResult) o;
-
-            if (!boundSet.equals(that.boundSet)) return false;
-            return constraintFormulas.equals(that.constraintFormulas);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            int result = boundSet.hashCode();
-            result = 31 * result + constraintFormulas.hashCode();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "ReductionResult{" + "boundSet=" + boundSet + ", constraintFormulas=" + constraintFormulas + '}';
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ConstraintFormula getConstraint(int index) {
-            if (constraintFormulas.size() <= index) {
-                throw new IllegalArgumentException("Constraint with index " + index + " is not available as there are "
-                        + constraintFormulas.size() + " constraints");
-            }
-            return constraintFormulas.get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ReductionResult oneConstraint(ConstraintFormula constraintFormula) {
-            return empty().withConstraint(constraintFormula);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ReductionResult withConstraints(ConstraintFormula... constraints) {
-            return withConstraints(Arrays.asList(constraints));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ReductionResult oneBound(Bound bound) {
-            return empty().withBound(bound);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ReductionResult withConstraints(List<ConstraintFormula> constraints) {
-            ReductionResult reductionResult = new ReductionResult();
-            reductionResult.constraintFormulas.addAll(constraints);
-            return reductionResult;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static ReductionResult bounds(BoundSet bounds) {
-            ReductionResult reductionResult = new ReductionResult();
-            reductionResult.boundSet = bounds;
-            return reductionResult;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 

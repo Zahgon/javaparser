@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javassistmodel;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -30,9 +29,13 @@ import javassist.CtClass;
  * @author Federico Tomassetti
  */
 public class JavassistParameterDeclaration implements ResolvedParameterDeclaration {
+
     private ResolvedType type;
+
     private TypeSolver typeSolver;
+
     private boolean variadic;
+
     private String name;
 
     public JavassistParameterDeclaration(CtClass type, TypeSolver typeSolver, boolean variadic, String name) {
@@ -48,44 +51,41 @@ public class JavassistParameterDeclaration implements ResolvedParameterDeclarati
 
     @Override
     public String toString() {
-        return "JavassistParameterDeclaration{" + "type="
-                + type + ", typeSolver="
-                + typeSolver + ", variadic="
-                + variadic + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasName() {
-        return name != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isVariadic() {
-        return variadic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

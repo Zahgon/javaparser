@@ -35,92 +35,64 @@ public class Removed implements DifferenceElement {
 
     @Override
     public String toString() {
-        return "Removed{" + element + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Removed removed = (Removed) o;
-        return element.equals(removed.element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return element.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CsmElement getElement() {
-        return element;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Node getChild() {
-        if (isChild()) {
-            LexicalDifferenceCalculator.CsmChild csmChild = (LexicalDifferenceCalculator.CsmChild) element;
-            return csmChild.getChild();
-        }
-        throw new IllegalStateException(
-                "Removed is not a " + LexicalDifferenceCalculator.CsmChild.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTokenType() {
-        if (isToken()) {
-            CsmToken csmToken = (CsmToken) element;
-            return csmToken.getTokenType();
-        }
-        throw new IllegalStateException("Removed is not a " + CsmToken.class.getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAdded() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRemoved() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isKept() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isToken() {
-        return element instanceof CsmToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPrimitiveType() {
-        if (isChild()) {
-            LexicalDifferenceCalculator.CsmChild csmChild = (LexicalDifferenceCalculator.CsmChild) element;
-            return csmChild.getChild() instanceof PrimitiveType;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWhiteSpace() {
-        if (isToken()) {
-            CsmToken csmToken = (CsmToken) element;
-            return csmToken.isWhiteSpace();
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWhiteSpaceNotEol() {
-        if (isToken()) {
-            CsmToken csmToken = (CsmToken) element;
-            return csmToken.isWhiteSpaceNotEol();
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNewLine() {
-        if (isToken()) {
-            CsmToken csmToken = (CsmToken) element;
-            return csmToken.isNewLine();
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

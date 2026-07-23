@@ -28,78 +28,40 @@ import com.github.javaparser.ast.NodeList;
  */
 public abstract class PropagatingAstObserver implements AstObserver {
 
-    /**
-     * Wrap a given observer to make it self-propagating. If the given observer is an instance of PropagatingAstObserver
-     * the observer is returned without changes.
-     */
     public static PropagatingAstObserver transformInPropagatingObserver(final AstObserver observer) {
-        if (observer instanceof PropagatingAstObserver) {
-            return (PropagatingAstObserver) observer;
-        }
-        return new PropagatingAstObserver() {
-
-            @Override
-            public void concretePropertyChange(
-                    Node observedNode, ObservableProperty property, Object oldValue, Object newValue) {
-                observer.propertyChange(observedNode, property, oldValue, newValue);
-            }
-
-            @Override
-            public void concreteListChange(
-                    NodeList<?> observedNode, ListChangeType type, int index, Node nodeAddedOrRemoved) {
-                observer.listChange(observedNode, type, index, nodeAddedOrRemoved);
-            }
-
-            @Override
-            public void parentChange(Node observedNode, Node previousParent, Node newParent) {
-                observer.parentChange(observedNode, previousParent, newParent);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void propertyChange(Node observedNode, ObservableProperty property, Object oldValue, Object newValue) {
-        considerRemoving(oldValue);
-        considerAdding(newValue);
-        concretePropertyChange(observedNode, property, oldValue, newValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void listChange(NodeList<?> observedNode, ListChangeType type, int index, Node nodeAddedOrRemoved) {
-        if (type == ListChangeType.REMOVAL) {
-            considerRemoving(nodeAddedOrRemoved);
-        } else if (type == ListChangeType.ADDITION) {
-            considerAdding(nodeAddedOrRemoved);
-        }
-        concreteListChange(observedNode, type, index, nodeAddedOrRemoved);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void listReplacement(NodeList<?> observedNode, int index, Node oldNode, Node newNode) {
-        if (oldNode == newNode) {
-            return;
-        }
-        considerRemoving(oldNode);
-        considerAdding(newNode);
-        concreteListReplacement(observedNode, index, oldNode, newNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void concretePropertyChange(
-            Node observedNode, ObservableProperty property, Object oldValue, Object newValue) {
-        // do nothing
+    public void concretePropertyChange(Node observedNode, ObservableProperty property, Object oldValue, Object newValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void concreteListChange(NodeList<?> observedNode, ListChangeType type, int index, Node nodeAddedOrRemoved) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void concreteListReplacement(NodeList<?> observedNode, int index, Node oldValue, Node newValue) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void parentChange(Node observedNode, Node previousParent, Node newParent) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void considerRemoving(Object element) {

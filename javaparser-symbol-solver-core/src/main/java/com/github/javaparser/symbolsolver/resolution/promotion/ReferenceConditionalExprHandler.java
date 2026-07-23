@@ -17,7 +17,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.promotion;
 
 import com.github.javaparser.resolution.promotion.ConditionalExprHandler;
@@ -27,7 +26,9 @@ import java.util.Arrays;
 import java.util.HashSet;
 
 public class ReferenceConditionalExprHandler implements ConditionalExprHandler {
+
     ResolvedType thenExpr;
+
     ResolvedType elseExpr;
 
     public ReferenceConditionalExprHandler(ResolvedType thenExpr, ResolvedType elseExpr) {
@@ -37,14 +38,6 @@ public class ReferenceConditionalExprHandler implements ConditionalExprHandler {
 
     @Override
     public ResolvedType resolveType() {
-        // If one of the second and third operands is of the null type and the type of the other is a reference type,
-        // then the type of the conditional expression is that reference type.
-        if (thenExpr.isNull()) {
-            return elseExpr;
-        }
-        if (elseExpr.isNull()) {
-            return thenExpr;
-        }
-        return TypeHelper.leastUpperBound(new HashSet<>(Arrays.asList(thenExpr, elseExpr)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

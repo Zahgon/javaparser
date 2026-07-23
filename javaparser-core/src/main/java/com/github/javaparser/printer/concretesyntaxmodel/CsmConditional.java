@@ -38,73 +38,68 @@ public class CsmConditional implements CsmElement {
     private final CsmElement elseElement;
 
     public Condition getCondition() {
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableProperty getProperty() {
-        if (properties.size() > 1) {
-            throw new IllegalStateException();
-        }
-        return properties.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ObservableProperty> getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmElement getThenElement() {
-        return thenElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmElement getElseElement() {
-        return elseElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Condition {
+
         IS_EMPTY {
 
             @Override
             boolean evaluate(Node node, ObservableProperty property) {
-                NodeList<? extends Node> value = property.getValueAsMultipleReference(node);
-                return value == null || value.isEmpty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        IS_NOT_EMPTY {
+        }
+        , IS_NOT_EMPTY {
 
             @Override
             boolean evaluate(Node node, ObservableProperty property) {
-                NodeList<? extends Node> value = property.getValueAsMultipleReference(node);
-                return value != null && !value.isEmpty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        IS_PRESENT {
+        }
+        , IS_PRESENT {
 
             @Override
             boolean evaluate(Node node, ObservableProperty property) {
-                return !property.isNullOrNotPresent(node);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        FLAG {
+        }
+        , FLAG {
 
             @Override
             boolean evaluate(Node node, ObservableProperty property) {
-                return property.getValueAsBooleanAttribute(node);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         abstract boolean evaluate(Node node, ObservableProperty property);
     }
 
-    public CsmConditional(
-            ObservableProperty property, Condition condition, CsmElement thenElement, CsmElement elseElement) {
+    public CsmConditional(ObservableProperty property, Condition condition, CsmElement thenElement, CsmElement elseElement) {
         this.properties = Arrays.asList(property);
         this.condition = condition;
         this.thenElement = thenElement;
         this.elseElement = elseElement;
     }
 
-    public CsmConditional(
-            List<ObservableProperty> properties, Condition condition, CsmElement thenElement, CsmElement elseElement) {
+    public CsmConditional(List<ObservableProperty> properties, Condition condition, CsmElement thenElement, CsmElement elseElement) {
         if (properties.size() < 1) {
             throw new IllegalArgumentException();
         }
@@ -120,14 +115,6 @@ public class CsmConditional implements CsmElement {
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        boolean test = false;
-        for (ObservableProperty prop : properties) {
-            test = test || condition.evaluate(node, prop);
-        }
-        if (test) {
-            thenElement.prettyPrint(node, printer);
-        } else {
-            elseElement.prettyPrint(node, printer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javassistmodel;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -34,7 +33,9 @@ import javassist.bytecode.AccessFlag;
 public class JavassistEnumConstantDeclaration implements ResolvedEnumConstantDeclaration {
 
     private CtField ctField;
+
     private TypeSolver typeSolver;
+
     private ResolvedType type;
 
     public JavassistEnumConstantDeclaration(CtField ctField, TypeSolver typeSolver) {
@@ -42,9 +43,7 @@ public class JavassistEnumConstantDeclaration implements ResolvedEnumConstantDec
             throw new IllegalArgumentException();
         }
         if ((ctField.getFieldInfo2().getAccessFlags() & AccessFlag.ENUM) == 0) {
-            throw new IllegalArgumentException(
-                    "Trying to instantiate a JavassistEnumConstantDeclaration with something which is not an enum field: "
-                            + ctField.toString());
+            throw new IllegalArgumentException("Trying to instantiate a JavassistEnumConstantDeclaration with something which is not an enum field: " + ctField.toString());
         }
         this.ctField = ctField;
         this.typeSolver = typeSolver;
@@ -52,19 +51,16 @@ public class JavassistEnumConstantDeclaration implements ResolvedEnumConstantDec
 
     @Override
     public String getName() {
-        return ctField.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getType() {
-        if (type == null) {
-            type = new ReferenceTypeImpl(new JavassistEnumDeclaration(ctField.getDeclaringClass(), typeSolver));
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "{" + "ctField=" + ctField.getName() + ", typeSolver=" + typeSolver + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.comments;
 
 import static com.github.javaparser.StaticJavaParser.parseJavadoc;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -55,40 +54,40 @@ public abstract class JavadocComment extends Comment {
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isJavadocComment() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public JavadocComment asJavadocComment() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<JavadocComment> toJavadocComment() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifJavadocComment(Consumer<JavadocComment> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public JavadocComment clone() {
-        return (JavadocComment) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public JavadocCommentMetaModel getMetaModel() {
-        return JavaParserMetaModel.javadocCommentMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Javadoc parse() {
-        return parseJavadoc(getContent(), this.isMarkdownComment());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

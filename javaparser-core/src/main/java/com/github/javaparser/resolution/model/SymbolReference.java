@@ -33,22 +33,12 @@ import java.util.Optional;
  */
 public class SymbolReference<S extends ResolvedDeclaration> {
 
-    /**
-     * Create a solve reference to the given symbol.
-     */
     public static <S extends ResolvedDeclaration, S2 extends S> SymbolReference<S> solved(S2 symbolDeclaration) {
-        return new SymbolReference<>(symbolDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a reference for an unsolved symbol.
-     *
-     * @return The created unsolved symbol reference.
-     *
-     * @param <S> The symbol reference type.
-     */
     public static <S extends ResolvedDeclaration> SymbolReference<S> unsolved() {
-        return new SymbolReference<>(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,27 +51,8 @@ public class SymbolReference<S extends ResolvedDeclaration> {
         return unsolved();
     }
 
-    /**
-     * Adapt a {@link SymbolReference} into another {@link SymbolReference}.
-     *
-     * @param ref   The reference to be adapted.
-     * @param clazz The final type to be used.
-     *
-     * @return The adapted symbol reference.
-     *
-     * @param <I> The Symbol Reference before adapting.
-     * @param <O> The Symbol Reference after adapting.
-     */
-    public static <I extends ResolvedDeclaration, O extends ResolvedDeclaration> SymbolReference<O> adapt(
-            SymbolReference<I> ref, Class<O> clazz) {
-        Optional<I> declaration = ref.getDeclaration();
-        if (declaration.isPresent()) {
-            I symbol = declaration.get();
-            if (clazz.isInstance(symbol)) {
-                return solved(clazz.cast(symbol));
-            }
-        }
-        return unsolved();
+    public static <I extends ResolvedDeclaration, O extends ResolvedDeclaration> SymbolReference<O> adapt(SymbolReference<I> ref, Class<O> clazz) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final S correspondingDeclaration;
@@ -90,33 +61,20 @@ public class SymbolReference<S extends ResolvedDeclaration> {
         this.correspondingDeclaration = correspondingDeclaration;
     }
 
-    /**
-     * Get the declaration associated with the Symbol.
-     *
-     * @return an {@link Optional} with a present value if the symbol is solved, otherwise an empty {@link Optional}.
-     */
     public Optional<S> getDeclaration() {
-        return Optional.ofNullable(correspondingDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The corresponding declaration. If not solve this throws UnsupportedOperationException.
-     */
     public S getCorrespondingDeclaration() {
-        return getDeclaration()
-                .orElseThrow(() ->
-                        new UnsolvedSymbolException("Corresponding declaration not available for unsolved symbol."));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is the reference solved?
-     */
     public boolean isSolved() {
-        return getDeclaration().isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "SymbolReference{" + correspondingDeclaration + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

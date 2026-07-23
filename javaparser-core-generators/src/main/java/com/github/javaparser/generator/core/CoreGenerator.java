@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.core;
 
 import static com.github.javaparser.ParserConfiguration.LanguageLevel.RAW;
-
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.generator.core.node.*;
@@ -41,32 +39,11 @@ import java.nio.file.Paths;
  * You may want to run_metamodel_generator.sh before that.
  */
 public class CoreGenerator {
-    private static final ParserConfiguration parserConfiguration = new ParserConfiguration().setLanguageLevel(RAW)
-            //                                .setStoreTokens(false)
-            //                                .setAttributeComments(false)
-            //                                .setLexicalPreservationEnabled(true)
-            ;
+
+    private static final ParserConfiguration parserConfiguration = new ParserConfiguration().setLanguageLevel(RAW);
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 1) {
-            throw new RuntimeException("Need 1 parameter: the JavaParser source checkout root directory.");
-        }
-        Log.setAdapter(new Log.StandardOutStandardErrorAdapter());
-        final Path root = Paths.get(args[0], "..", "javaparser-core", "src", "main", "java");
-        final SourceRoot sourceRoot = new SourceRoot(root, parserConfiguration)
-                //                .setPrinter(LexicalPreservingPrinter::print)
-                ;
-        StaticJavaParser.setConfiguration(parserConfiguration);
-
-        final Path generatedJavaCcRoot =
-                Paths.get(args[0], "..", "javaparser-core", "target", "generated-sources", "javacc");
-        final SourceRoot generatedJavaCcSourceRoot = new SourceRoot(generatedJavaCcRoot, parserConfiguration)
-                //                .setPrinter(LexicalPreservingPrinter::print)
-                ;
-
-        new CoreGenerator().run(sourceRoot, generatedJavaCcSourceRoot);
-
-        sourceRoot.saveAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void run(SourceRoot sourceRoot, SourceRoot generatedJavaCcSourceRoot) throws Exception {
@@ -86,7 +63,6 @@ public class CoreGenerator {
         new NoCommentHashCodeVisitorGenerator(sourceRoot).generate();
         new CloneVisitorGenerator(sourceRoot).generate();
         new ModifierVisitorGenerator(sourceRoot).generate();
-
         new PropertyGenerator(sourceRoot).generate();
         new RemoveMethodGenerator(sourceRoot).generate();
         new ReplaceMethodGenerator(sourceRoot).generate();
@@ -97,7 +73,6 @@ public class CoreGenerator {
         new AcceptGenerator(sourceRoot).generate();
         new TokenKindGenerator(sourceRoot, generatedJavaCcSourceRoot).generate();
         new BndGenerator(sourceRoot).generate();
-
         new NotNullGenerator(sourceRoot).generate();
     }
 }

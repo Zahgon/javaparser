@@ -22,7 +22,6 @@ package com.github.javaparser.javadoc;
 
 import static com.github.javaparser.utils.Utils.nextWord;
 import static com.github.javaparser.utils.Utils.screamingToCamelCase;
-
 import com.github.javaparser.javadoc.description.JavadocDescription;
 import java.util.Optional;
 
@@ -43,6 +42,7 @@ public class JavadocBlockTag {
      * an unknown tag.
      */
     public enum Type {
+
         AUTHOR,
         DEPRECATED,
         EXCEPTION,
@@ -64,16 +64,11 @@ public class JavadocBlockTag {
         private String keyword;
 
         boolean hasName() {
-            return this == PARAM || this == EXCEPTION || this == THROWS;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static Type fromName(String tagName) {
-            for (Type t : Type.values()) {
-                if (t.keyword.equals(tagName)) {
-                    return t;
-                }
-            }
-            return UNKNOWN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -101,57 +96,41 @@ public class JavadocBlockTag {
     }
 
     public static JavadocBlockTag createParamBlockTag(String paramName, String content) {
-        return new JavadocBlockTag(Type.PARAM, paramName + " " + content);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JavadocDescription getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTagName() {
-        return tagName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toText() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("@");
-        sb.append(tagName);
-        name.ifPresent(s -> sb.append(" ").append(s));
-        if (!content.isEmpty()) {
-            sb.append(" ");
-            sb.append(content.toText());
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        JavadocBlockTag that = (JavadocBlockTag) o;
-        if (type != that.type) return false;
-        if (!content.equals(that.content)) return false;
-        return name.equals(that.name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = type.hashCode();
-        result = 31 * result + content.hashCode();
-        result = 31 * result + name.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "JavadocBlockTag{" + "type=" + type + ", content='" + content + '\'' + ", name=" + name + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

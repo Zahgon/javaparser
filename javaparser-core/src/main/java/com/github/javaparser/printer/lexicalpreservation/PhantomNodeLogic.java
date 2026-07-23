@@ -21,7 +21,6 @@
 package com.github.javaparser.printer.lexicalpreservation;
 
 import static java.util.Collections.synchronizedMap;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.observer.AstObserver;
 import com.github.javaparser.ast.observer.AstObserverAdapter;
@@ -44,45 +43,22 @@ public class PhantomNodeLogic {
 
         @Override
         public void parentChange(Node observedNode, Node previousParent, Node newParent) {
-            isPhantomNodeCache.remove(observedNode);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     static boolean isPhantomNode(Node node) {
-        if (isPhantomNodeCache.containsKey(node)) {
-            return isPhantomNodeCache.get(node);
-        }
-        if (node instanceof UnknownType) {
-            return true;
-        }
-        boolean res = (node.getParentNode().isPresent()
-                        && node.getParentNode().get().hasRange()
-                        && node.hasRange()
-                        && !node.getParentNode()
-                                .get()
-                                .getRange()
-                                .get()
-                                .contains(node.getRange().get())
-                || inPhantomNode(node, LEVELS_TO_EXPLORE));
-        isPhantomNodeCache.put(node, res);
-        node.register(cacheCleaner);
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
      */
     private static boolean inPhantomNode(Node node, int levels) {
-        return node.getParentNode().isPresent()
-                && (isPhantomNode(node.getParentNode().get())
-                        || inPhantomNode(node.getParentNode().get(), levels - 1));
+        return node.getParentNode().isPresent() && (isPhantomNode(node.getParentNode().get()) || inPhantomNode(node.getParentNode().get(), levels - 1));
     }
 
-    /**
-     * Clean up the cache used by the LexicalPreserving logic. This should only be used once you're done printing all parsed data with
-     * a JavaParser's configuration setLexicalPreservationEnabled=true.
-     */
     public static void cleanUpCache() {
-        isPhantomNodeCache.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

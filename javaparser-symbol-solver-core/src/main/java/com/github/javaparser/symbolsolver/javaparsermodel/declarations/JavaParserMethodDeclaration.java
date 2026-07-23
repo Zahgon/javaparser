@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import static com.github.javaparser.resolution.Navigator.demandParentNode;
-
 import com.github.javaparser.ast.AccessSpecifier;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.ObjectCreationExpr;
@@ -50,30 +48,22 @@ import java.util.stream.Collectors;
 public class JavaParserMethodDeclaration implements ResolvedMethodDeclaration, TypeVariableResolutionCapability {
 
     private com.github.javaparser.ast.body.MethodDeclaration wrappedNode;
+
     private TypeSolver typeSolver;
 
-    public JavaParserMethodDeclaration(
-            com.github.javaparser.ast.body.MethodDeclaration wrappedNode, TypeSolver typeSolver) {
+    public JavaParserMethodDeclaration(com.github.javaparser.ast.body.MethodDeclaration wrappedNode, TypeSolver typeSolver) {
         this.wrappedNode = wrappedNode;
         this.typeSolver = typeSolver;
     }
 
     @Override
     public String toString() {
-        return "JavaParserMethodDeclaration{" + "wrappedNode=" + wrappedNode + ", typeSolver=" + typeSolver + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceTypeDeclaration declaringType() {
-        if (demandParentNode(wrappedNode) instanceof ObjectCreationExpr) {
-            ObjectCreationExpr parentNode = (ObjectCreationExpr) demandParentNode(wrappedNode);
-            return new JavaParserAnonymousClassDeclaration(parentNode, typeSolver);
-        }
-        // TODO Fix: to use getSymbolResolver() we have to fix many unit tests
-        // that throw IllegalStateException("Symbol resolution not configured: to configure consider setting a
-        // SymbolResolver in the ParserConfiguration"
-        // return wrappedNode.getSymbolResolver().toTypeDeclaration(wrappedNode);
-        return symbolResolver(typeSolver).toTypeDeclaration(demandParentNode(wrappedNode));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SymbolResolver symbolResolver(TypeSolver typeSolver) {
@@ -82,29 +72,25 @@ public class JavaParserMethodDeclaration implements ResolvedMethodDeclaration, T
 
     @Override
     public ResolvedType getReturnType() {
-        return JavaParserFacade.get(typeSolver).convert(wrappedNode.getType(), getContext());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfParams() {
-        return wrappedNode.getParameters().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedParameterDeclaration getParam(int i) {
-        if (i < 0 || i >= getNumberOfParams()) {
-            throw new IllegalArgumentException(
-                    String.format("No param with index %d. Number of params: %d", i, getNumberOfParams()));
-        }
-        return new JavaParserParameterDeclaration(wrappedNode.getParameters().get(i), typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodUsage getUsage(Node node) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodUsage resolveTypeVariables(Context context, List<ResolvedType> parameterTypes) {
-        return new MethodDeclarationCommonLogic(this, typeSolver).resolveTypeVariables(context, parameterTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Context getContext() {
@@ -113,67 +99,55 @@ public class JavaParserMethodDeclaration implements ResolvedMethodDeclaration, T
 
     @Override
     public boolean isAbstract() {
-        return !wrappedNode.getBody().isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return wrappedNode.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return this.wrappedNode.getTypeParameters().stream()
-                .map((astTp) -> new JavaParserTypeParameter(astTp, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDefaultMethod() {
-        return wrappedNode.isDefault();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStatic() {
-        return wrappedNode.isStatic();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the JavaParser node associated with this JavaParserMethodDeclaration.
-     *
-     * @return A visitable JavaParser node wrapped by this object.
-     */
     public com.github.javaparser.ast.body.MethodDeclaration getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return wrappedNode.getAccessSpecifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfSpecifiedExceptions() {
-        return wrappedNode.getThrownExceptions().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getSpecifiedException(int index) {
-        if (index < 0 || index >= getNumberOfSpecifiedExceptions()) {
-            throw new IllegalArgumentException(String.format(
-                    "No exception with index %d. Number of exceptions: %d", index, getNumberOfSpecifiedExceptions()));
-        }
-        return JavaParserFacade.get(typeSolver)
-                .convert(wrappedNode.getThrownExceptions().get(index), wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDescriptor() {
-        return wrappedNode.toDescriptor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

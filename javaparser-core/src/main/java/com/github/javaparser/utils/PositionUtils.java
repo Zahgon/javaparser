@@ -21,7 +21,6 @@
 package com.github.javaparser.utils;
 
 import static java.lang.Integer.signum;
-
 import com.github.javaparser.Position;
 import com.github.javaparser.Range;
 import com.github.javaparser.ast.Modifier;
@@ -42,23 +41,23 @@ public final class PositionUtils {
     }
 
     public static <T extends Node> void sortByBeginPosition(List<T> nodes) {
-        sortByBeginPosition(nodes, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T extends Node> void sortByBeginPosition(NodeList<T> nodes) {
-        sortByBeginPosition(nodes, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T extends Node> void sortByBeginPosition(List<T> nodes, final boolean ignoringAnnotations) {
-        nodes.sort((o1, o2) -> PositionUtils.compare(o1, o2, ignoringAnnotations));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean areInOrder(Node a, Node b) {
-        return areInOrder(a, b, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean areInOrder(Node a, Node b, boolean ignoringAnnotations) {
-        return compare(a, b, ignoringAnnotations) <= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static int compare(Node a, Node b, boolean ignoringAnnotations) {
@@ -88,15 +87,7 @@ public final class PositionUtils {
     }
 
     public static AnnotationExpr getLastAnnotation(Node node) {
-        if (node instanceof NodeWithAnnotations) {
-            NodeList<AnnotationExpr> annotations = NodeList.nodeList(((NodeWithAnnotations<?>) node).getAnnotations());
-            if (annotations.isEmpty()) {
-                return null;
-            }
-            sortByBeginPosition(annotations);
-            return annotations.get(annotations.size() - 1);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static int beginLineWithoutConsideringAnnotation(Node node) {
@@ -111,10 +102,7 @@ public final class PositionUtils {
         if (node instanceof ClassOrInterfaceDeclaration) {
             // Modifiers appear before the class name --
             ClassOrInterfaceDeclaration casted = (ClassOrInterfaceDeclaration) node;
-            Modifier earliestModifier = casted.getModifiers().stream()
-                    .filter(modifier -> modifier.hasRange())
-                    .min(Comparator.comparing(o -> o.getRange().get().begin))
-                    .orElse(null);
+            Modifier earliestModifier = casted.getModifiers().stream().filter(modifier -> modifier.hasRange()).min(Comparator.comparing(o -> o.getRange().get().begin)).orElse(null);
             if (earliestModifier == null) {
                 return casted.getName();
             }
@@ -123,10 +111,7 @@ public final class PositionUtils {
         if (node instanceof MethodDeclaration) {
             // Modifiers appear before the class name --
             MethodDeclaration casted = (MethodDeclaration) node;
-            Modifier earliestModifier = casted.getModifiers().stream()
-                    .filter(modifier -> modifier.hasRange())
-                    .min(Comparator.comparing(o -> o.getRange().get().begin))
-                    .orElse(null);
+            Modifier earliestModifier = casted.getModifiers().stream().filter(modifier -> modifier.hasRange()).min(Comparator.comparing(o -> o.getRange().get().begin)).orElse(null);
             if (earliestModifier == null) {
                 return casted.getType();
             }
@@ -135,10 +120,7 @@ public final class PositionUtils {
         if (node instanceof FieldDeclaration) {
             // Modifiers appear before the class name --
             FieldDeclaration casted = (FieldDeclaration) node;
-            Modifier earliestModifier = casted.getModifiers().stream()
-                    .filter(modifier -> modifier.hasRange())
-                    .min(Comparator.comparing(o -> o.getRange().get().begin))
-                    .orElse(null);
+            Modifier earliestModifier = casted.getModifiers().stream().filter(modifier -> modifier.hasRange()).min(Comparator.comparing(o -> o.getRange().get().begin)).orElse(null);
             if (earliestModifier == null) {
                 return casted.getVariable(0).getType();
             }
@@ -147,51 +129,7 @@ public final class PositionUtils {
         return node;
     }
 
-    /**
-     * Compare the position of two nodes. Optionally include annotations within the range checks.
-     * This method takes into account whether the nodes are within the same compilation unit.
-     * <p>
-     * Note that this performs a "strict contains", where the container must extend beyond the other node in both
-     * directions (otherwise it would count as an overlap, rather than "contain").
-     * <p>
-     * If `ignoringAnnotations` is false, annotations on the container are ignored. For this reason, where
-     * `container == other`, the raw `other` may extend beyond the sans-annotations `container` thus return false.
-     */
     public static boolean nodeContains(Node container, Node other, boolean ignoringAnnotations) {
-        if (!container.hasRange()) {
-            throw new IllegalArgumentException(
-                    "Cannot compare the positions of nodes if container node does not have a range.");
-        }
-        if (!other.hasRange()) {
-            throw new IllegalArgumentException(
-                    "Cannot compare the positions of nodes if contained node does not have a range.");
-        }
-        // // FIXME: Not all nodes seem to have the compilation unit available?
-        // if (!Objects.equals(container.findCompilationUnit(), other.findCompilationUnit())) {
-        // // Allow the check to complete if they are both within a known CU (i.e. the CUs are the same),
-        // // ... or both not within a CU (i.e. both are Optional.empty())
-        // return false;
-        // }
-        final boolean nodeCanHaveAnnotations = container instanceof NodeWithAnnotations;
-        // final boolean hasAnnotations = PositionUtils.getLastAnnotation(container) != null;
-        if (!ignoringAnnotations || PositionUtils.getLastAnnotation(container) == null) {
-            // No special consideration required - perform simple range check.
-            return container.containsWithinRange(other);
-        }
-        if (!container.containsWithinRange(other)) {
-            return false;
-        }
-        if (!nodeCanHaveAnnotations) {
-            return true;
-        }
-        // If the node is contained, but it comes immediately after the annotations,
-        // let's not consider it contained (i.e. it must be "strictly contained").
-        Node nodeWithoutAnnotations = firstNonAnnotationNode(container);
-        Range rangeWithoutAnnotations = container
-                .getRange()
-                .get()
-                .withBegin(nodeWithoutAnnotations.getBegin().get());
-        return // .contains(other.getRange().get());
-        rangeWithoutAnnotations.strictlyContains(other.getRange().get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

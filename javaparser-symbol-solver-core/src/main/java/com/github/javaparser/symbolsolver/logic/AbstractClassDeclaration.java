@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.logic;
 
 import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
@@ -32,55 +31,34 @@ import java.util.List;
  *
  * @author Federico Tomassetti
  */
-public abstract class AbstractClassDeclaration extends AbstractTypeDeclaration
-        implements ResolvedClassDeclaration, MethodResolutionCapability {
+public abstract class AbstractClassDeclaration extends AbstractTypeDeclaration implements ResolvedClassDeclaration, MethodResolutionCapability {
 
     ///
     /// Public
     ///
-
     @Override
     public boolean hasName() {
-        return getQualifiedName() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<ResolvedReferenceType> getAllSuperClasses() {
-        List<ResolvedReferenceType> superclasses = new ArrayList<>();
-
-        getSuperClass().ifPresent(superClass -> {
-            superclasses.add(superClass);
-            superclasses.addAll(superClass.getAllClassesAncestors());
-        });
-
-        if (superclasses.removeIf(ResolvedReferenceType::isJavaLangObject)) {
-            superclasses.add(object());
-        }
-        return superclasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final List<ResolvedReferenceType> getAllInterfaces() {
-        List<ResolvedReferenceType> interfaces = new ArrayList<>();
-        for (ResolvedReferenceType interfaceDeclaration : getInterfaces()) {
-            interfaces.add(interfaceDeclaration);
-            interfaces.addAll(interfaceDeclaration.getAllInterfacesAncestors());
-        }
-        getSuperClass().ifPresent(superClass -> {
-            interfaces.addAll(superClass.getAllInterfacesAncestors());
-        });
-        return interfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ResolvedClassDeclaration asClass() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ///
     /// Protected
     ///
-
     /**
      * An implementation of the Object class.
      */

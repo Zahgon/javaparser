@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.expr;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -47,6 +46,7 @@ import java.util.function.Consumer;
 public class BinaryExpr extends Expression {
 
     public enum Operator implements Stringable {
+
         OR("||"),
         AND("&&"),
         BINARY_OR("|"),
@@ -74,36 +74,11 @@ public class BinaryExpr extends Expression {
         }
 
         public String asString() {
-            return codeRepresentation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Optional<AssignExpr.Operator> toAssignOperator() {
-            switch (this) {
-                case BINARY_OR:
-                    return Optional.of(AssignExpr.Operator.BINARY_OR);
-                case BINARY_AND:
-                    return Optional.of(AssignExpr.Operator.BINARY_AND);
-                case XOR:
-                    return Optional.of(AssignExpr.Operator.XOR);
-                case LEFT_SHIFT:
-                    return Optional.of(AssignExpr.Operator.LEFT_SHIFT);
-                case SIGNED_RIGHT_SHIFT:
-                    return Optional.of(AssignExpr.Operator.SIGNED_RIGHT_SHIFT);
-                case UNSIGNED_RIGHT_SHIFT:
-                    return Optional.of(AssignExpr.Operator.UNSIGNED_RIGHT_SHIFT);
-                case PLUS:
-                    return Optional.of(AssignExpr.Operator.PLUS);
-                case MINUS:
-                    return Optional.of(AssignExpr.Operator.MINUS);
-                case MULTIPLY:
-                    return Optional.of(AssignExpr.Operator.MULTIPLY);
-                case DIVIDE:
-                    return Optional.of(AssignExpr.Operator.DIVIDE);
-                case REMAINDER:
-                    return Optional.of(AssignExpr.Operator.REMAINDER);
-                default:
-                    return Optional.empty();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -137,117 +112,84 @@ public class BinaryExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Expression getLeft() {
-        return left;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Operator getOperator() {
-        return operator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Expression getRight() {
-        return right;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public BinaryExpr setLeft(final Expression left) {
-        assertNotNull(left);
-        if (left == this.left) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.LEFT, this.left, left);
-        if (this.left != null) this.left.setParentNode(null);
-        this.left = left;
-        setAsParentNodeOf(left);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public BinaryExpr setOperator(final Operator operator) {
-        assertNotNull(operator);
-        if (operator == this.operator) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.OPERATOR, this.operator, operator);
-        this.operator = operator;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public BinaryExpr setRight(final Expression right) {
-        assertNotNull(right);
-        if (right == this.right) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.RIGHT, this.right, right);
-        if (this.right != null) this.right.setParentNode(null);
-        this.right = right;
-        setAsParentNodeOf(right);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BinaryExpr clone() {
-        return (BinaryExpr) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public BinaryExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.binaryExprMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == left) {
-            setLeft((Expression) replacementNode);
-            return true;
-        }
-        if (node == right) {
-            setRight((Expression) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isBinaryExpr() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public BinaryExpr asBinaryExpr() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifBinaryExpr(Consumer<BinaryExpr> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<BinaryExpr> toBinaryExpr() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

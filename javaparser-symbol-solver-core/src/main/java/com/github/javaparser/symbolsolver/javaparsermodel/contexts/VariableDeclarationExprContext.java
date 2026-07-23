@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -39,12 +38,6 @@ public class VariableDeclarationExprContext extends ExpressionContext<VariableDe
 
     @Override
     public List<VariableDeclarator> localVariablesExposedToChild(Node child) {
-        for (int i = 0; i < wrappedNode.getVariables().size(); i++) {
-            if (child == wrappedNode.getVariable(i)) {
-                return wrappedNode.getVariables().subList(0, i);
-            }
-        }
-        // TODO: Consider pattern exprs
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

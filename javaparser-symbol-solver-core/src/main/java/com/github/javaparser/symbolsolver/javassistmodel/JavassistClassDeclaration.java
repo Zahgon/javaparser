@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javassistmodel;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -46,11 +45,12 @@ import javassist.CtField;
 /**
  * @author Federico Tomassetti
  */
-public class JavassistClassDeclaration extends AbstractClassDeclaration
-        implements MethodUsageResolutionCapability, SymbolResolutionCapability {
+public class JavassistClassDeclaration extends AbstractClassDeclaration implements MethodUsageResolutionCapability, SymbolResolutionCapability {
 
     private CtClass ctClass;
+
     private TypeSolver typeSolver;
+
     private JavassistTypeDeclarationAdapter javassistTypeDeclarationAdapter;
 
     public JavassistClassDeclaration(CtClass ctClass, TypeSolver typeSolver) {
@@ -58,9 +58,7 @@ public class JavassistClassDeclaration extends AbstractClassDeclaration
             throw new IllegalArgumentException();
         }
         if (ctClass.isInterface() || ctClass.isAnnotation() || ctClass.isPrimitive() || ctClass.isEnum()) {
-            throw new IllegalArgumentException(
-                    "Trying to instantiate a JavassistClassDeclaration with something which is not a class: "
-                            + ctClass.toString());
+            throw new IllegalArgumentException("Trying to instantiate a JavassistClassDeclaration with something which is not a class: " + ctClass.toString());
         }
         this.ctClass = ctClass;
         this.typeSolver = typeSolver;
@@ -69,12 +67,12 @@ public class JavassistClassDeclaration extends AbstractClassDeclaration
 
     @Override
     protected ResolvedReferenceType object() {
-        return new ReferenceTypeImpl(typeSolver.getSolvedJavaLangObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDirectlyAnnotation(String canonicalName) {
-        return ctClass.hasAnnotation(canonicalName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -82,94 +80,59 @@ public class JavassistClassDeclaration extends AbstractClassDeclaration
      */
     @Override
     public Set<ResolvedAnnotationDeclaration> getDeclaredAnnotations() {
-        return javassistTypeDeclarationAdapter.getDeclaredAnnotations();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedMethodDeclaration> getDeclaredMethods() {
-        return javassistTypeDeclarationAdapter.getDeclaredMethods();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedReferenceTypeDeclaration other) {
-        return javassistTypeDeclarationAdapter.isAssignableBy(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        JavassistClassDeclaration that = (JavassistClassDeclaration) o;
-
-        return ctClass.equals(that.ctClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return ctClass.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPackageName() {
-        return ctClass.getPackageName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClassName() {
-        String className = ctClass.getName().replace('$', '.');
-        if (getPackageName() != null) {
-            return className.substring(getPackageName().length() + 1);
-        }
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getQualifiedName() {
-        return ctClass.getName().replace('$', '.');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Deprecated
-    public Optional<MethodUsage> solveMethodAsUsage(
-            String name,
-            List<ResolvedType> argumentsTypes,
-            Context invokationContext,
-            List<ResolvedType> typeParameterValues) {
-        return JavassistUtils.solveMethodAsUsage(
-                name, argumentsTypes, typeSolver, invokationContext, typeParameterValues, this, ctClass);
+    public Optional<MethodUsage> solveMethodAsUsage(String name, List<ResolvedType> argumentsTypes, Context invokationContext, List<ResolvedType> typeParameterValues) {
+        return JavassistUtils.solveMethodAsUsage(name, argumentsTypes, typeSolver, invokationContext, typeParameterValues, this, ctClass);
     }
 
     @Override
     public SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name, TypeSolver typeSolver) {
-        for (CtField field : ctClass.getDeclaredFields()) {
-            if (field.getName().equals(name)) {
-                return SymbolReference.solved(new JavassistFieldDeclaration(field, typeSolver));
-            }
-        }
-
-        final String superclassFQN = getSuperclassFQN();
-        SymbolReference<? extends ResolvedValueDeclaration> ref = solveSymbolForFQN(name, superclassFQN);
-        if (ref.isSolved()) {
-            return ref;
-        }
-
-        String[] interfaceFQNs = getInterfaceFQNs();
-        for (String interfaceFQN : interfaceFQNs) {
-            SymbolReference<? extends ResolvedValueDeclaration> interfaceRef = solveSymbolForFQN(name, interfaceFQN);
-            if (interfaceRef.isSolved()) {
-                return interfaceRef;
-            }
-        }
-
-        return SymbolReference.unsolved();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SymbolReference<? extends ResolvedValueDeclaration> solveSymbolForFQN(String symbolName, String fqn) {
         if (fqn == null) {
             return SymbolReference.unsolved();
         }
-
         ResolvedReferenceTypeDeclaration fqnTypeDeclaration = typeSolver.solveType(fqn);
         return new SymbolSolver(typeSolver).solveSymbolInType(fqnTypeDeclaration, symbolName);
     }
@@ -184,151 +147,116 @@ public class JavassistClassDeclaration extends AbstractClassDeclaration
 
     @Override
     public List<ResolvedReferenceType> getAncestors(boolean acceptIncompleteList) {
-        return javassistTypeDeclarationAdapter.getAncestors(acceptIncompleteList);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Deprecated
-    public SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+    public SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
         return JavassistUtils.solveMethod(name, argumentsTypes, staticOnly, typeSolver, this, ctClass);
     }
 
     public ResolvedType getUsage(Node node) {
-        return new ReferenceTypeImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canBeAssignedTo(ResolvedReferenceTypeDeclaration other) {
-        if (other instanceof LambdaArgumentTypePlaceholder) {
-            return isFunctionalInterface();
-        }
-        if (other.getQualifiedName().equals(getQualifiedName())) {
-            return true;
-        }
-        Optional<ResolvedReferenceType> oSuperClass = javassistTypeDeclarationAdapter.getSuperClass();
-        if (oSuperClass.isPresent()) {
-            ResolvedReferenceType superClass = oSuperClass.get();
-            Optional<ResolvedReferenceTypeDeclaration> oDecl = superClass.getTypeDeclaration();
-            if (oDecl.isPresent() && oDecl.get().canBeAssignedTo(other)) {
-                return true;
-            }
-        }
-
-        for (ResolvedReferenceType interfaze : javassistTypeDeclarationAdapter.getInterfaces()) {
-            if (interfaze.getTypeDeclaration().isPresent()
-                    && interfaze.getTypeDeclaration().get().canBeAssignedTo(other)) {
-                return true;
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType type) {
-        return javassistTypeDeclarationAdapter.isAssignableBy(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTypeParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedFieldDeclaration> getAllFields() {
-        return javassistTypeDeclarationAdapter.getDeclaredFields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        String[] nameElements = ctClass.getSimpleName().replace('$', '.').split("\\.");
-        return nameElements[nameElements.length - 1];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClass() {
-        return !ctClass.isInterface();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ResolvedReferenceType> getSuperClass() {
-        return javassistTypeDeclarationAdapter.getSuperClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedReferenceType> getInterfaces() {
-        return javassistTypeDeclarationAdapter.getInterfaces();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInterface() {
-        return ctClass.isInterface();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "JavassistClassDeclaration {" + ctClass.getName() + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return javassistTypeDeclarationAdapter.getTypeParameters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return JavassistFactory.modifiersToAccessLevel(ctClass.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedConstructorDeclaration> getConstructors() {
-        return javassistTypeDeclarationAdapter.getConstructors();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ResolvedReferenceTypeDeclaration> containerType() {
-        return javassistTypeDeclarationAdapter.containerType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ResolvedReferenceTypeDeclaration> internalTypes() {
-        return javassistTypeDeclarationAdapter.internalTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceTypeDeclaration getInternalType(String name) {
-        /*
-        The name of the ReferenceTypeDeclaration could be composed of the internal class and the outer class, e.g. A$B. That's why we search the internal type in the ending part.
-        In case the name is composed of the internal type only, i.e. f.getName() returns B, it will also works.
-         */
-        Optional<ResolvedReferenceTypeDeclaration> type = this.internalTypes().stream()
-                .filter(f -> f.getName().endsWith(name))
-                .findFirst();
-        return type.orElseThrow(() -> new UnsolvedSymbolException("Internal type not found: " + name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasInternalType(String name) {
-        /*
-        The name of the ReferenceTypeDeclaration could be composed of the internal class and the outer class, e.g. A$B. That's why we search the internal type in the ending part.
-        In case the name is composed of the internal type only, i.e. f.getName() returns B, it will also works.
-         */
-        return this.internalTypes().stream().anyMatch(f -> f.getName().endsWith(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

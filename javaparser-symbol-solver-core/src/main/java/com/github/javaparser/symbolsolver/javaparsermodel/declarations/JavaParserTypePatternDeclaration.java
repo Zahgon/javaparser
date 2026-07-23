@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import com.github.javaparser.ast.Node;
@@ -37,6 +36,7 @@ import java.util.Optional;
 public class JavaParserTypePatternDeclaration implements ResolvedTypePatternDeclaration {
 
     private final TypePatternExpr wrappedNode;
+
     private final TypeSolver typeSolver;
 
     public JavaParserTypePatternDeclaration(TypePatternExpr wrappedNode, TypeSolver typeSolver) {
@@ -46,25 +46,20 @@ public class JavaParserTypePatternDeclaration implements ResolvedTypePatternDecl
 
     @Override
     public String getName() {
-        return wrappedNode.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getType() {
-        return JavaParserFacade.get(typeSolver).convert(wrappedNode.getType(), wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the JavaParser node associated with this JavaParserPatternDeclaration.
-     *
-     * @return A visitable JavaParser node wrapped by this object.
-     */
     public TypePatternExpr getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.of(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

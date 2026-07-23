@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarators;
 
 import com.github.javaparser.ast.body.FieldDeclaration;
@@ -46,23 +45,6 @@ public class VariableSymbolDeclarator extends AbstractSymbolDeclarator<VariableD
 
     @Override
     public List<ResolvedValueDeclaration> getSymbolDeclarations() {
-        List<ResolvedValueDeclaration> variables = wrappedNode.getVariables().stream()
-                .map(v -> JavaParserSymbolDeclaration.localVar(v, typeSolver))
-                .collect(Collectors.toCollection(ArrayList::new));
-
-        //        // FIXME: This returns ALL PatternExpr, regardless of whether it is in scope or not.
-        //        List<JavaParserSymbolDeclaration> patterns = wrappedNode.getVariables()
-        //                .stream()
-        //                .filter(variableDeclarator -> variableDeclarator.getInitializer().isPresent())
-        //                .map(variableDeclarator -> variableDeclarator.getInitializer().get())
-        //                .map(expression -> expression.findAll(PatternExpr.class))
-        //                .flatMap(Collection::stream)
-        //                .map(v -> JavaParserSymbolDeclaration.patternVar(v, typeSolver))
-        //                .collect(Collectors.toCollection(ArrayList::new));
-
-        List<ResolvedValueDeclaration> all = new ArrayList<>(variables);
-        //        all.addAll(patterns);
-
-        return all;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

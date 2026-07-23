@@ -37,61 +37,40 @@ public interface NodeWithJavadoc<N extends Node> {
 
     Node setComment(Comment comment);
 
-    /**
-     * Gets the JavadocComment for this node. You can set the JavadocComment by calling setJavadocComment passing a
-     * JavadocComment.
-     *
-     * @return The JavadocComment for this node wrapped in an optional as it may be absent.
-     */
     default Optional<JavadocComment> getJavadocComment() {
-        return getComment().filter(comment -> comment instanceof JavadocComment).map(comment ->
-                (JavadocComment) comment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the Javadoc for this node. You can set the Javadoc by calling setJavadocComment passing a Javadoc.
-     *
-     * @return The Javadoc for this node wrapped in an optional as it may be absent.
-     */
     default Optional<Javadoc> getJavadoc() {
-        return getJavadocComment().map(JavadocComment::parse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set a JavadocComment for this node
-     */
     @SuppressWarnings("unchecked")
     default N setJavadocComment(String comment, boolean isMarkdownComment) {
-        JavadocComment javadocComment =
-                isMarkdownComment ? new MarkdownComment(comment) : new TraditionalJavadocComment(comment);
-        return setJavadocComment(javadocComment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set a JavadocComment for this node
-     */
     default N setJavadocComment(String comment) {
-        return setJavadocComment(comment, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default N setJavadocComment(JavadocComment comment) {
-        setComment(comment);
-        return (N) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default N setJavadocComment(String indentation, Javadoc javadoc) {
-        return setJavadocComment(javadoc.toComment(indentation));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default N setJavadocComment(Javadoc javadoc) {
-        return setJavadocComment(javadoc.toComment());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean removeJavaDocComment() {
-        return hasJavaDocComment() && getComment().get().remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean hasJavaDocComment() {
-        return getComment().isPresent() && getComment().get() instanceof JavadocComment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

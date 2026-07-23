@@ -39,24 +39,21 @@ public class JavadocSnippet implements JavadocDescriptionElement {
 
     @Override
     public String toText() {
-        return this.text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        JavadocSnippet that = (JavadocSnippet) o;
-        return text.equals(that.text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return text.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "JavadocSnippet{" + "text='" + text + '\'' + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

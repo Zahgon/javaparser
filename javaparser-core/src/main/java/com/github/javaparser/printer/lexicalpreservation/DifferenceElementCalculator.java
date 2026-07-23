@@ -46,85 +46,21 @@ class DifferenceElementCalculator {
 
         @Override
         public boolean equals(Object other) {
-            if (other == null || !(other instanceof ChildPositionInfo)) return false;
-            ChildPositionInfo cpi = (ChildPositionInfo) other;
-            // verify that the node content and the position are equal
-            // because we can have nodes with the same content but in different lines
-            // in this case we consider that nodes are not equals
-            // If the nodes have no declared position they are considered equal.
-            return this.node.equals(cpi.node)
-                    && (this.node.hasRange() == false && cpi.node.hasRange() == false
-                            || (this.node.hasRange()
-                                    && cpi.node.hasRange()
-                                    && this.node
-                                            .getRange()
-                                            .get()
-                                            .contains(cpi.node.getRange().get())));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return node.hashCode() + position.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static boolean matching(CsmElement a, CsmElement b) {
-        if (a instanceof CsmChild) {
-            if (b instanceof CsmChild) {
-                CsmChild childA = (CsmChild) a;
-                CsmChild childB = (CsmChild) b;
-                return childA.getChild().equals(childB.getChild());
-            }
-            if (b instanceof CsmToken) {
-                return false;
-            }
-            if (b instanceof CsmIndent) {
-                return false;
-            }
-            if (b instanceof CsmUnindent) {
-                return false;
-            }
-            throw new UnsupportedOperationException(
-                    a.getClass().getSimpleName() + " " + b.getClass().getSimpleName());
-        }
-        if (a instanceof CsmToken) {
-            if (b instanceof CsmToken) {
-                // fix #2382:
-                // Tokens are described by their type AND their content
-                // and TokenContentCalculator. By using .equals(), all
-                // three values are compared.
-                CsmToken childA = (CsmToken) a;
-                CsmToken childB = (CsmToken) b;
-                return childA.equals(childB);
-            }
-            if (b instanceof CsmChild) {
-                return false;
-            }
-            if (b instanceof CsmIndent) {
-                return false;
-            }
-            if (b instanceof CsmUnindent) {
-                return false;
-            }
-            throw new UnsupportedOperationException(
-                    a.getClass().getSimpleName() + " " + b.getClass().getSimpleName());
-        }
-        if (a instanceof CsmIndent) {
-            return b instanceof CsmIndent;
-        }
-        if (a instanceof CsmUnindent) {
-            return b instanceof CsmUnindent;
-        }
-        throw new UnsupportedOperationException(
-                a.getClass().getSimpleName() + " " + b.getClass().getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove from the difference all the elements related to indentation.
-     * This is mainly intended for test purposes.
-     */
     static void removeIndentationElements(List<DifferenceElement> elements) {
-        elements.removeIf(el -> el.getElement() instanceof CsmIndent || el.getElement() instanceof CsmUnindent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DifferenceElementCalculator() {
@@ -144,8 +80,7 @@ class DifferenceElementCalculator {
             if (b instanceof CsmToken) {
                 return false;
             }
-            throw new UnsupportedOperationException(
-                    a.getClass().getSimpleName() + " " + b.getClass().getSimpleName());
+            throw new UnsupportedOperationException(a.getClass().getSimpleName() + " " + b.getClass().getSimpleName());
         }
         if (a instanceof CsmToken) {
             if (b instanceof CsmToken) {
@@ -157,15 +92,13 @@ class DifferenceElementCalculator {
                 return false;
             }
         }
-        throw new UnsupportedOperationException(
-                a.getClass().getSimpleName() + " " + b.getClass().getSimpleName());
+        throw new UnsupportedOperationException(a.getClass().getSimpleName() + " " + b.getClass().getSimpleName());
     }
 
     /**
      * Find the positions of all the given children.
      */
-    private List<ChildPositionInfo> findChildrenPositions(
-            LexicalDifferenceCalculator.CalculatedSyntaxModel calculatedSyntaxModel) {
+    private List<ChildPositionInfo> findChildrenPositions(LexicalDifferenceCalculator.CalculatedSyntaxModel calculatedSyntaxModel) {
         List<ChildPositionInfo> positions = new ArrayList<>();
         for (int i = 0; i < calculatedSyntaxModel.elements.size(); i++) {
             CsmElement element = calculatedSyntaxModel.elements.get(i);
@@ -176,101 +109,8 @@ class DifferenceElementCalculator {
         return positions;
     }
 
-    /**
-     * Calculate the Difference between two CalculatedSyntaxModel elements, determining which elements were kept,
-     * which were added and which were removed.
-     */
-    List<DifferenceElement> calculate(
-            LexicalDifferenceCalculator.CalculatedSyntaxModel original,
-            LexicalDifferenceCalculator.CalculatedSyntaxModel after) {
-        // For performance reasons we use the positions of matching children
-        // to guide the calculation of the difference
-        //
-        // Suppose we have:
-        // qwerty[A]uiop
-        // qwer[A]uiop
-        //
-        // with [A] being a child and lowercase letters being tokens
-        //
-        // We would calculate the Difference between "qwerty" and "qwer" then we know the A is kept, and then we
-        // would calculate the difference between "uiop" and "uiop"
-        List<ChildPositionInfo> childrenInOriginal = findChildrenPositions(original);
-        List<ChildPositionInfo> childrenInAfter = findChildrenPositions(after);
-        List<ChildPositionInfo> commonChildren = new ArrayList<>(childrenInOriginal);
-        commonChildren.retainAll(childrenInAfter);
-        List<DifferenceElement> elements = new LinkedList<>();
-        int originalIndex = 0;
-        int afterIndex = 0;
-        int commonChildrenIndex = 0;
-        // undefined
-        int posOfNextChildInOriginal = -1;
-        // undefined
-        int posOfNextChildInAfter = -1;
-        // The algorithm is based on common child elements.
-        // It first analyzes the elements preceding this child.
-        // Then it keeps the common element and continues the analysis between the element
-        // following this child and the common element in the list.
-        while (commonChildrenIndex < commonChildren.size()) {
-            ChildPositionInfo child = commonChildren.get(commonChildrenIndex++);
-            // search the position of the node "child" in the original list of cms element
-            final int currentPosOfNextChildInOriginal = posOfNextChildInOriginal;
-            final int currentPosOfNextChildInAfter = posOfNextChildInAfter;
-            posOfNextChildInOriginal = childrenInOriginal.stream()
-                    .filter(i -> i.equals(child))
-                    .map(i -> i.position)
-                    .filter(position -> position > currentPosOfNextChildInOriginal)
-                    .findFirst()
-                    .orElse(posOfNextChildInOriginal);
-            // search the position of the node "child" in the modified list of cms element
-            posOfNextChildInAfter = childrenInAfter.stream()
-                    .filter(i -> i.equals(child))
-                    .map(i -> i.position)
-                    .filter(position -> position > currentPosOfNextChildInAfter)
-                    .findFirst()
-                    .orElse(posOfNextChildInAfter);
-            // Imagine that the common elements has been moved, for example in the case where the parameters of a method
-            // are reversed
-            // In this case the afterIndex will be greater than the position of the child in
-            // the list
-            // For example : if {@code new Foo(a, b)} become {@code new Foo(b, a)}
-            // Nota: in this example there is 3 child elements Foo, 'a' and 'b', others are tokens
-            // In the orginal list the child element 'a' is at the position 5 and the
-            // element 'b' is at the position 8
-            // After reverting the list of parameters the child element 'a' is at the
-            // position 8 and the element 'b' is at the position 5
-            // When we deal with element 'b', it is in 5th position in the list after the
-            // modification but the previous position in the list was that of element 'a'.
-            if (originalIndex < posOfNextChildInOriginal || afterIndex < posOfNextChildInAfter) {
-                // defines the sublist of elements located before the common element
-                CalculatedSyntaxModel originalSub = originalIndex < posOfNextChildInOriginal
-                        ? original.sub(originalIndex, posOfNextChildInOriginal)
-                        : new CalculatedSyntaxModel(Collections.EMPTY_LIST);
-                CalculatedSyntaxModel afterSub = afterIndex < posOfNextChildInAfter
-                        ? after.sub(afterIndex, posOfNextChildInAfter)
-                        : new CalculatedSyntaxModel(Collections.EMPTY_LIST);
-                elements.addAll(calculateImpl(originalSub, afterSub));
-            }
-            if (afterIndex <= posOfNextChildInAfter) {
-                // we need to keep the current common node
-                elements.add(new Kept(new CsmChild(child.node)));
-            } else {
-                // In this case the current node was not found in the list after change
-                // so we need to remove it.
-                elements.add(new Removed(new CsmChild(child.node)));
-            }
-            originalIndex = originalIndex <= posOfNextChildInOriginal ? posOfNextChildInOriginal + 1 : originalIndex;
-            afterIndex = afterIndex <= posOfNextChildInAfter ? posOfNextChildInAfter + 1 : afterIndex;
-        }
-        if (originalIndex < original.elements.size() || afterIndex < after.elements.size()) {
-            CalculatedSyntaxModel originalSub = originalIndex < original.elements.size()
-                    ? original.sub(originalIndex, original.elements.size())
-                    : new CalculatedSyntaxModel(Collections.EMPTY_LIST);
-            CalculatedSyntaxModel afterSub = afterIndex < after.elements.size()
-                    ? after.sub(afterIndex, after.elements.size())
-                    : new CalculatedSyntaxModel(Collections.EMPTY_LIST);
-            elements.addAll(calculateImpl(originalSub, afterSub));
-        }
-        return elements;
+    List<DifferenceElement> calculate(LexicalDifferenceCalculator.CalculatedSyntaxModel original, LexicalDifferenceCalculator.CalculatedSyntaxModel after) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void considerRemoval(NodeText nodeTextForChild, List<DifferenceElement> elements) {
@@ -291,9 +131,7 @@ class DifferenceElementCalculator {
         boolean dealtWith = false;
         if (removedElement instanceof CsmChild) {
             CsmChild removedChild = (CsmChild) removedElement;
-            if (removedChild.getChild() instanceof Type
-                    && removedChild.getChild().getParentNode().isPresent()
-                    && removedChild.getChild().getParentNode().get() instanceof VariableDeclarator) {
+            if (removedChild.getChild() instanceof Type && removedChild.getChild().getParentNode().isPresent() && removedChild.getChild().getParentNode().get() instanceof VariableDeclarator) {
                 NodeText nodeTextForChild = LexicalPreservingPrinter.getOrCreateNodeText(removedChild.getChild());
                 considerRemoval(nodeTextForChild, elements);
                 originalIndex++;
@@ -307,9 +145,7 @@ class DifferenceElementCalculator {
         return originalIndex;
     }
 
-    private List<DifferenceElement> calculateImpl(
-            LexicalDifferenceCalculator.CalculatedSyntaxModel original,
-            LexicalDifferenceCalculator.CalculatedSyntaxModel after) {
+    private List<DifferenceElement> calculateImpl(LexicalDifferenceCalculator.CalculatedSyntaxModel original, LexicalDifferenceCalculator.CalculatedSyntaxModel after) {
         String key = original.hashCode() + "-" + after.hashCode();
         if (cache.containsKey(key)) {
             return cache.get(key);
@@ -319,9 +155,7 @@ class DifferenceElementCalculator {
         return result;
     }
 
-    private List<DifferenceElement> calculateImpl2(
-            LexicalDifferenceCalculator.CalculatedSyntaxModel original,
-            LexicalDifferenceCalculator.CalculatedSyntaxModel after) {
+    private List<DifferenceElement> calculateImpl2(LexicalDifferenceCalculator.CalculatedSyntaxModel original, LexicalDifferenceCalculator.CalculatedSyntaxModel after) {
         // This list will hold the final differences between the two models.
         List<DifferenceElement> elements = new LinkedList<>();
         // Pointers to traverse both sequences (before and after).
@@ -366,8 +200,7 @@ class DifferenceElementCalculator {
                 } else {
                     // We can try to remove the element or add it and look which one leads to the lower difference
                     // Try hypothesis A: treat "nextAfter" as an addition
-                    List<DifferenceElement> addingElements =
-                            calculate(original.from(originalIndex), after.from(afterIndex + 1));
+                    List<DifferenceElement> addingElements = calculate(original.from(originalIndex), after.from(afterIndex + 1));
                     long costAddingElements = cost(addingElements);
                     // Try hypothesis B: treat "nextOriginal" as a removal
                     List<DifferenceElement> removingElements = null;

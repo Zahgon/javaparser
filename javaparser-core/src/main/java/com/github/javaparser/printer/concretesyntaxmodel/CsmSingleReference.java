@@ -30,7 +30,7 @@ public class CsmSingleReference implements CsmElement {
     private final ObservableProperty property;
 
     public ObservableProperty getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmSingleReference(ObservableProperty property) {
@@ -39,14 +39,11 @@ public class CsmSingleReference implements CsmElement {
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        Node child = property.getValueAsSingleReference(node);
-        if (child != null) {
-            ConcreteSyntaxModel.genericPrettyPrint(child, printer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s(property:%s)", this.getClass().getSimpleName(), getProperty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.stmt;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -83,11 +82,7 @@ public class ForStmt extends Statement implements NodeWithBody<ForStmt> {
     }
 
     @AllFieldsConstructor
-    public ForStmt(
-            final NodeList<Expression> initialization,
-            final Expression compare,
-            final NodeList<Expression> update,
-            final Statement body) {
+    public ForStmt(final NodeList<Expression> initialization, final Expression compare, final NodeList<Expression> update, final Statement body) {
         this(null, initialization, compare, update, body);
     }
 
@@ -95,12 +90,7 @@ public class ForStmt extends Statement implements NodeWithBody<ForStmt> {
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public ForStmt(
-            TokenRange tokenRange,
-            NodeList<Expression> initialization,
-            Expression compare,
-            NodeList<Expression> update,
-            Statement body) {
+    public ForStmt(TokenRange tokenRange, NodeList<Expression> initialization, Expression compare, NodeList<Expression> update, Statement body) {
         super(tokenRange);
         setInitialization(initialization);
         setCompare(compare);
@@ -112,188 +102,105 @@ public class ForStmt extends Statement implements NodeWithBody<ForStmt> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Statement getBody() {
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<Expression> getCompare() {
-        return Optional.ofNullable(compare);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Expression> getInitialization() {
-        return initialization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Expression> getUpdate() {
-        return update;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ForStmt setBody(final Statement body) {
-        assertNotNull(body);
-        if (body == this.body) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.BODY, this.body, body);
-        if (this.body != null) this.body.setParentNode(null);
-        this.body = body;
-        setAsParentNodeOf(body);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the compare
-     *
-     * @param compare the compare, can be null
-     * @return this, the ForStmt
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ForStmt setCompare(final Expression compare) {
-        if (compare == this.compare) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.COMPARE, this.compare, compare);
-        if (this.compare != null) this.compare.setParentNode(null);
-        this.compare = compare;
-        setAsParentNodeOf(compare);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ForStmt setInitialization(final NodeList<Expression> initialization) {
-        assertNotNull(initialization);
-        if (initialization == this.initialization) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.INITIALIZATION, this.initialization, initialization);
-        if (this.initialization != null) this.initialization.setParentNode(null);
-        this.initialization = initialization;
-        setAsParentNodeOf(initialization);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public ForStmt setUpdate(final NodeList<Expression> update) {
-        assertNotNull(update);
-        if (update == this.update) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.UPDATE, this.update, update);
-        if (this.update != null) this.update.setParentNode(null);
-        this.update = update;
-        setAsParentNodeOf(update);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (compare != null) {
-            if (node == compare) {
-                removeCompare();
-                return true;
-            }
-        }
-        for (int i = 0; i < initialization.size(); i++) {
-            if (initialization.get(i) == node) {
-                initialization.remove(i);
-                return true;
-            }
-        }
-        for (int i = 0; i < update.size(); i++) {
-            if (update.get(i) == node) {
-                update.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public ForStmt removeCompare() {
-        return setCompare((Expression) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ForStmt clone() {
-        return (ForStmt) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ForStmtMetaModel getMetaModel() {
-        return JavaParserMetaModel.forStmtMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (node == body) {
-            setBody((Statement) replacementNode);
-            return true;
-        }
-        if (compare != null) {
-            if (node == compare) {
-                setCompare((Expression) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < initialization.size(); i++) {
-            if (initialization.get(i) == node) {
-                initialization.set(i, (Expression) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < update.size(); i++) {
-            if (update.get(i) == node) {
-                update.set(i, (Expression) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isForStmt() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ForStmt asForStmt() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifForStmt(Consumer<ForStmt> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ForStmt> toForStmt() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

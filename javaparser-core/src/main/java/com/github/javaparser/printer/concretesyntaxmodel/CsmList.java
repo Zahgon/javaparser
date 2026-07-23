@@ -41,23 +41,23 @@ public class CsmList implements CsmElement {
     private final CsmElement following;
 
     public ObservableProperty getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmElement getSeparatorPost() {
-        return separatorPost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmElement getSeparatorPre() {
-        return separatorPre;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmElement getPreceeding() {
-        return preceeding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmElement getFollowing() {
-        return following;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmList(ObservableProperty property, CsmElement separator) {
@@ -68,12 +68,7 @@ public class CsmList implements CsmElement {
         this(property, new CsmNone(), new CsmNone(), new CsmNone(), new CsmNone());
     }
 
-    public CsmList(
-            ObservableProperty property,
-            CsmElement separatorPre,
-            CsmElement separatorPost,
-            CsmElement preceeding,
-            CsmElement following) {
+    public CsmList(ObservableProperty property, CsmElement separatorPre, CsmElement separatorPost, CsmElement preceeding, CsmElement following) {
         this.property = property;
         this.separatorPre = separatorPre;
         this.separatorPost = separatorPost;
@@ -83,51 +78,11 @@ public class CsmList implements CsmElement {
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        if (property.isAboutNodes()) {
-            NodeList<? extends Node> nodeList = property.getValueAsMultipleReference(node);
-            if (nodeList == null) {
-                return;
-            }
-            if (!nodeList.isEmpty() && preceeding != null) {
-                preceeding.prettyPrint(node, printer);
-            }
-            for (int i = 0; i < nodeList.size(); i++) {
-                if (separatorPre != null && i != 0) {
-                    separatorPre.prettyPrint(node, printer);
-                }
-                ConcreteSyntaxModel.genericPrettyPrint(nodeList.get(i), printer);
-                if (separatorPost != null && i != (nodeList.size() - 1)) {
-                    separatorPost.prettyPrint(node, printer);
-                }
-            }
-            if (!nodeList.isEmpty() && following != null) {
-                following.prettyPrint(node, printer);
-            }
-        } else {
-            Collection<?> values = property.getValueAsCollection(node);
-            if (values == null) {
-                return;
-            }
-            if (!values.isEmpty() && preceeding != null) {
-                preceeding.prettyPrint(node, printer);
-            }
-            for (Iterator<?> it = values.iterator(); it.hasNext(); ) {
-                if (separatorPre != null && it.hasNext()) {
-                    separatorPre.prettyPrint(node, printer);
-                }
-                printer.print(PrintingHelper.printToString(it.next()));
-                if (separatorPost != null && it.hasNext()) {
-                    separatorPost.prettyPrint(node, printer);
-                }
-            }
-            if (!values.isEmpty() && following != null) {
-                following.prettyPrint(node, printer);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s(property:%s)", this.getClass().getSimpleName(), getProperty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

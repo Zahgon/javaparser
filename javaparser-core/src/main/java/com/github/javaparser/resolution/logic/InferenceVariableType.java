@@ -40,7 +40,7 @@ public class InferenceVariableType implements ResolvedType {
 
     @Override
     public String toString() {
-        return "InferenceVariableType{" + "id=" + id + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int id;
@@ -48,7 +48,7 @@ public class InferenceVariableType implements ResolvedType {
     private ResolvedTypeParameterDeclaration correspondingTp;
 
     public void setCorrespondingTp(ResolvedTypeParameterDeclaration correspondingTp) {
-        this.correspondingTp = correspondingTp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<ResolvedType> equivalentTypes = new HashSet<>();
@@ -56,20 +56,17 @@ public class InferenceVariableType implements ResolvedType {
     private TypeSolver typeSolver;
 
     public void registerEquivalentType(ResolvedType type) {
-        this.equivalentTypes.add(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof InferenceVariableType)) return false;
-        InferenceVariableType that = (InferenceVariableType) o;
-        return id == that.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<ResolvedType> superTypes = new HashSet<>();
@@ -81,56 +78,29 @@ public class InferenceVariableType implements ResolvedType {
 
     @Override
     public String describe() {
-        return "InferenceVariable_" + id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableBy(ResolvedType other) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Set<ResolvedType> concreteEquivalentTypesAlsoIndirectly(
-            Set<InferenceVariableType> considered, InferenceVariableType inferenceVariableType) {
+    private Set<ResolvedType> concreteEquivalentTypesAlsoIndirectly(Set<InferenceVariableType> considered, InferenceVariableType inferenceVariableType) {
         considered.add(inferenceVariableType);
         Set<ResolvedType> result = new HashSet<>();
-        result.addAll(inferenceVariableType.equivalentTypes.stream()
-                .filter(t -> !t.isTypeVariable() && !(t instanceof InferenceVariableType))
-                .collect(Collectors.toSet()));
-        inferenceVariableType.equivalentTypes.stream()
-                .filter(t -> t instanceof InferenceVariableType)
-                .forEach(t -> {
-                    InferenceVariableType ivt = (InferenceVariableType) t;
-                    if (!considered.contains(ivt)) {
-                        result.addAll(concreteEquivalentTypesAlsoIndirectly(considered, ivt));
-                    }
-                });
+        result.addAll(inferenceVariableType.equivalentTypes.stream().filter(t -> !t.isTypeVariable() && !(t instanceof InferenceVariableType)).collect(Collectors.toSet()));
+        inferenceVariableType.equivalentTypes.stream().filter(t -> t instanceof InferenceVariableType).forEach(t -> {
+            InferenceVariableType ivt = (InferenceVariableType) t;
+            if (!considered.contains(ivt)) {
+                result.addAll(concreteEquivalentTypesAlsoIndirectly(considered, ivt));
+            }
+        });
         return result;
     }
 
     public ResolvedType equivalentType() {
-        Set<ResolvedType> concreteEquivalent = concreteEquivalentTypesAlsoIndirectly(new HashSet<>(), this);
-        if (concreteEquivalent.isEmpty()) {
-            if (correspondingTp == null) {
-                return new ReferenceTypeImpl(typeSolver.getSolvedJavaLangObject());
-            }
-            return new ResolvedTypeVariable(correspondingTp);
-        }
-        if (concreteEquivalent.size() == 1) {
-            return concreteEquivalent.iterator().next();
-        }
-        Set<ResolvedType> notTypeVariables = equivalentTypes.stream()
-                .filter(t -> !t.isTypeVariable() && !hasInferenceVariables(t))
-                .collect(Collectors.toSet());
-        if (notTypeVariables.size() == 1) {
-            return notTypeVariables.iterator().next();
-        }
-        if (notTypeVariables.size() == 0 && !superTypes.isEmpty()) {
-            if (superTypes.size() == 1) {
-                return superTypes.iterator().next();
-            }
-            throw new IllegalStateException("Super types are: " + superTypes);
-        }
-        throw new IllegalStateException("Equivalent types are: " + equivalentTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasInferenceVariables(ResolvedType type) {

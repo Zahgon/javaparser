@@ -30,14 +30,12 @@ public class NoUnderscoresInIntegerLiteralsValidator extends VisitorValidator {
 
     @Override
     public void visit(IntegerLiteralExpr n, ProblemReporter arg) {
-        validate(n, arg);
-        super.visit(n, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(LongLiteralExpr n, ProblemReporter arg) {
-        validate(n, arg);
-        super.visit(n, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void validate(LiteralStringValueExpr n, ProblemReporter arg) {

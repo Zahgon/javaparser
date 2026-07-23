@@ -52,104 +52,72 @@ public class VisitorSet<N extends Node> implements Set<N> {
 
     @Override
     public boolean add(N elem) {
-        return innerSet.add(new EqualsHashcodeOverridingFacade(elem));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(Collection<? extends N> col) {
-        boolean modified = false;
-        for (N elem : col) if (add(elem)) modified = true;
-        return modified;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        innerSet.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(Object elem) {
-        return innerSet.contains(new EqualsHashcodeOverridingFacade((N) elem));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsAll(Collection<?> col) {
-        for (Object elem : col) if (!contains(elem)) return false;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return innerSet.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<N> iterator() {
-        return new Iterator<N>() {
-
-            final Iterator<EqualsHashcodeOverridingFacade> itr = innerSet.iterator();
-
-            @Override
-            public boolean hasNext() {
-                return itr.hasNext();
-            }
-
-            @Override
-            public N next() {
-                return itr.next().overridden;
-            }
-
-            @Override
-            public void remove() {
-                itr.remove();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean remove(Object elem) {
-        return innerSet.remove(new EqualsHashcodeOverridingFacade((N) elem));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeAll(Collection<?> col) {
-        boolean modified = false;
-        for (Object elem : col) if (remove(elem)) modified = true;
-        return modified;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean retainAll(Collection<?> col) {
-        int oldSize = size();
-        clear();
-        addAll((Collection<? extends N>) col);
-        return size() != oldSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return innerSet.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] toArray() {
-        return innerSet.stream()
-                .map(facade -> facade.overridden)
-                .collect(Collectors.toList())
-                .toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T[] toArray(T[] arr) {
-        return innerSet.stream()
-                .map(facade -> facade.overridden)
-                .collect(Collectors.toList())
-                .toArray(arr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return innerSet.stream().map(facade -> facade.overridden.toString()).collect(Collectors.joining(",", "[", "]"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class EqualsHashcodeOverridingFacade implements Visitable {
@@ -162,25 +130,22 @@ public class VisitorSet<N extends Node> implements Set<N> {
 
         @Override
         public <R, A> R accept(GenericVisitor<R, A> v, A arg) {
-            throw new AssertionError();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <A> void accept(VoidVisitor<A> v, A arg) {
-            throw new AssertionError();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public final int hashCode() {
-            return overridden.accept(hashcodeVisitor, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(final Object obj) {
-            if (obj == null || !(obj instanceof VisitorSet.EqualsHashcodeOverridingFacade)) {
-                return false;
-            }
-            return overridden.accept(equalsVisitor, ((EqualsHashcodeOverridingFacade) obj).overridden);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

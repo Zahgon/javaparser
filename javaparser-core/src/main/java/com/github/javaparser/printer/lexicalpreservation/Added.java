@@ -35,48 +35,45 @@ public class Added implements DifferenceElement {
 
     @Override
     public String toString() {
-        return "Added{" + element + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Added added = (Added) o;
-        return element.equals(added.element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return element.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CsmElement getElement() {
-        return element;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAdded() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRemoved() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isKept() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIndent() {
-        return element instanceof CsmIndent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUnindent() {
-        return element instanceof CsmUnindent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isToken() {
@@ -84,14 +81,7 @@ public class Added implements DifferenceElement {
     }
 
     public TextElement toTextElement() {
-        if (element instanceof LexicalDifferenceCalculator.CsmChild) {
-            return new ChildTextElement(((LexicalDifferenceCalculator.CsmChild) element).getChild());
-        }
-        if (element instanceof CsmToken) {
-            return new TokenTextElement(((CsmToken) element).getTokenType(), ((CsmToken) element).getContent());
-        }
-        throw new UnsupportedOperationException(
-                "Unsupported element type: " + element.getClass().getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -100,13 +90,13 @@ public class Added implements DifferenceElement {
      */
     @Override
     public DifferenceElement replaceEolTokens(CsmElement lineSeparator) {
-        return isNewLine() ? new Added(lineSeparator) : this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Return true if the wrapped {@code CsmElement} is a new line token
      */
     public boolean isNewLine() {
-        return isToken() && ((CsmToken) element).isNewLine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,7 +22,6 @@ package com.github.javaparser.ast;
 
 import static com.github.javaparser.ast.NodeList.toNodeList;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -38,65 +37,66 @@ import java.util.Arrays;
 public class Modifier extends Node {
 
     public static Modifier publicModifier() {
-        return new Modifier(Keyword.PUBLIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier protectedModifier() {
-        return new Modifier(Keyword.PROTECTED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier privateModifier() {
-        return new Modifier(Keyword.PRIVATE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier abstractModifier() {
-        return new Modifier(Keyword.ABSTRACT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier staticModifier() {
-        return new Modifier(Keyword.STATIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier finalModifier() {
-        return new Modifier(Keyword.FINAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier transientModifier() {
-        return new Modifier(Keyword.TRANSIENT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier volatileModifier() {
-        return new Modifier(Keyword.VOLATILE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier synchronizedModifier() {
-        return new Modifier(Keyword.SYNCHRONIZED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier nativeModifier() {
-        return new Modifier(Keyword.NATIVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier strictfpModifier() {
-        return new Modifier(Keyword.STRICTFP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier transitiveModifier() {
-        return new Modifier(Keyword.TRANSITIVE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier sealedModifier() {
-        return new Modifier(Keyword.SEALED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Modifier nonSealedModifier() {
-        return new Modifier(Keyword.NON_SEALED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The Java modifier keywords.
      */
     public enum Keyword {
+
         DEFAULT("default"),
         PUBLIC("public"),
         PROTECTED("protected"),
@@ -119,11 +119,8 @@ public class Modifier extends Node {
             this.codeRepresentation = codeRepresentation;
         }
 
-        /**
-         * @return the Java keyword represented by this enum constant.
-         */
         public String asString() {
-            return codeRepresentation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -151,48 +148,38 @@ public class Modifier extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Keyword getKeyword() {
-        return keyword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Modifier setKeyword(final Keyword keyword) {
-        assertNotNull(keyword);
-        if (keyword == this.keyword) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.KEYWORD, this.keyword, keyword);
-        this.keyword = keyword;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Utility method that instantiaties "Modifier"s for the keywords,
-     * and puts them in a NodeList.
-     */
     public static NodeList<Modifier> createModifierList(Modifier.Keyword... modifiers) {
-        return Arrays.stream(modifiers).map(Modifier::new).collect(toNodeList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Modifier clone() {
-        return (Modifier) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ModifierMetaModel getMetaModel() {
-        return JavaParserMetaModel.modifierMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

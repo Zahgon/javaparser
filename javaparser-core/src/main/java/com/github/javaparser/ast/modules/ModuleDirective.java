@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.modules;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -54,201 +53,212 @@ public abstract class ModuleDirective extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ModuleDirective clone() {
-        return (ModuleDirective) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleExportsStmt() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleExportsDirective asModuleExportsStmt() {
-        throw new IllegalStateException(f("%s is not an ModuleExportsDirective", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleOpensStmt() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleOpensDirective asModuleOpensStmt() {
-        throw new IllegalStateException(f("%s is not an ModuleOpensDirective", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleProvidesStmt() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleProvidesDirective asModuleProvidesStmt() {
-        throw new IllegalStateException(f("%s is not an ModuleProvidesDirective", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleRequiresStmt() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleRequiresDirective asModuleRequiresStmt() {
-        throw new IllegalStateException(f("%s is not an ModuleRequiresDirective", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleUsesStmt() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleUsesDirective asModuleUsesStmt() {
-        throw new IllegalStateException(f("%s is not an ModuleUsesDirective", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleExportsStmt(Consumer<ModuleExportsDirective> action) {}
+    public void ifModuleExportsStmt(Consumer<ModuleExportsDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleOpensStmt(Consumer<ModuleOpensDirective> action) {}
+    public void ifModuleOpensStmt(Consumer<ModuleOpensDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleProvidesStmt(Consumer<ModuleProvidesDirective> action) {}
+    public void ifModuleProvidesStmt(Consumer<ModuleProvidesDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleRequiresStmt(Consumer<ModuleRequiresDirective> action) {}
+    public void ifModuleRequiresStmt(Consumer<ModuleRequiresDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleUsesStmt(Consumer<ModuleUsesDirective> action) {}
+    public void ifModuleUsesStmt(Consumer<ModuleUsesDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleExportsDirective> toModuleExportsStmt() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleOpensDirective> toModuleOpensStmt() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleProvidesDirective> toModuleProvidesStmt() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleRequiresDirective> toModuleRequiresStmt() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleUsesDirective> toModuleUsesStmt() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleExportsDirective() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleExportsDirective asModuleExportsDirective() {
-        throw new IllegalStateException(f(
-                "%s is not ModuleExportsDirective, it is %s",
-                this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleExportsDirective> toModuleExportsDirective() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleExportsDirective(Consumer<ModuleExportsDirective> action) {}
+    public void ifModuleExportsDirective(Consumer<ModuleExportsDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleOpensDirective() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleOpensDirective asModuleOpensDirective() {
-        throw new IllegalStateException(f(
-                "%s is not ModuleOpensDirective, it is %s",
-                this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleOpensDirective> toModuleOpensDirective() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleOpensDirective(Consumer<ModuleOpensDirective> action) {}
+    public void ifModuleOpensDirective(Consumer<ModuleOpensDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleProvidesDirective() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleProvidesDirective asModuleProvidesDirective() {
-        throw new IllegalStateException(f(
-                "%s is not ModuleProvidesDirective, it is %s",
-                this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleProvidesDirective> toModuleProvidesDirective() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleProvidesDirective(Consumer<ModuleProvidesDirective> action) {}
+    public void ifModuleProvidesDirective(Consumer<ModuleProvidesDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleRequiresDirective() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleRequiresDirective asModuleRequiresDirective() {
-        throw new IllegalStateException(f(
-                "%s is not ModuleRequiresDirective, it is %s",
-                this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleRequiresDirective> toModuleRequiresDirective() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleRequiresDirective(Consumer<ModuleRequiresDirective> action) {}
+    public void ifModuleRequiresDirective(Consumer<ModuleRequiresDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isModuleUsesDirective() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ModuleUsesDirective asModuleUsesDirective() {
-        throw new IllegalStateException(f(
-                "%s is not ModuleUsesDirective, it is %s", this, this.getClass().getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ModuleUsesDirective> toModuleUsesDirective() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifModuleUsesDirective(Consumer<ModuleUsesDirective> action) {}
+    public void ifModuleUsesDirective(Consumer<ModuleUsesDirective> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ModuleDirectiveMetaModel getMetaModel() {
-        return JavaParserMetaModel.moduleDirectiveMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

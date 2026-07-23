@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.core.other;
 
 import java.util.function.Function;
@@ -27,17 +26,9 @@ import java.util.function.Function;
  * Prints the LETTER and PART_LETTER tokens. They should be inserted into the grammar manually.
  */
 public class GrammarLetterGenerator {
+
     public static void main(String[] args) {
-        generate(
-                "LETTER",
-                c -> Character.isJavaIdentifierStart(c)
-                        || Character.isHighSurrogate((char) (int) c)
-                        || Character.isLowSurrogate((char) (int) c));
-        generate(
-                "PART_LETTER",
-                c -> Character.isJavaIdentifierPart(c)
-                        || Character.isHighSurrogate((char) (int) c)
-                        || Character.isLowSurrogate((char) (int) c));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void generate(String tokenName, Function<Integer, Boolean> f) {

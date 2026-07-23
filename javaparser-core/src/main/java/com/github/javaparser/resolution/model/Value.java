@@ -39,24 +39,20 @@ public class Value {
         this.name = name;
     }
 
-    /**
-     * Create a Value from a ValueDeclaration.
-     */
     public static Value from(ResolvedValueDeclaration decl) {
-        ResolvedType type = decl.getType();
-        return new Value(type, decl.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Value{" + "type=" + type + ", name='" + name + '\'' + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

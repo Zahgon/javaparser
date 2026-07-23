@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.declarations;
 
 import static com.github.javaparser.resolution.Navigator.demandParentNode;
-
 import com.github.javaparser.ast.AccessSpecifier;
 import com.github.javaparser.ast.Modifier;
 import com.github.javaparser.ast.Node;
@@ -41,7 +39,9 @@ import java.util.Optional;
 public class JavaParserFieldDeclaration implements ResolvedFieldDeclaration {
 
     private VariableDeclarator variableDeclarator;
+
     private com.github.javaparser.ast.body.FieldDeclaration wrappedNode;
+
     private TypeSolver typeSolver;
 
     public JavaParserFieldDeclaration(VariableDeclarator variableDeclarator, TypeSolver typeSolver) {
@@ -51,71 +51,61 @@ public class JavaParserFieldDeclaration implements ResolvedFieldDeclaration {
         this.variableDeclarator = variableDeclarator;
         this.typeSolver = typeSolver;
         if (!(demandParentNode(variableDeclarator) instanceof com.github.javaparser.ast.body.FieldDeclaration)) {
-            throw new IllegalStateException(
-                    demandParentNode(variableDeclarator).getClass().getCanonicalName());
+            throw new IllegalStateException(demandParentNode(variableDeclarator).getClass().getCanonicalName());
         }
         this.wrappedNode = (com.github.javaparser.ast.body.FieldDeclaration) demandParentNode(variableDeclarator);
     }
 
     @Override
     public ResolvedType getType() {
-        return JavaParserFacade.get(typeSolver).convert(variableDeclarator.getType(), wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return variableDeclarator.getName().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStatic() {
-        return wrappedNode.hasModifier(Modifier.Keyword.STATIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isVolatile() {
-        return wrappedNode.hasModifier(Modifier.Keyword.VOLATILE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the JavaParser node associated with this JavaParserFieldDeclaration.
-     *
-     * @return A visitable JavaParser node wrapped by this object.
-     */
     public com.github.javaparser.ast.body.FieldDeclaration getWrappedNode() {
-        return wrappedNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableDeclarator getVariableDeclarator() {
-        return variableDeclarator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "JavaParserFieldDeclaration{" + getName() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return wrappedNode.getAccessSpecifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeDeclaration declaringType() {
-        Optional<TypeDeclaration> typeDeclaration = wrappedNode.findAncestor(TypeDeclaration.class);
-        if (typeDeclaration.isPresent()) {
-            return JavaParserFacade.get(typeSolver).getTypeDeclaration(typeDeclaration.get());
-        }
-        throw new IllegalStateException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Node> toAst() {
-        return Optional.ofNullable(wrappedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

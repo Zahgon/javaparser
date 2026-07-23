@@ -29,12 +29,11 @@ import java.util.List;
  *
  * @author Federico Tomassetti
  */
-public interface ResolvedInterfaceDeclaration
-        extends ResolvedReferenceTypeDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
+public interface ResolvedInterfaceDeclaration extends ResolvedReferenceTypeDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
 
     @Override
     default boolean isInterface() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,15 +41,7 @@ public interface ResolvedInterfaceDeclaration
      */
     List<ResolvedReferenceType> getInterfacesExtended();
 
-    /**
-     * Return the list of interfaces extended directly or indirectly by this one.
-     */
     default List<ResolvedReferenceType> getAllInterfacesExtended() {
-        List<ResolvedReferenceType> interfaces = new ArrayList<>();
-        for (ResolvedReferenceType interfaceDeclaration : getInterfacesExtended()) {
-            interfaces.add(interfaceDeclaration);
-            interfaces.addAll(interfaceDeclaration.getAllInterfacesAncestors());
-        }
-        return interfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

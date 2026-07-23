@@ -23,7 +23,6 @@ package com.github.javaparser.serialization;
 import static com.github.javaparser.ast.NodeList.toNodeList;
 import static com.github.javaparser.metamodel.JavaParserMetaModel.getNodeMetaModel;
 import static com.github.javaparser.serialization.JavaParserJsonSerializer.*;
-
 import com.github.javaparser.*;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.Node;
@@ -44,16 +43,9 @@ import java.util.Optional;
  * Deserializes the JSON file that was built by {@link JavaParserJsonSerializer}.
  */
 public class JavaParserJsonDeserializer {
-    /**
-     * Deserializes json, contained by JsonReader, into AST node.
-     * The root node and all its child nodes will be deserialized.
-     * @param reader json-p reader (object-level reader, <a href="https://javaee.github.io/jsonp/">see their docs</a>)
-     * @return the root level deserialized node
-     */
+
     public Node deserializeObject(JsonReader reader) {
-        Log.info("Deserializing JSON to Node.");
-        JsonObject jsonObject = reader.readObject();
-        return deserializeObject(jsonObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,26 +63,18 @@ public class JavaParserJsonDeserializer {
     private Node deserializeObject(JsonObject nodeJson) {
         try {
             String serializedNodeType = nodeJson.getString(JsonNode.CLASS.propertyKey);
-            BaseNodeMetaModel nodeMetaModel = getNodeMetaModel(Class.forName(serializedNodeType))
-                    .orElseThrow(() -> new IllegalStateException(
-                            "Trying to deserialize an unknown node type: " + serializedNodeType));
+            BaseNodeMetaModel nodeMetaModel = getNodeMetaModel(Class.forName(serializedNodeType)).orElseThrow(() -> new IllegalStateException("Trying to deserialize an unknown node type: " + serializedNodeType));
             Map<String, Object> parameters = new HashMap<>();
             Map<String, JsonValue> deferredJsonValues = new HashMap<>();
-
             for (String name : nodeJson.keySet()) {
                 if (name.equals(JsonNode.CLASS.propertyKey)) {
                     continue;
                 }
-
-                Optional<PropertyMetaModel> optionalPropertyMetaModel =
-                        nodeMetaModel.getAllPropertyMetaModels().stream()
-                                .filter(mm -> mm.getName().equals(name))
-                                .findFirst();
+                Optional<PropertyMetaModel> optionalPropertyMetaModel = nodeMetaModel.getAllPropertyMetaModels().stream().filter(mm -> mm.getName().equals(name)).findFirst();
                 if (!optionalPropertyMetaModel.isPresent()) {
                     deferredJsonValues.put(name, nodeJson.get(name));
                     continue;
                 }
-
                 PropertyMetaModel propertyMetaModel = optionalPropertyMetaModel.get();
                 if (propertyMetaModel.isNodeList()) {
                     JsonArray nodeListJson = nodeJson.getJsonArray(name);
@@ -110,22 +94,18 @@ public class JavaParserJsonDeserializer {
                     }
                 }
             }
-
             Node node = nodeMetaModel.construct(parameters);
             // COMMENT is in the propertyKey meta model, but not required as constructor parameter.
             // Set it after construction
             if (parameters.containsKey(JsonNode.COMMENT.propertyKey)) {
                 node.setComment((Comment) parameters.get(JsonNode.COMMENT.propertyKey));
             }
-
             for (String name : deferredJsonValues.keySet()) {
                 if (!readNonMetaProperties(name, deferredJsonValues.get(name), node)) {
-                    throw new IllegalStateException(
-                            "Unknown propertyKey: " + nodeMetaModel.getQualifiedClassName() + "." + name);
+                    throw new IllegalStateException("Unknown propertyKey: " + nodeMetaModel.getQualifiedClassName() + "." + name);
                 }
             }
             setSymbolResolverIfCompilationUnit(node);
-
             return node;
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -133,53 +113,23 @@ public class JavaParserJsonDeserializer {
     }
 
     private NodeList<?> deserializeNodeList(JsonArray nodeListJson) {
-        return nodeListJson.stream()
-                .map(nodeJson -> deserializeObject((JsonObject) nodeJson))
-                .collect(toNodeList());
+        return nodeListJson.stream().map(nodeJson -> deserializeObject((JsonObject) nodeJson)).collect(toNodeList());
     }
 
-    /**
-     * Reads properties from json not included in meta model (i.e., RANGE and TOKEN_RANGE).
-     * When read, it sets the deserialized value to the node instance.
-     * @param name propertyKey name for json value
-     * @param jsonValue json value that needs to be deserialized for this propertyKey
-     * @param node instance to which the deserialized value will be set to
-     * @return true if propertyKey is read from json and set to Node instance
-     */
     protected boolean readNonMetaProperties(String name, JsonValue jsonValue, Node node) {
-        return readRange(name, jsonValue, node) || readTokenRange(name, jsonValue, node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean readRange(String name, JsonValue jsonValue, Node node) {
-        if (name.equals(JsonNode.RANGE.propertyKey)) {
-            JsonObject jsonObject = (JsonObject) jsonValue;
-            Position begin = new Position(
-                    jsonObject.getInt(JsonRange.BEGIN_LINE.propertyKey),
-                    jsonObject.getInt(JsonRange.BEGIN_COLUMN.propertyKey));
-            Position end = new Position(
-                    jsonObject.getInt(JsonRange.END_LINE.propertyKey),
-                    jsonObject.getInt(JsonRange.END_COLUMN.propertyKey));
-            node.setRange(new Range(begin, end));
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean readTokenRange(String name, JsonValue jsonValue, Node node) {
-        if (name.equals(JsonNode.TOKEN_RANGE.propertyKey)) {
-            JsonObject jsonObject = (JsonObject) jsonValue;
-            JavaToken begin = readToken(JsonTokenRange.BEGIN_TOKEN.propertyKey, jsonObject);
-            JavaToken end = readToken(JsonTokenRange.END_TOKEN.propertyKey, jsonObject);
-            node.setTokenRange(new TokenRange(begin, end));
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected JavaToken readToken(String name, JsonObject jsonObject) {
-        JsonObject tokenJson = jsonObject.getJsonObject(name);
-        return new JavaToken(
-                tokenJson.getInt(JsonToken.KIND.propertyKey), tokenJson.getString(JsonToken.TEXT.propertyKey));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,12 +142,9 @@ public class JavaParserJsonDeserializer {
      * @see com.github.javaparser.ParserConfiguration#ParserConfiguration()
      */
     private void setSymbolResolverIfCompilationUnit(Node node) {
-        if (node instanceof CompilationUnit
-                && StaticJavaParser.getConfiguration().getSymbolResolver().isPresent()) {
+        if (node instanceof CompilationUnit && StaticJavaParser.getConfiguration().getSymbolResolver().isPresent()) {
             CompilationUnit cu = (CompilationUnit) node;
-            cu.setData(
-                    Node.SYMBOL_RESOLVER_KEY,
-                    StaticJavaParser.getConfiguration().getSymbolResolver().get());
+            cu.setData(Node.SYMBOL_RESOLVER_KEY, StaticJavaParser.getConfiguration().getSymbolResolver().get());
         }
     }
 }

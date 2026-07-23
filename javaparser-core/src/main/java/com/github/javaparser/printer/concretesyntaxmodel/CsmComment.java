@@ -27,14 +27,11 @@ import com.github.javaparser.printer.SourcePrinter;
 public class CsmComment implements CsmElement {
 
     static void process(Comment comment, SourcePrinter printer) {
-        String content = printer.normalizeEolInTextBlock(comment.getContent());
-        printer.print(comment.getHeader());
-        printer.print(content);
-        printer.println(comment.getFooter());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        node.getComment().ifPresent(c -> process(c, printer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

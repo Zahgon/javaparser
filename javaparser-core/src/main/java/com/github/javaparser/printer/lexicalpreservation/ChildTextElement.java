@@ -38,103 +38,99 @@ public class ChildTextElement extends TextElement {
 
     @Override
     public String expand() {
-        return LexicalPreservingPrinter.print(child);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Node getChild() {
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isToken(int tokenKind) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNode(Node node) {
-        return node == child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     NodeText getNodeTextForWrappedNode() {
-        return LexicalPreservingPrinter.getOrCreateNodeText(child);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        ChildTextElement that = (ChildTextElement) o;
-        return child.equals(that.child);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return child.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ChildTextElement{" + child + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isWhiteSpace() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSpaceOrTab() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNewline() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isComment() {
-        return child instanceof Comment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSeparator() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isIdentifier() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isKeyword() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPrimitive() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLiteral() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isChildOfClass(Class<? extends Node> nodeClass) {
-        return nodeClass.isInstance(child);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     Optional<Range> getRange() {
-        return child.getRange();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(LexicalPreservingVisitor visitor) {
-        NodeText nodeText = getNodeTextForWrappedNode();
-        nodeText.getElements().forEach(element -> element.accept(visitor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

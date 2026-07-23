@@ -44,29 +44,26 @@ public class CsmMix implements CsmElement {
     }
 
     public List<CsmElement> getElements() {
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        elements.forEach(e -> e.prettyPrint(node, printer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        CsmMix csmMix = (CsmMix) o;
-        return elements != null ? elements.equals(csmMix.elements) : csmMix.elements == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return elements != null ? elements.hashCode() : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return elements.stream().map(e -> e.toString()).collect(Collectors.joining(",", "CsmMix[", "]"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

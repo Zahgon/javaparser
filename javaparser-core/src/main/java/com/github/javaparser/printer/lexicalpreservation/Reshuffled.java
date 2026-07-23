@@ -43,51 +43,45 @@ public class Reshuffled implements DifferenceElement {
 
     @Override
     public String toString() {
-        return "Reshuffled{" + nextOrder + ", previous=" + previousOrder + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Reshuffled that = (Reshuffled) o;
-        if (!previousOrder.equals(that.previousOrder)) return false;
-        return nextOrder.equals(that.nextOrder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = previousOrder.hashCode();
-        result = 31 * result + nextOrder.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CsmMix getElement() {
-        return nextOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmMix getPreviousOrder() {
-        return previousOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CsmMix getNextOrder() {
-        return nextOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAdded() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRemoved() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isKept() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -96,18 +90,14 @@ public class Reshuffled implements DifferenceElement {
      */
     @Override
     public DifferenceElement replaceEolTokens(CsmElement lineSeparator) {
-        CsmMix modifiedNextOrder = new CsmMix(replaceTokens(nextOrder.getElements(), lineSeparator));
-        CsmMix modifiedPreviousOrder = new CsmMix(replaceTokens(previousOrder.getElements(), lineSeparator));
-        return new Reshuffled(modifiedPreviousOrder, modifiedNextOrder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Replaces all eol tokens in the list by the specified line separator token
      */
     private List<CsmElement> replaceTokens(List<CsmElement> elements, CsmElement lineSeparator) {
-        return elements.stream()
-                .map(element -> isNewLineToken(element) ? lineSeparator : element)
-                .collect(Collectors.toList());
+        return elements.stream().map(element -> isNewLineToken(element) ? lineSeparator : element).collect(Collectors.toList());
     }
 
     /*

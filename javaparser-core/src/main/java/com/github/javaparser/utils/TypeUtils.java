@@ -34,14 +34,7 @@ public class TypeUtils {
      * Note that the internal forms of the binary names of Thread and Object are used.
      */
     public static String getMethodDescriptor(Method method) {
-        StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append("(");
-        for (Class<?> parameter : method.getParameterTypes()) {
-            appendDescriptor(parameter, stringBuilder);
-        }
-        stringBuilder.append(")");
-        appendDescriptor(method.getReturnType(), stringBuilder);
-        return stringBuilder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void appendDescriptor(final Class<?> clazz, final StringBuilder stringBuilder) {
@@ -54,25 +47,11 @@ public class TypeUtils {
             String descriptor = getPrimitiveTypeDescriptor(currentClass);
             stringBuilder.append(descriptor);
         } else {
-            stringBuilder
-                    .append("L")
-                    .append(currentClass.getName().replace(".", "/"))
-                    .append(";");
+            stringBuilder.append("L").append(currentClass.getName().replace(".", "/")).append(";");
         }
     }
 
     public static String getPrimitiveTypeDescriptor(final Class<?> clazz) {
-        if (clazz == Void.TYPE || clazz == Void.class) {
-            return new VoidType().toDescriptor();
-        }
-        String className = clazz.getSimpleName();
-        Optional<Primitive> prim = Primitive.byTypeName(className);
-        if (prim.isPresent()) {
-            return prim.get().toDescriptor();
-        }
-        prim = Primitive.byBoxedTypeName(className);
-        return prim.map(pType -> pType.toDescriptor())
-                .orElseThrow(
-                        () -> new IllegalArgumentException(String.format("Unknown primitive type \"%s\"", className)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

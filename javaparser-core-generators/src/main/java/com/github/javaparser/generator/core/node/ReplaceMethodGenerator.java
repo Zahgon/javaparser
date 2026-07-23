@@ -18,12 +18,10 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.generator.core.node;
 
 import static com.github.javaparser.StaticJavaParser.parseBodyDeclaration;
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
-
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
@@ -35,65 +33,21 @@ import com.github.javaparser.metamodel.PropertyMetaModel;
 import com.github.javaparser.utils.SourceRoot;
 
 public class ReplaceMethodGenerator extends NodeGenerator {
+
     public ReplaceMethodGenerator(SourceRoot sourceRoot) {
         super(sourceRoot);
     }
 
     @Override
-    protected void generateNode(
-            BaseNodeMetaModel nodeMetaModel, CompilationUnit nodeCu, ClassOrInterfaceDeclaration nodeCoid) {
-        MethodDeclaration replaceNodeMethod =
-                (MethodDeclaration) parseBodyDeclaration("public boolean replace(Node node, Node replacementNode) {}");
-        nodeCu.addImport(Node.class);
-        annotateWhenOverridden(nodeMetaModel, replaceNodeMethod);
-
-        final BlockStmt body = replaceNodeMethod.getBody().get();
-
-        body.addStatement("if (node == null) { return false; }");
-
-        int numberPropertiesDeclared = 0;
-        for (PropertyMetaModel property : nodeMetaModel.getDeclaredPropertyMetaModels()) {
-            if (!property.isNode()) {
-                continue;
-            }
-            String check;
-            if (property.isNodeList()) {
-                check = nodeListCheck(property);
-            } else {
-                check = attributeCheck(property, property.getSetterMethodName());
-            }
-            if (property.isOptional()) {
-                check = f("if (%s != null) { %s }", property.getName(), check);
-            }
-            body.addStatement(check);
-            numberPropertiesDeclared++;
-        }
-        if (nodeMetaModel.getSuperNodeMetaModel().isPresent()) {
-            body.addStatement("return super.replace(node, replacementNode);");
-        } else {
-            body.addStatement("return false;");
-        }
-
-        if (!nodeMetaModel.isRootNode() && numberPropertiesDeclared == 0) {
-            removeMethodWithSameSignature(nodeCoid, replaceNodeMethod);
-        } else {
-            addOrReplaceWhenSameSignature(nodeCoid, replaceNodeMethod);
-        }
+    protected void generateNode(BaseNodeMetaModel nodeMetaModel, CompilationUnit nodeCu, ClassOrInterfaceDeclaration nodeCoid) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String attributeCheck(PropertyMetaModel property, String attributeSetterName) {
-        return f(
-                "if (node == %s) {" + "    %s((%s) replacementNode);" + "    return true;\n" + "}",
-                property.getName(), attributeSetterName, property.getTypeName());
+        return f("if (node == %s) {" + "    %s((%s) replacementNode);" + "    return true;\n" + "}", property.getName(), attributeSetterName, property.getTypeName());
     }
 
     private String nodeListCheck(PropertyMetaModel property) {
-        return f(
-                "for (int i = 0; i < %s.size(); i++) {" + "  if (%s.get(i) == node) {"
-                        + "    %s.set(i, (%s) replacementNode);"
-                        + "    return true;"
-                        + "  }"
-                        + "}",
-                property.getName(), property.getName(), property.getName(), property.getTypeName());
+        return f("for (int i = 0; i < %s.size(); i++) {" + "  if (%s.get(i) == node) {" + "    %s.set(i, (%s) replacementNode);" + "    return true;" + "  }" + "}", property.getName(), property.getName(), property.getName(), property.getTypeName());
     }
 }

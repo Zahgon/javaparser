@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes.modifiers;
 
 import static com.github.javaparser.ast.Modifier.Keyword.FINAL;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 
@@ -30,15 +29,11 @@ import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
  */
 public interface NodeWithFinalModifier<N extends Node> extends NodeWithModifiers<N> {
 
-    /**
-     * @return true, if the modifier {@code final} is explicitly added to this node. If the node is implicitly final
-     * without an explicit modifier (e.g. records, and components of a record), this method should be overridden.
-     */
     default boolean isFinal() {
-        return hasModifier(FINAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default N setFinal(boolean set) {
-        return setModifier(FINAL, set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -38,48 +37,13 @@ public class WhileStatementContext extends StatementContext<WhileStmt> {
         super(wrappedNode, typeSolver);
     }
 
-    /**
-     *  The following rules apply to a statement while (e) S:
-     *  - A pattern variable introduced by e when true is definitely matched at S.
-     *
-     *  https://docs.oracle.com/javase/specs/jls/se22/html/jls-6.html#jls-6.3.2.3
-     */
     @Override
     public List<TypePatternExpr> typePatternExprsExposedToChild(Node child) {
-        List<TypePatternExpr> results = new LinkedList<>();
-
-        boolean givenNodeIsWithinBody = wrappedNode.getBody().containsWithinRange(child);
-        if (givenNodeIsWithinBody) {
-            PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
-            Expression condition = wrappedNode.getCondition();
-            PatternVariableResult patternsInScope = condition.accept(variableVisitor, null);
-
-            results.addAll(patternsInScope.getVariablesIntroducedIfTrue());
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The following rules apply to a statement while (e) S:
-     * - A pattern variable is introduced by while (e) S iff
-     *   (i) it is introduced by e when false and
-     *   (ii) S does not contain a reachable break statement for which the while statement is the break target
-     *
-     * https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.3.2.3
-     */
     @Override
     public List<TypePatternExpr> getIntroducedTypePatterns() {
-        List<TypePatternExpr> results = new LinkedList<>();
-
-        if (!NormalCompletionVisitor.containsCorrespondingBreak(wrappedNode)) {
-            Expression condition = wrappedNode.getCondition();
-            PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
-            PatternVariableResult patternsInScope = condition.accept(variableVisitor, null);
-
-            results.addAll(patternsInScope.getVariablesIntroducedIfFalse());
-        }
-
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

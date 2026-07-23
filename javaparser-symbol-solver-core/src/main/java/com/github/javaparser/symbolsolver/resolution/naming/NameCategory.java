@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.naming;
 
 /**
@@ -30,6 +29,7 @@ package com.github.javaparser.symbolsolver.resolution.naming;
  * See JLS 6.5 (https://docs.oracle.com/javase/specs/jls/se10/html/jls-6.html#jls-6.5)
  */
 public enum NameCategory {
+
     MODULE_NAME(false),
     PACKAGE_NAME(false),
     TYPE_NAME(false),
@@ -45,23 +45,15 @@ public enum NameCategory {
         this.needDisambiguation = needDisambiguation;
     }
 
-    /**
-     * Certain category include two or more unambiguous categories.
-     * These ambiguous categories are recognized solely through a syntactic process. In order to disambiguate them
-     * a semantic process (i.e., consider the symbols which are actually visible in a given context) is needed.
-     */
     public boolean isNeedingDisambiguation() {
-        return needDisambiguation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is the given name acceptable for the given category?
-     */
     public boolean isNameAcceptable(String name) {
-        return this != TYPE_NAME || !name.equals("var");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isValid() {
-        return this != COMPILATION_ERROR;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

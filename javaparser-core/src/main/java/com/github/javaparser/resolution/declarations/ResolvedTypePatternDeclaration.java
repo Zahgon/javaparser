@@ -34,20 +34,20 @@ public interface ResolvedTypePatternDeclaration extends ResolvedValueDeclaration
 
     @Override
     default boolean isTypePattern() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default ResolvedTypePatternDeclaration asTypePattern() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean hasName() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String describeType() {
-        return getType().describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,20 +31,7 @@ import com.github.javaparser.utils.Utils;
 public interface Change {
 
     default boolean evaluate(CsmConditional csmConditional, Node node) {
-        switch (csmConditional.getCondition()) {
-            case FLAG:
-                return csmConditional.getProperties().stream().anyMatch(p -> (Boolean) getValue(p, node));
-            case IS_NOT_EMPTY:
-                return !Utils.valueIsNullOrEmpty(getValue(csmConditional.getProperty(), node));
-            case IS_EMPTY:
-                return Utils.valueIsNullOrEmpty(getValue(csmConditional.getProperty(), node));
-            case IS_PRESENT:
-                return !Utils.valueIsNullOrEmptyStringOrOptional(getValue(csmConditional.getProperty(), node))
-                        && !isEvaluatedOnDerivedProperty(csmConditional.getProperty());
-            default:
-                throw new UnsupportedOperationException(
-                        "" + csmConditional.getProperty() + " " + csmConditional.getCondition());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -89,17 +76,7 @@ public interface Change {
      * but the validation condition must not be checked.
      */
     default boolean isEvaluatedOnDerivedProperty(ObservableProperty property) {
-        ObservableProperty currentProperty = getProperty();
-        /*
-         * By convention we admit that the derived property is suffixed with the name of
-         * the property it derives from (e.g. EXPRESSION_BODY which matches an
-         * expression would derive from BODY which matches a list of expressions), so we
-         * could deduce that EXPRESSION_BODY and BODY actually represent the same
-         * field but the validation condition must not be checked.
-         * Be careful because NoChange property must not affect this evaluation.
-         */
-        return currentProperty != null
-                && (property.isDerived() && property.name().endsWith(currentProperty.name()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*

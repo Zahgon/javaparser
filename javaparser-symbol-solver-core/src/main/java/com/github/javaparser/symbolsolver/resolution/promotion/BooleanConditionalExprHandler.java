@@ -17,7 +17,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.promotion;
 
 import com.github.javaparser.resolution.promotion.ConditionalExprHandler;
@@ -30,7 +29,9 @@ import com.github.javaparser.resolution.types.ResolvedType;
  * Otherwise, the conditional expression has type boolean.
  */
 public class BooleanConditionalExprHandler implements ConditionalExprHandler {
+
     ResolvedType thenExpr;
+
     ResolvedType elseExpr;
 
     public BooleanConditionalExprHandler(ResolvedType thenExpr, ResolvedType elseExpr) {
@@ -40,9 +41,6 @@ public class BooleanConditionalExprHandler implements ConditionalExprHandler {
 
     @Override
     public ResolvedType resolveType() {
-        if (thenExpr.isReferenceType() && elseExpr.isReferenceType()) {
-            return thenExpr.asReferenceType();
-        }
-        return thenExpr.isPrimitive() ? thenExpr : elseExpr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

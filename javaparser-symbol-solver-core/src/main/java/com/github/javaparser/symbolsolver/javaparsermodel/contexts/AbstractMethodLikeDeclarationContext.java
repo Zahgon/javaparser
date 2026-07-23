@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -45,9 +44,7 @@ import java.util.Optional;
 /**
  * @author Federico Tomassetti
  */
-public abstract class AbstractMethodLikeDeclarationContext<
-                T extends Node & NodeWithParameters<T> & NodeWithTypeParameters<T>>
-        extends AbstractJavaParserContext<T> {
+public abstract class AbstractMethodLikeDeclarationContext<T extends Node & NodeWithParameters<T> & NodeWithTypeParameters<T>> extends AbstractJavaParserContext<T> {
 
     public AbstractMethodLikeDeclarationContext(T wrappedNode, TypeSolver typeSolver) {
         super(wrappedNode, typeSolver);
@@ -55,78 +52,26 @@ public abstract class AbstractMethodLikeDeclarationContext<
 
     @Override
     public final SymbolReference<? extends ResolvedValueDeclaration> solveSymbol(String name) {
-        for (Parameter parameter : wrappedNode.getParameters()) {
-            SymbolDeclarator sb = JavaParserFactory.getSymbolDeclarator(parameter, typeSolver);
-            SymbolReference<? extends ResolvedValueDeclaration> symbolReference =
-                    AbstractJavaParserContext.solveWith(sb, name);
-            if (symbolReference.isSolved()) {
-                return symbolReference;
-            }
-        }
-
-        // if nothing is found we should ask the parent context
-        return solveSymbolInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Optional<ResolvedType> solveGenericType(String name) {
-        // First check if the method-like declaration has type parameters defined.
-        // For example: {@code public <T> boolean containsAll(Collection<T> c);}
-        for (TypeParameter tp : wrappedNode.getTypeParameters()) {
-            if (tp.getName().getId().equals(name)) {
-                return Optional.of(new ResolvedTypeVariable(new JavaParserTypeParameter(tp, typeSolver)));
-            }
-        }
-
-        // If no generic types on the method declaration, continue to solve elsewhere as usual.
-        return solveGenericTypeInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Optional<Value> solveSymbolAsValue(String name) {
-        for (Parameter parameter : wrappedNode.getParameters()) {
-            SymbolDeclarator sb = JavaParserFactory.getSymbolDeclarator(parameter, typeSolver);
-            Optional<Value> symbolReference = solveWithAsValue(sb, name);
-            if (symbolReference.isPresent()) {
-                // Perform parameter type substitution as needed
-                return symbolReference;
-            }
-        }
-
-        // if nothing is found we should ask the parent context
-        return solveSymbolAsValueInParentContext(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final SymbolReference<ResolvedTypeDeclaration> solveType(String name, List<ResolvedType> typeArguments) {
-        // TODO: Is null check required?
-        if (wrappedNode.getTypeParameters() != null) {
-            for (TypeParameter tp : wrappedNode.getTypeParameters()) {
-                if (tp.getName().getId().equals(name)) {
-                    return SymbolReference.solved(new JavaParserTypeParameter(tp, typeSolver));
-                }
-            }
-        }
-
-        // Local types
-        List<TypeDeclaration> localTypes = wrappedNode.findAll(TypeDeclaration.class);
-        for (TypeDeclaration<?> localType : localTypes) {
-            if (localType.getName().getId().equals(name)) {
-                return SymbolReference.solved(JavaParserFacade.get(typeSolver).getTypeDeclaration(localType));
-            }
-            if (name.startsWith(String.format("%s.", localType.getName()))) {
-                return JavaParserFactory.getContext(localType, typeSolver)
-                        .solveType(name.substring(localType.getName().getId().length() + 1));
-            }
-        }
-
-        return solveTypeInParentContext(name, typeArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public final SymbolReference<ResolvedMethodDeclaration> solveMethod(
-            String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
-        // TODO: Document why staticOnly is forced to be false.
-        return solveMethodInParentContext(name, argumentsTypes, false);
+    public final SymbolReference<ResolvedMethodDeclaration> solveMethod(String name, List<ResolvedType> argumentsTypes, boolean staticOnly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

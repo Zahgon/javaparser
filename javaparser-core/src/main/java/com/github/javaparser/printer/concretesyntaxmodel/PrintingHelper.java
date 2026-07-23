@@ -25,16 +25,6 @@ import com.github.javaparser.printer.Stringable;
 class PrintingHelper {
 
     static String printToString(Object value) {
-        if (value instanceof Stringable) {
-            return ((Stringable) value).asString();
-        }
-        if (value instanceof Enum) {
-            return ((Enum) value).name().toLowerCase();
-        } else {
-            if (value != null) {
-                return value.toString();
-            }
-        }
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

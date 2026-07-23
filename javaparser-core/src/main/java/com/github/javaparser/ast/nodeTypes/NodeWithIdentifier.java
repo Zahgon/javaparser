@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes;
 
 import static com.github.javaparser.utils.Utils.assertNonEmpty;
-
 import com.github.javaparser.ast.Node;
 
 public interface NodeWithIdentifier<N extends Node> {
@@ -31,11 +30,10 @@ public interface NodeWithIdentifier<N extends Node> {
     N setIdentifier(String identifier);
 
     default String getId() {
-        return getIdentifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default N setId(String identifier) {
-        assertNonEmpty(identifier);
-        return setIdentifier(identifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

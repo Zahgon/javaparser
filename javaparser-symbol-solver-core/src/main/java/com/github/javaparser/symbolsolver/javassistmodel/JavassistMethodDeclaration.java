@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javassistmodel;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -41,8 +40,11 @@ import javassist.CtMethod;
  * @author Federico Tomassetti
  */
 public class JavassistMethodDeclaration implements ResolvedMethodDeclaration, TypeVariableResolutionCapability {
+
     private CtMethod ctMethod;
+
     private TypeSolver typeSolver;
+
     private final JavassistMethodLikeDeclarationAdapter methodLikeAdaper;
 
     public JavassistMethodDeclaration(CtMethod ctMethod, TypeSolver typeSolver) {
@@ -53,95 +55,95 @@ public class JavassistMethodDeclaration implements ResolvedMethodDeclaration, Ty
 
     @Override
     public boolean isDefaultMethod() {
-        return ctMethod.getDeclaringClass().isInterface() && !isAbstract();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStatic() {
-        return Modifier.isStatic(ctMethod.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "JavassistMethodDeclaration{" + "ctMethod=" + ctMethod + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return ctMethod.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceTypeDeclaration declaringType() {
-        return JavassistFactory.toTypeDeclaration(ctMethod.getDeclaringClass(), typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getReturnType() {
-        return methodLikeAdaper.getReturnType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfParams() {
-        return methodLikeAdaper.getNumberOfParams();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedParameterDeclaration getParam(int i) {
-        return methodLikeAdaper.getParam(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodUsage getUsage(Node node) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodUsage resolveTypeVariables(Context context, List<ResolvedType> parameterTypes) {
-        return new MethodDeclarationCommonLogic(this, typeSolver).resolveTypeVariables(context, parameterTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAbstract() {
-        return Modifier.isAbstract(ctMethod.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        return methodLikeAdaper.getTypeParameters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return JavassistFactory.modifiersToAccessLevel(ctMethod.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfSpecifiedExceptions() {
-        return methodLikeAdaper.getNumberOfSpecifiedExceptions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getSpecifiedException(int index) {
-        return methodLikeAdaper.getSpecifiedException(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toDescriptor() {
-        return ctMethod.getMethodInfo().getDescriptor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

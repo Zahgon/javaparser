@@ -21,7 +21,6 @@
 package com.github.javaparser.printer.configuration;
 
 import static com.github.javaparser.utils.Utils.*;
-
 import com.github.javaparser.printer.PrettyPrinter;
 import com.github.javaparser.printer.configuration.DefaultPrinterConfiguration.ConfigOption;
 import com.github.javaparser.printer.configuration.Indentation.IndentType;
@@ -50,15 +49,11 @@ public class PrettyPrinterConfiguration implements PrinterConfiguration {
      * returns the indentation parameters
      */
     public Indentation getIndentation() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.INDENTATION))
-                .get()
-                .asValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PrettyPrinterConfiguration setIndentation(Indentation indentation) {
-        wrappedConfiguration.addOption(new DefaultConfigurationOption(ConfigOption.INDENTATION, indentation));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,188 +125,103 @@ public class PrettyPrinterConfiguration implements PrinterConfiguration {
     }
 
     public boolean isOrderImports() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.ORDER_IMPORTS))
-                .isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPrintComments() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.PRINT_COMMENTS))
-                .isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIgnoreComments() {
-        return !wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.PRINT_COMMENTS))
-                .isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSpaceAroundOperators() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.SPACE_AROUND_OPERATORS))
-                .isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPrintJavadoc() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.PRINT_JAVADOC))
-                .isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isColumnAlignParameters() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.COLUMN_ALIGN_PARAMETERS))
-                .isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isColumnAlignFirstMethodChain() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.COLUMN_ALIGN_FIRST_METHOD_CHAIN))
-                .isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIndentCaseInSwitch() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.INDENT_CASE_IN_SWITCH))
-                .isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When true, all comments will be printed, unless printJavadoc is false, then only line and block comments will be
-     * printed.
-     */
     public PrettyPrinterConfiguration setPrintComments(boolean printComments) {
-        wrappedConfiguration = printComments
-                ? addOption(new DefaultConfigurationOption(ConfigOption.PRINT_COMMENTS))
-                : removeOption(new DefaultConfigurationOption(ConfigOption.PRINT_COMMENTS));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When true, Javadoc will be printed.
-     */
     public PrettyPrinterConfiguration setPrintJavadoc(boolean printJavadoc) {
-        wrappedConfiguration = printJavadoc
-                ? addOption(new DefaultConfigurationOption(ConfigOption.PRINT_JAVADOC))
-                : removeOption(new DefaultConfigurationOption(ConfigOption.PRINT_JAVADOC));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set if there should be spaces between operators
-     */
     public PrettyPrinterConfiguration setSpaceAroundOperators(boolean spaceAroundOperators) {
-        wrappedConfiguration = spaceAroundOperators
-                ? addOption(new DefaultConfigurationOption(ConfigOption.SPACE_AROUND_OPERATORS))
-                : removeOption(new DefaultConfigurationOption(ConfigOption.SPACE_AROUND_OPERATORS));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PrettyPrinterConfiguration setColumnAlignParameters(boolean columnAlignParameters) {
-        wrappedConfiguration = columnAlignParameters
-                ? addOption(new DefaultConfigurationOption(ConfigOption.COLUMN_ALIGN_PARAMETERS))
-                : removeOption(new DefaultConfigurationOption(ConfigOption.COLUMN_ALIGN_PARAMETERS));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PrettyPrinterConfiguration setColumnAlignFirstMethodChain(boolean columnAlignFirstMethodChain) {
-        wrappedConfiguration = columnAlignFirstMethodChain
-                ? addOption(new DefaultConfigurationOption(ConfigOption.COLUMN_ALIGN_FIRST_METHOD_CHAIN))
-                : removeOption(new DefaultConfigurationOption(ConfigOption.COLUMN_ALIGN_FIRST_METHOD_CHAIN));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PrettyPrinterConfiguration setIndentCaseInSwitch(boolean indentInSwitch) {
-        wrappedConfiguration = indentInSwitch
-                ? addOption(new DefaultConfigurationOption(ConfigOption.INDENT_CASE_IN_SWITCH))
-                : removeOption(new DefaultConfigurationOption(ConfigOption.INDENT_CASE_IN_SWITCH));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEndOfLineCharacter() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.END_OF_LINE_CHARACTER))
-                .get()
-                .asValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the character to append when a line should end. Example values: "\n", "\r\n", "".
-     */
     public PrettyPrinterConfiguration setEndOfLineCharacter(String endOfLineCharacter) {
-        addOption(new DefaultConfigurationOption(ConfigOption.END_OF_LINE_CHARACTER, endOfLineCharacter));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When true, orders imports by alphabetically.
-     */
     public PrettyPrinterConfiguration setOrderImports(boolean orderImports) {
-        wrappedConfiguration = orderImports
-                ? addOption(new DefaultConfigurationOption(ConfigOption.ORDER_IMPORTS))
-                : removeOption(new DefaultConfigurationOption(ConfigOption.ORDER_IMPORTS));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxEnumConstantsToAlignHorizontally() {
-        return wrappedConfiguration
-                .get(new DefaultConfigurationOption(ConfigOption.MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY))
-                .get()
-                .asInteger();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * By default enum constants get aligned like this:
-     * <pre>
-     *     enum X {
-     *        A, B, C, D
-     *     }
-     * </pre>
-     * until the amount of constants passes this currentValue (5 by default).
-     * Then they get aligned like this:
-     * <pre>
-     *     enum X {
-     *        A,
-     *        B,
-     *        C,
-     *        D,
-     *        E,
-     *        F,
-     *        G
-     *     }
-     * </pre>
-     * Set it to a large number to always align horizontally.
-     * Set it to 1 or less to always align vertically.
-     */
     public PrettyPrinterConfiguration setMaxEnumConstantsToAlignHorizontally(int maxEnumConstantsToAlignHorizontally) {
-        addOption(new DefaultConfigurationOption(
-                ConfigOption.MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY, maxEnumConstantsToAlignHorizontally));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PrinterConfiguration addOption(ConfigurationOption option) {
-        return wrappedConfiguration.addOption(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isActivated(ConfigurationOption option) {
-        return wrappedConfiguration.isActivated(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<ConfigurationOption> get(ConfigurationOption option) {
-        return wrappedConfiguration.get(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<ConfigurationOption> get() {
-        return wrappedConfiguration.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PrinterConfiguration removeOption(ConfigurationOption option) {
-        return wrappedConfiguration.removeOption(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

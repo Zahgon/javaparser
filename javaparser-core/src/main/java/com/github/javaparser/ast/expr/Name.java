@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.expr;
 
 import static com.github.javaparser.utils.Utils.assertNonEmpty;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -84,120 +83,77 @@ public class Name extends Node implements NodeWithIdentifier<Name> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public String getIdentifier() {
-        return identifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Name setIdentifier(final String identifier) {
-        assertNonEmpty(identifier);
-        if (identifier.equals(this.identifier)) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.IDENTIFIER, this.identifier, identifier);
-        this.identifier = identifier;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the complete qualified name. Only the identifiers and the dots, so no comments or whitespace.
-     */
     public String asString() {
-        if (qualifier != null) {
-            return qualifier.asString() + "." + identifier;
-        }
-        return identifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasQualifier() {
-        return qualifier != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Optional<Name> getQualifier() {
-        return Optional.ofNullable(qualifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public Name setQualifier(final Name qualifier) {
-        if (qualifier == this.qualifier) {
-            return this;
-        }
-        notifyPropertyChange(ObservableProperty.QUALIFIER, this.qualifier, qualifier);
-        if (this.qualifier != null) this.qualifier.setParentNode(null);
-        this.qualifier = qualifier;
-        setAsParentNodeOf(qualifier);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        if (qualifier != null) {
-            if (node == qualifier) {
-                removeQualifier();
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public Name removeQualifier() {
-        return setQualifier((Name) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Name clone() {
-        return (Name) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public NameMetaModel getMetaModel() {
-        return JavaParserMetaModel.nameMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        if (qualifier != null) {
-            if (node == qualifier) {
-                setQualifier((Name) replacementNode);
-                return true;
-            }
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * A top level name is a name that is not contained in a larger Name instance.
-     */
     public boolean isTopLevel() {
-        return !isInternal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * An internal name is a name that constitutes a part of a larger Name instance.
-     */
     public boolean isInternal() {
-        return getParentNode().filter(parent -> parent instanceof Name).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

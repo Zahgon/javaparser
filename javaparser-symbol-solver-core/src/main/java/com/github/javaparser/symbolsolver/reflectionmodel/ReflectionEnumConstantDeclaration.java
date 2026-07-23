@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -31,6 +30,7 @@ import java.lang.reflect.Field;
 public class ReflectionEnumConstantDeclaration implements ResolvedEnumConstantDeclaration {
 
     private Field enumConstant;
+
     private TypeSolver typeSolver;
 
     public ReflectionEnumConstantDeclaration(Field enumConstant, TypeSolver typeSolver) {
@@ -43,13 +43,11 @@ public class ReflectionEnumConstantDeclaration implements ResolvedEnumConstantDe
 
     @Override
     public String getName() {
-        return enumConstant.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedType getType() {
-        Class<?> enumClass = enumConstant.getDeclaringClass();
-        ResolvedReferenceTypeDeclaration typeDeclaration = new ReflectionEnumDeclaration(enumClass, typeSolver);
-        return new ReferenceTypeImpl(typeDeclaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

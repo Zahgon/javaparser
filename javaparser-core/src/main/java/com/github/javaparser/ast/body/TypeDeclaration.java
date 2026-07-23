@@ -22,7 +22,6 @@ package com.github.javaparser.ast.body;
 
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import static java.util.stream.Collectors.toList;
-
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.*;
 import com.github.javaparser.ast.expr.AnnotationExpr;
@@ -47,13 +46,7 @@ import java.util.function.Consumer;
  *
  * @author Julio Vilmar Gesser
  */
-public abstract class TypeDeclaration<T extends TypeDeclaration<?>> extends BodyDeclaration<T>
-        implements NodeWithSimpleName<T>,
-                NodeWithJavadoc<T>,
-                NodeWithMembers<T>,
-                NodeWithAccessModifiers<T>,
-                NodeWithStaticModifier<T>,
-                NodeWithStrictfpModifier<T> {
+public abstract class TypeDeclaration<T extends TypeDeclaration<?>> extends BodyDeclaration<T> implements NodeWithSimpleName<T>, NodeWithJavadoc<T>, NodeWithMembers<T>, NodeWithAccessModifiers<T>, NodeWithStaticModifier<T>, NodeWithStrictfpModifier<T> {
 
     private SimpleName name;
 
@@ -70,11 +63,7 @@ public abstract class TypeDeclaration<T extends TypeDeclaration<?>> extends Body
     }
 
     @AllFieldsConstructor
-    public TypeDeclaration(
-            NodeList<Modifier> modifiers,
-            NodeList<AnnotationExpr> annotations,
-            SimpleName name,
-            NodeList<BodyDeclaration<?>> members) {
+    public TypeDeclaration(NodeList<Modifier> modifiers, NodeList<AnnotationExpr> annotations, SimpleName name, NodeList<BodyDeclaration<?>> members) {
         this(null, modifiers, annotations, name, members);
     }
 
@@ -82,12 +71,7 @@ public abstract class TypeDeclaration<T extends TypeDeclaration<?>> extends Body
      * This constructor is used by the parser and is considered private.
      */
     @Generated("com.github.javaparser.generator.core.node.MainConstructorGenerator")
-    public TypeDeclaration(
-            TokenRange tokenRange,
-            NodeList<Modifier> modifiers,
-            NodeList<AnnotationExpr> annotations,
-            SimpleName name,
-            NodeList<BodyDeclaration<?>> members) {
+    public TypeDeclaration(TokenRange tokenRange, NodeList<Modifier> modifiers, NodeList<AnnotationExpr> annotations, SimpleName name, NodeList<BodyDeclaration<?>> members) {
         super(tokenRange, annotations);
         setModifiers(modifiers);
         setName(name);
@@ -95,206 +79,105 @@ public abstract class TypeDeclaration<T extends TypeDeclaration<?>> extends Body
         customInitialization();
     }
 
-    /**
-     * Adds the given declaration to the specified type.
-     *
-     * @param decl member declaration
-     */
     public T addMember(BodyDeclaration<?> decl) {
-        NodeList<BodyDeclaration<?>> members = getMembers();
-        members.add(decl);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<BodyDeclaration<?>> getMembers() {
-        return members;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the modifiers of this type declaration.
-     *
-     * @return modifiers
-     * @see Modifier
-     */
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public NodeList<Modifier> getModifiers() {
-        return modifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     @SuppressWarnings("unchecked")
     public T setMembers(final NodeList<BodyDeclaration<?>> members) {
-        assertNotNull(members);
-        if (members == this.members) {
-            return (T) this;
-        }
-        notifyPropertyChange(ObservableProperty.MEMBERS, this.members, members);
-        if (this.members != null) this.members.setParentNode(null);
-        this.members = members;
-        setAsParentNodeOf(members);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     @SuppressWarnings("unchecked")
     public T setModifiers(final NodeList<Modifier> modifiers) {
-        assertNotNull(modifiers);
-        if (modifiers == this.modifiers) {
-            return (T) this;
-        }
-        notifyPropertyChange(ObservableProperty.MODIFIERS, this.modifiers, modifiers);
-        if (this.modifiers != null) this.modifiers.setParentNode(null);
-        this.modifiers = modifiers;
-        setAsParentNodeOf(modifiers);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     @SuppressWarnings("unchecked")
     public T setName(final SimpleName name) {
-        assertNotNull(name);
-        if (name == this.name) {
-            return (T) this;
-        }
-        notifyPropertyChange(ObservableProperty.NAME, this.name, name);
-        if (this.name != null) this.name.setParentNode(null);
-        this.name = name;
-        setAsParentNodeOf(name);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
     public SimpleName getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
     public boolean remove(Node node) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < members.size(); i++) {
-            if (members.get(i) == node) {
-                members.remove(i);
-                return true;
-            }
-        }
-        for (int i = 0; i < modifiers.size(); i++) {
-            if (modifiers.get(i) == node) {
-                modifiers.remove(i);
-                return true;
-            }
-        }
-        return super.remove(node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return is this type's parent a CompilationUnit?
-     */
     public boolean isTopLevelType() {
-        return getParentNode().map(p -> p instanceof CompilationUnit).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return methods or constructors whose signatures match the passed signature.
-     */
     public List<CallableDeclaration<?>> getCallablesWithSignature(CallableDeclaration.Signature signature) {
-        return getMembers().stream()
-                .filter(m -> m instanceof CallableDeclaration)
-                .map(m -> ((CallableDeclaration<?>) m))
-                .filter(m -> m.getSignature().equals(signature))
-                .collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the fully qualified name of this type, derived only from information available in this compilation unit. (So no symbol solving happens.)
-     * If the declared type is a local class declaration, it will return Optional.empty().
-     * If the declared type is a local record declaration, it will return Optional.empty().
-     * If the declared type is not contained in a compilation unit, it will return Optional.empty().
-     * @see com.github.javaparser.ast.stmt.LocalClassDeclarationStmt
-     * @see com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt
-     */
     public Optional<String> getFullyQualifiedName() {
-        if (isTopLevelType()) {
-            return findCompilationUnit().map(cu -> cu.getPackageDeclaration()
-                    .map(pd -> pd.getNameAsString())
-                    .map(pkg -> pkg + "." + getNameAsString())
-                    .orElseGet(() -> getNameAsString()));
-        }
-        return findAncestor(TypeDeclaration.class)
-                .map(td -> (TypeDeclaration<?>) td)
-                .flatMap(td -> td.getFullyQualifiedName().map(fqn -> fqn + "." + getNameAsString()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return is this type's parent a TypeDeclaration?
-     * NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
-     */
     public boolean isNestedType() {
-        return getParentNode().map(p -> p instanceof TypeDeclaration).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TypeDeclaration<?> clone() {
-        return (TypeDeclaration<?>) accept(new CloneVisitor(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public TypeDeclarationMetaModel getMetaModel() {
-        return JavaParserMetaModel.typeDeclarationMetaModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {
-            return false;
-        }
-        for (int i = 0; i < members.size(); i++) {
-            if (members.get(i) == node) {
-                members.set(i, (BodyDeclaration) replacementNode);
-                return true;
-            }
-        }
-        for (int i = 0; i < modifiers.size(); i++) {
-            if (modifiers.get(i) == node) {
-                modifiers.set(i, (Modifier) replacementNode);
-                return true;
-            }
-        }
-        if (node == name) {
-            setName((SimpleName) replacementNode);
-            return true;
-        }
-        return super.replace(node, replacementNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTypeDeclaration() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TypeDeclaration asTypeDeclaration() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTypeDeclaration(Consumer<TypeDeclaration> action) {
-        action.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TypeDeclaration> toTypeDeclaration() {
-        return Optional.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract ResolvedReferenceTypeDeclaration resolve();

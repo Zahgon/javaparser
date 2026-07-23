@@ -127,30 +127,17 @@ public class DefaultPrinterConfiguration implements PrinterConfiguration {
 
     // contains all available options
     // an option contained in the set is considered as activated
-    private Set<ConfigurationOption> defaultOptions = new HashSet<>(Arrays.asList(
-            new DefaultConfigurationOption(ConfigOption.PRINT_COMMENTS, ConfigOption.PRINT_COMMENTS.defaultValue),
-            new DefaultConfigurationOption(ConfigOption.PRINT_JAVADOC, ConfigOption.PRINT_JAVADOC.defaultValue),
-            new DefaultConfigurationOption(
-                    ConfigOption.SPACE_AROUND_OPERATORS, ConfigOption.SPACE_AROUND_OPERATORS.defaultValue),
-            new DefaultConfigurationOption(
-                    ConfigOption.INDENT_CASE_IN_SWITCH, ConfigOption.INDENT_CASE_IN_SWITCH.defaultValue),
-            new DefaultConfigurationOption(
-                    ConfigOption.MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY,
-                    ConfigOption.MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY.defaultValue),
-            new DefaultConfigurationOption(
-                    ConfigOption.END_OF_LINE_CHARACTER, ConfigOption.END_OF_LINE_CHARACTER.defaultValue),
-            new DefaultConfigurationOption(ConfigOption.INDENTATION, ConfigOption.INDENTATION.defaultValue)));
+    private Set<ConfigurationOption> defaultOptions = new HashSet<>(Arrays.asList(new DefaultConfigurationOption(ConfigOption.PRINT_COMMENTS, ConfigOption.PRINT_COMMENTS.defaultValue), new DefaultConfigurationOption(ConfigOption.PRINT_JAVADOC, ConfigOption.PRINT_JAVADOC.defaultValue), new DefaultConfigurationOption(ConfigOption.SPACE_AROUND_OPERATORS, ConfigOption.SPACE_AROUND_OPERATORS.defaultValue), new DefaultConfigurationOption(ConfigOption.INDENT_CASE_IN_SWITCH, ConfigOption.INDENT_CASE_IN_SWITCH.defaultValue), new DefaultConfigurationOption(ConfigOption.MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY, ConfigOption.MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY.defaultValue), new DefaultConfigurationOption(ConfigOption.END_OF_LINE_CHARACTER, ConfigOption.END_OF_LINE_CHARACTER.defaultValue), new DefaultConfigurationOption(ConfigOption.INDENTATION, ConfigOption.INDENTATION.defaultValue)));
 
-    public DefaultPrinterConfiguration() {}
+    public DefaultPrinterConfiguration() {
+    }
 
     /*
      * add the specified option if it does not exist or replace the existing option
      */
     @Override
     public PrinterConfiguration addOption(ConfigurationOption option) {
-        removeOption(option);
-        defaultOptions.add(option);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -158,8 +145,7 @@ public class DefaultPrinterConfiguration implements PrinterConfiguration {
      */
     @Override
     public PrinterConfiguration removeOption(ConfigurationOption option) {
-        defaultOptions.remove(option);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -167,7 +153,7 @@ public class DefaultPrinterConfiguration implements PrinterConfiguration {
      */
     @Override
     public boolean isActivated(ConfigurationOption option) {
-        return defaultOptions.contains(option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -175,14 +161,11 @@ public class DefaultPrinterConfiguration implements PrinterConfiguration {
      */
     @Override
     public Optional<ConfigurationOption> get(ConfigurationOption option) {
-        return defaultOptions.stream().filter(o -> o.equals(option)).findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns all options configured
-     */
     @Override
     public Set<ConfigurationOption> get() {
-        return defaultOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

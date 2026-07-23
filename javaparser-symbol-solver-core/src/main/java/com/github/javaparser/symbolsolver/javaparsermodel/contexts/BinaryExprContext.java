@@ -17,7 +17,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javaparsermodel.contexts;
 
 import com.github.javaparser.ast.Node;
@@ -35,13 +34,7 @@ public class BinaryExprContext extends ExpressionContext<BinaryExpr> {
     }
 
     public List<TypePatternExpr> typePatternExprsExposedToChild(Node child) {
-        if (wrappedNode.getOperator().equals(BinaryExpr.Operator.AND)) {
-            return typePatternExprsExposedToChildByAnd(child);
-        }
-        if (wrappedNode.getOperator().equals(BinaryExpr.Operator.OR)) {
-            return typePatternExprsExposedToChildByOr(child);
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,20 +45,14 @@ public class BinaryExprContext extends ExpressionContext<BinaryExpr> {
      */
     private List<TypePatternExpr> typePatternExprsExposedToChildByAnd(Node child) {
         if (!wrappedNode.getOperator().equals(BinaryExpr.Operator.AND)) {
-            throw new IllegalStateException(
-                    "Attempting to find patterns exposed by &&-expression, but wrapped operator is a "
-                            + wrappedNode.getOperator().asString());
+            throw new IllegalStateException("Attempting to find patterns exposed by &&-expression, but wrapped operator is a " + wrappedNode.getOperator().asString());
         }
-
         List<TypePatternExpr> results = new LinkedList<>();
-
         if (wrappedNode.getRight().containsWithinRange(child)) {
             PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
             PatternVariableResult patternsInScope = wrappedNode.getLeft().accept(variableVisitor, null);
-
             results.addAll(patternsInScope.getVariablesIntroducedIfTrue());
         }
-
         return results;
     }
 
@@ -77,20 +64,14 @@ public class BinaryExprContext extends ExpressionContext<BinaryExpr> {
      */
     private List<TypePatternExpr> typePatternExprsExposedToChildByOr(Node child) {
         if (!wrappedNode.getOperator().equals(BinaryExpr.Operator.OR)) {
-            throw new IllegalStateException(
-                    "Attempting to find patterns exposed by ||-expression, but wrapped operator is a "
-                            + wrappedNode.getOperator().asString());
+            throw new IllegalStateException("Attempting to find patterns exposed by ||-expression, but wrapped operator is a " + wrappedNode.getOperator().asString());
         }
-
         List<TypePatternExpr> results = new LinkedList<>();
-
         if (wrappedNode.getRight().containsWithinRange(child)) {
             PatternVariableVisitor variableVisitor = new PatternVariableVisitor();
             PatternVariableResult patternsInScope = wrappedNode.getLeft().accept(variableVisitor, null);
-
             results.addAll(patternsInScope.getVariablesIntroducedIfFalse());
         }
-
         return results;
     }
 }

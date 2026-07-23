@@ -21,7 +21,6 @@
 package com.github.javaparser.utils;
 
 import static com.github.javaparser.utils.CodeGenerationUtils.f;
-
 import java.util.Objects;
 
 /**
@@ -43,22 +42,16 @@ public class Pair<A, B> {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Pair<?, ?> pair = (Pair<?, ?>) o;
-        if (!Objects.equals(a, pair.a)) return false;
-        if (!Objects.equals(b, pair.b)) return false;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = a != null ? a.hashCode() : 0;
-        return 31 * result + (b != null ? b.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return f("<%s, %s>", a, b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,26 +28,12 @@ package com.github.javaparser.ast.nodeTypes;
  */
 public interface NodeWithDeclaration {
 
-    /**
-     * As {@link NodeWithDeclaration#getDeclarationAsString(boolean, boolean, boolean)} including
-     * the modifiers, the throws clause and the parameters with both type and name.
-     *
-     * @return String representation of declaration
-     */
     default String getDeclarationAsString() {
-        return getDeclarationAsString(true, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * As {@link NodeWithDeclaration#getDeclarationAsString(boolean, boolean, boolean)} including
-     * the parameters with both type and name. The method declaration is returned without comment.
-     *
-     * @param includingModifiers flag to include the modifiers (if present) in the string produced
-     * @param includingThrows flag to include the throws clause (if present) in the string produced
-     * @return String representation of declaration based on parameter flags
-     */
     default String getDeclarationAsString(boolean includingModifiers, boolean includingThrows) {
-        return getDeclarationAsString(includingModifiers, includingThrows, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

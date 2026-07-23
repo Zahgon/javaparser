@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.cache;
 
 import com.github.javaparser.resolution.cache.Cache;
@@ -33,55 +32,47 @@ import java.util.Optional;
  */
 public class NoCache<K, V> implements Cache<K, V> {
 
-    /**
-     * Create a new instance.
-     *
-     * @param <expectedK> The expected type for the key.
-     * @param <expectedV> The expected type for the value.
-     *
-     * @return A newly created instance of {@link NoCache}.
-     */
     public static <expectedK, expectedV> NoCache<expectedK, expectedV> create() {
-        return new NoCache<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(K key, V value) {
-        // Nothing to do here.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<V> get(K key) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(K key) {
-        // Nothing to do here.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeAll() {
-        // Nothing to do here.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(K key) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long size() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CacheStats stats() {
-        return new DefaultCacheStats();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

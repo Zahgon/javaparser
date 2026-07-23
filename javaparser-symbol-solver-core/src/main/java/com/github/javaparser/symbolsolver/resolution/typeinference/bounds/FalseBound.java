@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference.bounds;
 
 import com.github.javaparser.symbolsolver.resolution.typeinference.Bound;
@@ -36,24 +35,25 @@ public class FalseBound extends Bound {
 
     private static FalseBound INSTANCE = new FalseBound();
 
-    private FalseBound() {}
+    private FalseBound() {
+    }
 
     public static FalseBound getInstance() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "FalseBound{}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSatisfied(InferenceVariableSubstitution inferenceVariableSubstitution) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<InferenceVariable> usedInferenceVariables() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

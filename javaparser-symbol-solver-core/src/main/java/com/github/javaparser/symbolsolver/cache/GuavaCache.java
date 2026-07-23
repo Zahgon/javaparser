@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.cache;
 
 import com.github.javaparser.resolution.cache.Cache;
@@ -34,19 +33,8 @@ import java.util.Optional;
  */
 public class GuavaCache<K, V> implements Cache<K, V> {
 
-    /**
-     * Wrap a Guava cache with a custom cache.
-     *
-     * @param guavaCache The guava cache to be wrapped-
-     *
-     * @param <expectedK> The expected type for the key.
-     * @param <expectedV> The expected type for the value.
-     *
-     * @return A newly created instance of {@link NoCache}.
-     */
-    public static <expectedK, expectedV> GuavaCache<expectedK, expectedV> create(
-            com.google.common.cache.Cache<expectedK, expectedV> guavaCache) {
-        return new GuavaCache<>(guavaCache);
+    public static <expectedK, expectedV> GuavaCache<expectedK, expectedV> create(com.google.common.cache.Cache<expectedK, expectedV> guavaCache) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final com.google.common.cache.Cache<K, V> guavaCache;
@@ -57,48 +45,41 @@ public class GuavaCache<K, V> implements Cache<K, V> {
 
     @Override
     public void put(K key, V value) {
-        guavaCache.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<V> get(K key) {
-        return Optional.ofNullable(guavaCache.getIfPresent(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(K key) {
-        guavaCache.invalidate(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeAll() {
-        guavaCache.invalidateAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(K key) {
-        return get(key).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long size() {
-        return guavaCache.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return size() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CacheStats stats() {
-        com.google.common.cache.CacheStats stats = guavaCache.stats();
-        return new DefaultCacheStats(
-                stats.hitCount(),
-                stats.missCount(),
-                stats.loadSuccessCount(),
-                stats.loadExceptionCount(),
-                stats.totalLoadTime(),
-                stats.evictionCount());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

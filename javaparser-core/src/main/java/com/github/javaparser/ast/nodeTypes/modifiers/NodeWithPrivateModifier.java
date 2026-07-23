@@ -21,7 +21,6 @@
 package com.github.javaparser.ast.nodeTypes.modifiers;
 
 import static com.github.javaparser.ast.Modifier.Keyword.PRIVATE;
-
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 
@@ -31,11 +30,11 @@ import com.github.javaparser.ast.nodeTypes.NodeWithModifiers;
 public interface NodeWithPrivateModifier<N extends Node> extends NodeWithModifiers<N> {
 
     default boolean isPrivate() {
-        return hasModifier(PRIVATE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default N setPrivate(boolean set) {
-        return setModifier(PRIVATE, set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typeinference;
 
 import com.github.javaparser.resolution.types.ResolvedType;
@@ -33,11 +32,11 @@ public class InstantiationSet {
     private List<Instantiation> instantiations;
 
     public boolean allInferenceVariablesAreResolved(BoundSet boundSet) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static InstantiationSet empty() {
-        return EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final InstantiationSet EMPTY = new InstantiationSet();
@@ -47,41 +46,29 @@ public class InstantiationSet {
     }
 
     public InstantiationSet withInstantiation(Instantiation instantiation) {
-        InstantiationSet newInstance = new InstantiationSet();
-        newInstance.instantiations.addAll(this.instantiations);
-        newInstance.instantiations.add(instantiation);
-        return newInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return instantiations.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        InstantiationSet that = (InstantiationSet) o;
-
-        return instantiations.equals(that.instantiations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return instantiations.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "InstantiationSet{" + "instantiations=" + instantiations + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType apply(ResolvedType type) {
-        for (Instantiation instantiation : instantiations) {
-            type = type.replaceTypeVariables(
-                    instantiation.getInferenceVariable().getTypeParameterDeclaration(), instantiation.getProperType());
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

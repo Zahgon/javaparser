@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.javassistmodel;
 
 import com.github.javaparser.resolution.TypeSolver;
@@ -38,17 +37,17 @@ import javassist.bytecode.SignatureAttribute;
 public class JavassistMethodLikeDeclarationAdapter {
 
     private CtBehavior ctBehavior;
+
     private TypeSolver typeSolver;
+
     private ResolvedMethodLikeDeclaration declaration;
 
     private SignatureAttribute.MethodSignature methodSignature;
 
-    public JavassistMethodLikeDeclarationAdapter(
-            CtBehavior ctBehavior, TypeSolver typeSolver, ResolvedMethodLikeDeclaration declaration) {
+    public JavassistMethodLikeDeclarationAdapter(CtBehavior ctBehavior, TypeSolver typeSolver, ResolvedMethodLikeDeclaration declaration) {
         this.ctBehavior = ctBehavior;
         this.typeSolver = typeSolver;
         this.declaration = declaration;
-
         try {
             String signature = ctBehavior.getGenericSignature();
             if (signature == null) {
@@ -61,62 +60,26 @@ public class JavassistMethodLikeDeclarationAdapter {
     }
 
     public int getNumberOfParams() {
-        return methodSignature.getParameterTypes().length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedParameterDeclaration getParam(int i) {
-        boolean variadic = false;
-        if ((ctBehavior.getModifiers() & javassist.Modifier.VARARGS) > 0) {
-            variadic = i == (methodSignature.getParameterTypes().length - 1);
-        }
-
-        Optional<String> paramName = JavassistUtils.extractParameterName(ctBehavior, i);
-        ResolvedType type =
-                JavassistUtils.signatureTypeToType(methodSignature.getParameterTypes()[i], typeSolver, declaration);
-        return new JavassistParameterDeclaration(type, typeSolver, variadic, paramName.orElse(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolvedTypeParameterDeclaration> getTypeParameters() {
-        if (ctBehavior.getGenericSignature() == null) {
-            return new ArrayList<>();
-        }
-        return Arrays.stream(methodSignature.getTypeParameters())
-                .map(jasTp -> new JavassistTypeParameter(jasTp, declaration, typeSolver))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNumberOfSpecifiedExceptions() {
-        ExceptionsAttribute exceptionsAttribute = ctBehavior.getMethodInfo().getExceptionsAttribute();
-        if (exceptionsAttribute == null) {
-            return 0;
-        }
-
-        String[] exceptions = exceptionsAttribute.getExceptions();
-        return exceptions == null ? 0 : exceptions.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getSpecifiedException(int index) {
-        if (index < 0) {
-            throw new IllegalArgumentException(String.format("index < 0: %d", index));
-        }
-
-        ExceptionsAttribute exceptionsAttribute = ctBehavior.getMethodInfo().getExceptionsAttribute();
-        if (exceptionsAttribute == null) {
-            throw new IllegalArgumentException(
-                    String.format("No exception with index %d. Number of exceptions: 0", index));
-        }
-
-        String[] exceptions = exceptionsAttribute.getExceptions();
-        if (exceptions == null || index >= exceptions.length) {
-            throw new IllegalArgumentException(String.format(
-                    "No exception with index %d. Number of exceptions: %d", index, getNumberOfSpecifiedExceptions()));
-        }
-
-        ResolvedReferenceTypeDeclaration typeDeclaration = typeSolver.solveType(exceptions[index]);
-        return new ReferenceTypeImpl(typeDeclaration, Collections.emptyList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedType getReturnType() {
-        return JavassistUtils.signatureTypeToType(methodSignature.getReturnType(), typeSolver, declaration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typesolvers;
 
 import static com.google.common.base.Preconditions.checkNotNull;
-
 import com.github.javaparser.resolution.TypeSolver;
 import java.io.File;
 import java.io.IOException;
@@ -65,261 +63,65 @@ public class TypeSolverBuilder {
 
     private final List<TypeSolver> typeSolvers = new ArrayList<>();
 
-    /**
-     * Append a costum type solver to the build.
-     *
-     * @param typeSolver The type solver to be added.
-     *
-     * @return the current builder.
-     */
     public TypeSolverBuilder with(@NonNull TypeSolver typeSolver) {
-        checkNotNull(typeSolver, "The typeSolver can't be null!");
-
-        typeSolvers.add(typeSolver);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Builders for Reflection
-
-    /**
-     * Allow the type solver to resolve types that are
-     * defined in the current Java Runtime Environment (JRE).
-     * <p/>
-     * Some examples of those types are:
-     *
-     * <ul>
-     *     <li>java.lang.Object</li>
-     *     <li>java.lang.String</li>
-     *     <li>java.lang.Math</li>
-     *     <li>...</li>
-     * </ul>
-     *
-     * @return the current builder.
-     *
-     * @see ReflectionTypeSolver
-     */
     public TypeSolverBuilder withCurrentJRE() {
-        TypeSolver javaRuntime = new ReflectionTypeSolver();
-        return with(javaRuntime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allow the type solver to resolve types that are
-     * defined in the current {@link ClassLoader}.
-     * <p/>
-     * Some examples of those types are:
-     *
-     * <ul>
-     *     <li>java.lang.Object</li>
-     *     <li>java.lang.String</li>
-     *     <li>java.lang.Math</li>
-     *     <li>com.github.javaparser.ast.Node</li>
-     *     <li>com.github.javaparser.symbolsolver.resolution.typesolvers.TypeSolverBuilder</li>
-     *     <li>...</li>
-     * </ul>
-     *
-     * @return the current builder.
-     *
-     * @see ReflectionTypeSolver
-     */
     public TypeSolverBuilder withCurrentClassloader() {
-        TypeSolver classLoaderTypeSolver = new ReflectionTypeSolver(false);
-        return with(classLoaderTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Builders for JARS
-
-    /**
-     * Allow the type solver to resolve types that are
-     * defined in a JAR file.
-     *
-     * @param pathToJar The path to the jar file.
-     *
-     * @return the current builder.
-     *
-     * @throws IOException If an I/O exception occurs while reading the Jar.
-     *
-     * @see JarTypeSolver
-     */
     public TypeSolverBuilder withJAR(@NonNull Path pathToJar) throws IOException {
-        TypeSolver jarTypeSolver = new JarTypeSolver(pathToJar);
-        return with(jarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allow the type solver to resolve types that are
-     * defined in a JAR file.
-     *
-     * @param pathToJar The jar file.
-     *
-     * @return the current builder.
-     *
-     * @throws IOException If an I/O exception occurs while reading the Jar.
-     *
-     * @see JarTypeSolver
-     */
     public TypeSolverBuilder withJAR(@NonNull File pathToJar) throws IOException {
-        TypeSolver jarTypeSolver = new JarTypeSolver(pathToJar);
-        return with(jarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allow the type solver to resolve types that are
-     * defined in a JAR file.
-     *
-     * @param pathToJar The path to the jar file.
-     *
-     * @return the current builder.
-     *
-     * @throws IOException If an I/O exception occurs while reading the Jar.
-     *
-     * @see JarTypeSolver
-     */
     public TypeSolverBuilder withJAR(@NonNull String pathToJar) throws IOException {
-        TypeSolver jarTypeSolver = new JarTypeSolver(pathToJar);
-        return with(jarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Builders for AarTypeSolver
-
-    /**
-     * Allow the type solver to resolve types that are
-     * defined in a AAR file.
-     *
-     * @param pathToAar The path to the AAR file.
-     *
-     * @return the current builder.
-     *
-     * @throws IOException If an I/O exception occurs while reading the AAR.
-     *
-     * @see AarTypeSolver
-     */
     public TypeSolverBuilder withAAR(@NonNull Path pathToAar) throws IOException {
-        TypeSolver aarTypeSolver = new AarTypeSolver(pathToAar);
-        return with(aarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allow the type solver to resolve types that are
-     * defined in a AAR file.
-     *
-     * @param pathToAar The AAR file.
-     *
-     * @return the current builder.
-     *
-     * @throws IOException If an I/O exception occurs while reading the AAR.
-     *
-     * @see AarTypeSolver
-     */
     public TypeSolverBuilder withAAR(@NonNull File pathToAar) throws IOException {
-        TypeSolver aarTypeSolver = new AarTypeSolver(pathToAar);
-        return with(aarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allow the type solver to resolve types that are
-     * defined in a AAR file.
-     *
-     * @param pathToAar The path to the AAR file.
-     *
-     * @return the current builder.
-     *
-     * @throws IOException If an I/O exception occurs while reading the AAR.
-     *
-     * @see AarTypeSolver
-     */
     public TypeSolverBuilder withAAR(@NonNull String pathToAar) throws IOException {
-        TypeSolver aarTypeSolver = new AarTypeSolver(pathToAar);
-        return with(aarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Builders for JavaParserTypeSolver
-
-    /**
-     * Allow the type solver to resolve types using
-     * external source code.
-     *
-     * @param pathToSourceCode The path to the source code.
-     *
-     * @return the current builder.
-     *
-     * @see JavaParserTypeSolver
-     */
     public TypeSolverBuilder withSourceCode(@NonNull Path pathToSourceCode) {
-        TypeSolver aarTypeSolver = new JavaParserTypeSolver(pathToSourceCode);
-        return with(aarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allow the type solver to resolve types using
-     * external source code.
-     *
-     * @param pathToSourceCode The source code file.
-     *
-     * @return the current builder.
-     *
-     * @see JavaParserTypeSolver
-     */
     public TypeSolverBuilder withSourceCode(@NonNull File pathToSourceCode) {
-        TypeSolver aarTypeSolver = new JavaParserTypeSolver(pathToSourceCode);
-        return with(aarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allow the type solver to resolve types using
-     * external source code.
-     *
-     * @param pathToSourceCode The path to the source code.
-     *
-     * @return the current builder.
-     *
-     * @see JavaParserTypeSolver
-     */
     public TypeSolverBuilder withSourceCode(@NonNull String pathToSourceCode) {
-        TypeSolver aarTypeSolver = new JavaParserTypeSolver(pathToSourceCode);
-        return with(aarTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Builders for ClassLoaderTypeSolver
-
-    /**
-     * Allow the type solver to resolve types using
-     * the provided {@link ClassLoader}.
-     *
-     * @param classLoader The class loader to be registered.
-     *
-     * @return the current builder.
-     *
-     * @see ClassLoaderTypeSolver
-     */
     public TypeSolverBuilder withClassLoader(@NonNull ClassLoader classLoader) {
-        TypeSolver classLoaderTypeSolver = new ClassLoaderTypeSolver(classLoader);
-        return with(classLoaderTypeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // build
-
-    /**
-     * Convert the current build into a valid {@link TypeSolver}.
-     *
-     * @return The type solver with the requested configuration.
-     *
-     * @throws IllegalStateException if no build configuration is provided.
-     */
     public TypeSolver build() {
-        int typeSolversCount = typeSolvers.size();
-
-        // Check if at least one solver is present
-        if (typeSolversCount == 0) {
-            throw new IllegalStateException("At least a type solver is expected.");
-        }
-
-        // Check if only one exists
-        if (typeSolversCount == 1) {
-            return typeSolvers.get(0);
-        }
-
-        // Combine all type solver
-        return new CombinedTypeSolver(typeSolvers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

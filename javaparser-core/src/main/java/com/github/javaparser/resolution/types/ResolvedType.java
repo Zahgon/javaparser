@@ -52,116 +52,87 @@ public interface ResolvedType {
     // /
     // / Relation with other types
     // /
-    /**
-     * @return true, if this type represent an array - otherwise false.
-     */
     default boolean isArray() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return The level of nesting that this type is present at.
-     * For example, int[][] would have an array level of 2, and int would have an array level of 0 (not an array).
-     */
     default int arrayLevel() {
-        if (isArray()) {
-            return 1 + this.asArrayType().getComponentType().arrayLevel();
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is this a primitive type?
-     */
     default boolean isPrimitive() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is this the null type?
-     */
     default boolean isNull() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is this a union type (as the ones used in multi catch clauses)?
-     */
     default boolean isUnionType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is this a non primitive value?
-     */
     default boolean isReference() {
-        return isReferenceType() || isArray() || isTypeVariable() || isNull() || isWildcard() || isUnionType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is this a lambda constraint type?
-     */
     default boolean isConstraint() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Can this be seen as a ReferenceTypeUsage?
-     * In other words: is this a reference to a class, an interface or an enum?
-     */
     default boolean isReferenceType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean isVoid() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean isTypeVariable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean isWildcard() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default boolean isInferenceVariable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // /
     // / Downcasting
     // /
     default ResolvedArrayType asArrayType() {
-        throw new UnsupportedOperationException(String.format("%s is not an Array", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResolvedReferenceType asReferenceType() {
-        throw new UnsupportedOperationException(String.format("%s is not a Reference Type", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResolvedTypeParameterDeclaration asTypeParameter() {
-        throw new UnsupportedOperationException(String.format("%s is not a Type parameter", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResolvedTypeVariable asTypeVariable() {
-        throw new UnsupportedOperationException(String.format("%s is not a Type variable", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResolvedPrimitiveType asPrimitive() {
-        throw new UnsupportedOperationException(String.format("%s is not a Primitive type", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResolvedWildcard asWildcard() {
-        throw new UnsupportedOperationException(String.format("%s is not a Wildcard", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResolvedLambdaConstraintType asConstraintType() {
-        throw new UnsupportedOperationException(String.format("%s is not a constraint type", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default ResolvedUnionType asUnionType() {
-        throw new UnsupportedOperationException(String.format("%s is not a union type", this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // /
@@ -172,30 +143,16 @@ public interface ResolvedType {
     // /
     // / TypeParameters
     // /
-    /**
-     * Replace all variables referring to the given TypeParameter with the given value.
-     * By replacing these values I could also infer some type equivalence.
-     * Those would be collected in the given map.
-     */
-    default ResolvedType replaceTypeVariables(
-            ResolvedTypeParameterDeclaration tp,
-            ResolvedType replaced,
-            Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes) {
-        return this;
+    default ResolvedType replaceTypeVariables(ResolvedTypeParameterDeclaration tp, ResolvedType replaced, Map<ResolvedTypeParameterDeclaration, ResolvedType> inferredTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This is like ({@link #replaceTypeVariables(ResolvedTypeParameterDeclaration, ResolvedType, Map)} but ignores the inferred values.
-     */
     default ResolvedType replaceTypeVariables(ResolvedTypeParameterDeclaration tp, ResolvedType replaced) {
-        return replaceTypeVariables(tp, replaced, new HashMap<>());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Does this type mention at all, directly or indirectly, the given type parameters?
-     */
     default boolean mention(List<ResolvedTypeParameterDeclaration> typeParameters) {
-        throw new UnsupportedOperationException(this.getClass().getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // /
@@ -210,8 +167,7 @@ public interface ResolvedType {
      * Returns true if the ResolvedType is a numeric
      */
     default boolean isNumericType() {
-        return Arrays.stream(ResolvedPrimitiveType.getNumericPrimitiveTypes())
-                .anyMatch(rpt -> rpt.isAssignableBy(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // /
@@ -231,17 +187,17 @@ public interface ResolvedType {
     //
     // The erasure of every other type is the type itself.
     default ResolvedType erasure() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Returns the resolved type for a type variable or the bounded resolved type or the type itself.
      */
     default ResolvedType solveGenericTypes(Context context) {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String toDescriptor() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -34,15 +34,15 @@ public class LexicalPreservingVisitor {
     }
 
     public void visit(ChildTextElement child) {
-        child.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void visit(TokenTextElement token) {
-        writer.append(token.getText());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return writer.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

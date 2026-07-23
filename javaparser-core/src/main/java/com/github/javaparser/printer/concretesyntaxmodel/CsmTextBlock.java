@@ -33,22 +33,16 @@ public class CsmTextBlock implements CsmElement {
     }
 
     public ObservableProperty getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prettyPrint(Node node, SourcePrinter printer) {
-        printer.print("\"\"\"");
-        // Per https://openjdk.java.net/jeps/378#1--Line-terminators, any 'CRLF' and 'CR' are turned into 'LF' before
-        // interpreting the text
-        printer.println();
-        // TODO: Confirm if we need to force this to use {@code \n} separators
-        printer.print(property.getValueAsStringAttribute(node));
-        printer.print("\"\"\"");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("%s(property:%s)", this.getClass().getSimpleName(), getProperty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

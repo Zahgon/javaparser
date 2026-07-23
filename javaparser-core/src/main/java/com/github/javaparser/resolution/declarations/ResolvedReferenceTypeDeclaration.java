@@ -48,35 +48,19 @@ public interface ResolvedReferenceTypeDeclaration extends ResolvedTypeDeclaratio
 
     @Override
     default ResolvedReferenceTypeDeclaration asReferenceType() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean isReferenceType() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // /
     // / Ancestors
     // /
-    /**
-     * Resolves the types of all direct ancestors (i.e., the directly extended class and the directly implemented
-     * interfaces) and returns the list of ancestors as a list of resolved reference types.
-     * <p>
-     * In case any ancestor cannot be resolved, an {@code UnsolvedSymbolException} is thrown. In order to obtain a list
-     * of only the resolvable direct ancestors, use {@link #getAncestors(boolean)} and pass the value {@code true}.
-     * <p>
-     * Note that an ancestor can be parametrized types with values specified. For example:
-     * <p>
-     * class A implements Comparable&lt;String&gt; {}
-     * <p>
-     * In this case the ancestor is Comparable&lt;String&gt;
-     *
-     * @return The list of resolved ancestors.
-     * @throws UnsolvedSymbolException if some ancestor could not be resolved.
-     */
     default List<ResolvedReferenceType> getAncestors() {
-        return getAncestors(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,27 +80,12 @@ public interface ResolvedReferenceTypeDeclaration extends ResolvedTypeDeclaratio
      */
     List<ResolvedReferenceType> getAncestors(boolean acceptIncompleteList);
 
-    /**
-     * The list of all the ancestors of the current declaration, direct and indirect.
-     * This list does not contains duplicates with the exact same type parameters.
-     * For example
-     * if A inherits from B, and B inherits from C and implements D, and C inherits from E
-     * By default the traversal is depth first
-     */
     default List<ResolvedReferenceType> getAllAncestors() {
-        return getAllAncestors(depthFirstFunc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The list of all the ancestors of the current declaration, direct and indirect.
-     * This list does not contains duplicates with the exact same type parameters.
-     * For example
-     * if A inherits from B, and B inherits from C and implements D, and C inherits from E
-     * Apply the specified traversal
-     */
-    default List<ResolvedReferenceType> getAllAncestors(
-            Function<ResolvedReferenceTypeDeclaration, List<ResolvedReferenceType>> traverser) {
-        return traverser.apply(this);
+    default List<ResolvedReferenceType> getAllAncestors(Function<ResolvedReferenceTypeDeclaration, List<ResolvedReferenceType>> traverser) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -152,16 +121,14 @@ public interface ResolvedReferenceTypeDeclaration extends ResolvedTypeDeclaratio
             ancestors.addAll(queuedAncestors);
             while (!queuedAncestors.isEmpty()) {
                 ResolvedReferenceType queuedAncestor = queuedAncestors.removeFirst();
-                queuedAncestor.getTypeDeclaration().ifPresent(rtd -> new LinkedHashSet<>(
-                                queuedAncestor.getDirectAncestors())
-                        .stream().forEach(ancestor -> {
-                            // add this ancestor to the queue (for a deferred search)
-                            queuedAncestors.add(ancestor);
-                            // add this ancestor to the list of ancestors
-                            if (!ancestors.contains(ancestor)) {
-                                ancestors.add(ancestor);
-                            }
-                        }));
+                queuedAncestor.getTypeDeclaration().ifPresent(rtd -> new LinkedHashSet<>(queuedAncestor.getDirectAncestors()).stream().forEach(ancestor -> {
+                    // add this ancestor to the queue (for a deferred search)
+                    queuedAncestors.add(ancestor);
+                    // add this ancestor to the list of ancestors
+                    if (!ancestors.contains(ancestor)) {
+                        ancestors.add(ancestor);
+                    }
+                }));
             }
         }
         return ancestors;
@@ -170,52 +137,20 @@ public interface ResolvedReferenceTypeDeclaration extends ResolvedTypeDeclaratio
     // /
     // / Fields
     // /
-    /**
-     * Note that the type of the field should be expressed using the type variables of this particular type.
-     * Consider for example:
-     * <p>
-     * class Foo<E> { E field; }
-     * <p>
-     * class Bar extends Foo<String> { }
-     * <p>
-     * When calling getField("field") on Foo I should get a FieldDeclaration with type E, while calling it on
-     * Bar I should get a FieldDeclaration with type String.
-     */
     default ResolvedFieldDeclaration getField(String name) {
-        Optional<ResolvedFieldDeclaration> field = this.getAllFields().stream()
-                .filter(f -> f.getName().equals(name))
-                .findFirst();
-        if (field.isPresent()) {
-            return field.get();
-        }
-        throw new UnsolvedSymbolException("Field not found: " + name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Consider only field or inherited field which is not private.
-     */
     default ResolvedFieldDeclaration getVisibleField(String name) {
-        Optional<ResolvedFieldDeclaration> field = getVisibleFields().stream()
-                .filter(f -> f.getName().equals(name))
-                .findFirst();
-        if (field.isPresent()) {
-            return field.get();
-        }
-        throw new IllegalArgumentException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Has this type a field with the given name?
-     */
     default boolean hasField(String name) {
-        return this.getAllFields().stream().anyMatch(f -> f.getName().equals(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Either a declared field or inherited field which is not private.
-     */
     default boolean hasVisibleField(String name) {
-        return getVisibleFields().stream().anyMatch(f -> f.getName().equals(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,36 +158,20 @@ public interface ResolvedReferenceTypeDeclaration extends ResolvedTypeDeclaratio
      */
     List<ResolvedFieldDeclaration> getAllFields();
 
-    /**
-     * Return a list of all fields declared and the inherited ones which are not private.
-     */
     default List<ResolvedFieldDeclaration> getVisibleFields() {
-        return getAllFields().stream()
-                .filter(f -> f.declaringType().equals(this) || f.accessSpecifier() != AccessSpecifier.PRIVATE)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a list of all the non static fields, either declared or inherited.
-     */
     default List<ResolvedFieldDeclaration> getAllNonStaticFields() {
-        return getAllFields().stream().filter(it -> !it.isStatic()).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a list of all the static fields, either declared or inherited.
-     */
     default List<ResolvedFieldDeclaration> getAllStaticFields() {
-        return getAllFields().stream().filter(it -> it.isStatic()).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a list of all the fields declared in this type.
-     */
     default List<ResolvedFieldDeclaration> getDeclaredFields() {
-        return getAllFields().stream()
-                .filter(it -> it.declaringType().getQualifiedName().equals(getQualifiedName()))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // /
@@ -278,12 +197,8 @@ public interface ResolvedReferenceTypeDeclaration extends ResolvedTypeDeclaratio
      */
     boolean isAssignableBy(ResolvedType type);
 
-    /**
-     * Can we assign instances of the type defined by this declaration to variables having the type defined
-     * by the given type?
-     */
     default boolean canBeAssignedTo(ResolvedReferenceTypeDeclaration other) {
-        return other.isAssignableBy(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,48 +215,20 @@ public interface ResolvedReferenceTypeDeclaration extends ResolvedTypeDeclaratio
      */
     boolean hasDirectlyAnnotation(String qualifiedName);
 
-    /**
-     * Has the type at least one annotation declared or inherited having the specified qualified name?
-     * By default, the subclasses do not inherit the annotation declared on the parent class.
-     * However, there is a way to propagate particular annotations throughout the class hierarchy using the @Inherited annotation.
-     */
     default boolean hasAnnotation(String qualifiedName) {
-        if (hasDirectlyAnnotation(qualifiedName)) {
-            return true;
-        }
-        return isClass()
-                && getAllAncestors().stream()
-                        .filter(it -> it.asReferenceType().getTypeDeclaration().isPresent())
-                        .filter(it ->
-                                it.asReferenceType().getTypeDeclaration().get().isClass())
-                        .map(it -> it.asReferenceType().getTypeDeclaration().get())
-                        .anyMatch(rrtd ->
-                                rrtd.hasDirectlyAnnotation(qualifiedName) && rrtd.isInheritedAnnotation(qualifiedName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the specified annotation is inheritable.
-     */
     default boolean isInheritedAnnotation(String name) {
-        Optional<ResolvedAnnotationDeclaration> declaration = getDeclaredAnnotation(name);
-        return declaration.isPresent() && declaration.get().isInheritable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the resolved annotation corresponding to the specified name and declared in this type declaration.
-     */
     default Optional<ResolvedAnnotationDeclaration> getDeclaredAnnotation(String name) {
-        return getDeclaredAnnotations().stream()
-                .filter(annotation -> annotation.getQualifiedName().endsWith(name))
-                .findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a collection of all annotations declared in this type declaration.
-     */
     default Set<ResolvedAnnotationDeclaration> getDeclaredAnnotations() {
-        throw new UnsupportedOperationException(
-                "Getting declared annotation is not supproted on this type " + this.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,45 +242,20 @@ public interface ResolvedReferenceTypeDeclaration extends ResolvedTypeDeclaratio
     // /
     @Override
     default Optional<ResolvedTypeParameterDeclaration> findTypeParameter(String name) {
-        for (ResolvedTypeParameterDeclaration tp : this.getTypeParameters()) {
-            if (tp.getName().equals(name)) {
-                return Optional.of(tp);
-            }
-        }
-        if (this.containerType().isPresent()) {
-            return this.containerType().get().findTypeParameter(name);
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<ResolvedConstructorDeclaration> getConstructors();
 
-    /**
-     * We don't make this _ex_plicit in the data representation because that would affect codegen
-     * and make everything generate like {@code <T extends Object>} instead of {@code <T>}
-     *
-     * @return true, if this represents {@code java.lang.Object}
-     * @see ResolvedReferenceType#isJavaLangObject()
-     * @see <a href="https://github.com/javaparser/javaparser/issues/2044">https://github.com/javaparser/javaparser/issues/2044</a>
-     */
     default boolean isJavaLangObject() {
-        return // Consider anonymous classes
-        this.isClass() && !isAnonymousClass() && hasName() && JAVA_LANG_OBJECT.equals(getQualifiedName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true, if this represents {@code java.lang.Enum}
-     * @see ResolvedReferenceType#isJavaLangEnum()
-     */
     default boolean isJavaLangEnum() {
-        return this.isEnum() && JAVA_LANG_ENUM.equals(getQualifiedName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if this represents {@code java.lang.Record}
-     * @see ResolvedReferenceType#isJavaLangRecord()
-     */
     default boolean isJavaLangRecord() {
-        return this.isRecord() && JAVA_LANG_RECORD.equals(getQualifiedName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

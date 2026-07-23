@@ -51,14 +51,7 @@ class TypeOwnerStrategy implements TokenOwnerDetector.DetectionStrategy {
 
     @Override
     public Optional<Node> detect(Node node) {
-        // Check if this strategy applies
-        Type type = findTypeNode(node);
-        if (type == null) {
-            return Optional.empty();
-        }
-        // Find the owner
-        Node owner = findTypeOwner(type);
-        return Optional.ofNullable(owner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,13 +99,7 @@ class TypeOwnerStrategy implements TokenOwnerDetector.DetectionStrategy {
             }
             final Node currentNode = current;
             // Check each context using Optional chaining for clean code
-            Optional<Node> owner = Optionals.or(
-                    () -> checkVariableContext(parent, currentNode),
-                    () -> checkParameterContext(parent, currentNode),
-                    () -> checkMethodContext(parent, currentNode),
-                    () -> checkClassContext(parent, currentNode),
-                    () -> checkExpressionContext(parent, currentNode),
-                    () -> checkStatementContext(parent, currentNode));
+            Optional<Node> owner = Optionals.or(() -> checkVariableContext(parent, currentNode), () -> checkParameterContext(parent, currentNode), () -> checkMethodContext(parent, currentNode), () -> checkClassContext(parent, currentNode), () -> checkExpressionContext(parent, currentNode), () -> checkStatementContext(parent, currentNode));
             if (owner.isPresent()) {
                 return owner.get();
             }

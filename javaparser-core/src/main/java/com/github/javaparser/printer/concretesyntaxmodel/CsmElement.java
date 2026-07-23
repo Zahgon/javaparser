@@ -22,7 +22,6 @@ package com.github.javaparser.printer.concretesyntaxmodel;
 
 import static com.github.javaparser.TokenTypes.eolTokenKind;
 import static com.github.javaparser.TokenTypes.spaceTokenKind;
-
 import com.github.javaparser.GeneratedJavaParserConstants;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.observer.ObservableProperty;
@@ -37,142 +36,121 @@ public interface CsmElement {
     void prettyPrint(Node node, SourcePrinter printer);
 
     static CsmElement child(ObservableProperty property) {
-        return new CsmSingleReference(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement attribute(ObservableProperty property) {
-        return new CsmAttribute(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement sequence(CsmElement... elements) {
-        return new CsmSequence(Arrays.asList(elements));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement string(int tokenType, String content) {
-        return new CsmToken(tokenType, content);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement string(int tokenType) {
-        return new CsmToken(tokenType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement stringToken(ObservableProperty property) {
-        return new CsmString(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement textBlockToken(ObservableProperty property) {
-        return new CsmString(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement charToken(ObservableProperty property) {
-        return new CsmChar(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement token(int tokenType) {
-        return new CsmToken(tokenType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static CsmElement conditional(
-            ObservableProperty property, CsmConditional.Condition condition, CsmElement thenElement) {
-        return new CsmConditional(property, condition, thenElement);
+    static CsmElement conditional(ObservableProperty property, CsmConditional.Condition condition, CsmElement thenElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static CsmElement conditional(
-            ObservableProperty property,
-            CsmConditional.Condition condition,
-            CsmElement thenElement,
-            CsmElement elseElement) {
-        return new CsmConditional(property, condition, thenElement, elseElement);
+    static CsmElement conditional(ObservableProperty property, CsmConditional.Condition condition, CsmElement thenElement, CsmElement elseElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static CsmElement conditional(
-            List<ObservableProperty> properties,
-            CsmConditional.Condition condition,
-            CsmElement thenElement,
-            CsmElement elseElement) {
-        return new CsmConditional(properties, condition, thenElement, elseElement);
+    static CsmElement conditional(List<ObservableProperty> properties, CsmConditional.Condition condition, CsmElement thenElement, CsmElement elseElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement space() {
-        return new CsmToken(spaceTokenKind(), " ");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement semicolon() {
-        return new CsmToken(GeneratedJavaParserConstants.SEMICOLON);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement comment() {
-        return new CsmComment();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement newline() {
-        return newline(LineSeparator.SYSTEM);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement newline(LineSeparator lineSeparator) {
-        return new CsmToken(eolTokenKind(lineSeparator), lineSeparator.asRawString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement none() {
-        return new CsmNone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement comma() {
-        return new CsmToken(GeneratedJavaParserConstants.COMMA);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement list(ObservableProperty property) {
-        return new CsmList(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement list(ObservableProperty property, CsmElement separator) {
-        return new CsmList(property, CsmElement.none(), separator, new CsmNone(), new CsmNone());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static CsmElement list(
-            ObservableProperty property, CsmElement separator, CsmElement preceeding, CsmElement following) {
-        return new CsmList(property, none(), separator, preceeding, following);
+    static CsmElement list(ObservableProperty property, CsmElement separator, CsmElement preceeding, CsmElement following) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static CsmElement list(
-            ObservableProperty property,
-            CsmElement separatorPre,
-            CsmElement separatorPost,
-            CsmElement preceeding,
-            CsmElement following) {
-        return new CsmList(property, separatorPre, separatorPost, preceeding, following);
+    static CsmElement list(ObservableProperty property, CsmElement separatorPre, CsmElement separatorPost, CsmElement preceeding, CsmElement following) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement orphanCommentsEnding() {
-        return new CsmOrphanCommentsEnding();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement orphanCommentsBeforeThis() {
-        // FIXME
-        return new CsmNone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement indent() {
-        return new CsmIndent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement unindent() {
-        return new CsmUnindent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CsmElement block(CsmElement content) {
-        return sequence(
-                token(GeneratedJavaParserConstants.LBRACE),
-                indent(),
-                content,
-                unindent(),
-                token(GeneratedJavaParserConstants.RBRACE));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Verifies if the content of the {@code CsmElement} is the same as the provided {@code TextElement}
      */
     default boolean isCorrespondingElement(TextElement textElement) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

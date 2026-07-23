@@ -18,11 +18,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.resolution.typesolvers;
 
 import static com.github.javaparser.symbolsolver.utils.JavassistModuleHelper.MODULE_INFO_CLASS_NAME;
-
 import com.github.javaparser.resolution.TypeSolver;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
@@ -100,7 +98,9 @@ public class JarTypeSolver implements TypeSolver {
     }
 
     private final ClassPool classPool = new ClassPool();
+
     private final Map<String, String> knownClasses = new HashMap<>();
+
     private Optional<Pair<String, List<String>>> moduleToExportedPackages = Optional.empty();
 
     private TypeSolver parent;
@@ -165,9 +165,7 @@ public class JarTypeSolver implements TypeSolver {
     private File dumpToTempFile(InputStream inputStream) throws IOException {
         File tempFile = File.createTempFile("jar_file_from_input_stream", ".jar");
         tempFile.deleteOnExit();
-
         byte[] buffer = new byte[8 * 1024];
-
         try (OutputStream output = new FileOutputStream(tempFile)) {
             int bytesRead;
             while ((bytesRead = inputStream.read(buffer)) != -1) {
@@ -221,40 +219,32 @@ public class JarTypeSolver implements TypeSolver {
         Path jarOrClassFileHierarchy = Paths.get(pathToJarOrClassFileHierarchy);
         if (Files.isDirectory(jarOrClassFileHierarchy)) {
             try (Stream<Path> classFiles = Files.walk(jarOrClassFileHierarchy)) {
-                classFiles
-                        .filter(path -> Files.isRegularFile(path)
-                                && path.getFileName().toString().endsWith(CLASS_EXTENSION))
-                        .forEach(pathToClassFile -> {
-                            // We can't just use path.toString here, since path seperators are OS-dependent.
-                            String packagePrefix = convertPathToPackagePrefix(jarOrClassFileHierarchy, pathToClassFile);
-                            String classFileName = pathToClassFile.getFileName().toString();
-                            String classNameWithDollars =
-                                    classFileName.substring(0, classFileName.length() - CLASS_EXTENSION.length());
-                            String classPoolName = packagePrefix + classNameWithDollars;
-                            String qualifiedName = packagePrefix + classNameWithDollars.replace('$', '.');
-
-                            // If the qualified name is the same as the class pool name we don't need to duplicate store
-                            // two
-                            // different String instances. Let's reuse the same.
-                            if (qualifiedName.equals(classPoolName)) {
-                                knownClasses.put(qualifiedName, qualifiedName);
-                            } else {
-                                knownClasses.put(qualifiedName, classPoolName);
-                            }
-                        });
+                classFiles.filter(path -> Files.isRegularFile(path) && path.getFileName().toString().endsWith(CLASS_EXTENSION)).forEach(pathToClassFile -> {
+                    // We can't just use path.toString here, since path seperators are OS-dependent.
+                    String packagePrefix = convertPathToPackagePrefix(jarOrClassFileHierarchy, pathToClassFile);
+                    String classFileName = pathToClassFile.getFileName().toString();
+                    String classNameWithDollars = classFileName.substring(0, classFileName.length() - CLASS_EXTENSION.length());
+                    String classPoolName = packagePrefix + classNameWithDollars;
+                    String qualifiedName = packagePrefix + classNameWithDollars.replace('$', '.');
+                    // If the qualified name is the same as the class pool name we don't need to duplicate store
+                    // two
+                    // different String instances. Let's reuse the same.
+                    if (qualifiedName.equals(classPoolName)) {
+                        knownClasses.put(qualifiedName, qualifiedName);
+                    } else {
+                        knownClasses.put(qualifiedName, classPoolName);
+                    }
+                });
             }
         } else if (Files.isRegularFile(jarOrClassFileHierarchy)) {
             try (JarFile jarFile = new JarFile(pathToJarOrClassFileHierarchy)) {
-
                 Enumeration<JarEntry> jarEntries = jarFile.entries();
                 while (jarEntries.hasMoreElements()) {
-
                     JarEntry entry = jarEntries.nextElement();
                     // Check if the entry is a .class file
                     if (!entry.isDirectory() && entry.getName().endsWith(CLASS_EXTENSION)) {
                         String qualifiedName = convertEntryPathToClassName(entry.getName());
                         String classPoolName = convertEntryPathToClassPoolName(entry.getName());
-
                         // If the qualified name is the same as the class pool name we don't need to duplicate store two
                         // different String instances. Let's reuse the same.
                         if (qualifiedName.equals(classPoolName)) {
@@ -285,60 +275,28 @@ public class JarTypeSolver implements TypeSolver {
         return packagePrefixBuilder.toString();
     }
 
-    /**
-     * Get the set of classes that can be resolved in the current type solver.
-     *
-     * @return The set of known classes.
-     */
     public Set<String> getKnownClasses() {
-        return knownClasses.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeSolver getParent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setParent(TypeSolver parent) {
-        Objects.requireNonNull(parent);
-        if (this.parent != null) {
-            throw new IllegalStateException("This TypeSolver already has a parent.");
-        }
-        if (parent == this) {
-            throw new IllegalStateException("The parent of this TypeSolver cannot be itself.");
-        }
-        this.parent = parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveType(String name) {
-
-        String storedKey = knownClasses.get(name);
-        // If the name is not registered in the list we can safely say is not solvable here
-        if (storedKey == null) {
-            return SymbolReference.unsolved();
-        }
-
-        try {
-            return SymbolReference.solved(JavassistFactory.toTypeDeclaration(classPool.get(storedKey), getRoot()));
-        } catch (NotFoundException e) {
-            // The names in stored key should always be resolved.
-            // But if for some reason this happen, the user is notified.
-            throw new IllegalStateException(String.format(
-                    "Unable to get class with name %s from class pool."
-                            + "This was not suppose to happen, please report at https://github.com/javaparser/javaparser/issues",
-                    storedKey));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedReferenceTypeDeclaration solveType(String name) throws UnsolvedSymbolException {
-        SymbolReference<ResolvedReferenceTypeDeclaration> ref = tryToSolveType(name);
-        if (ref.isSolved()) {
-            return ref.getCorrespondingDeclaration();
-        }
-        throw new UnsolvedSymbolException(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CtClass getClassFromPool(String className) {
@@ -347,36 +305,12 @@ public class JarTypeSolver implements TypeSolver {
         } catch (NotFoundException e) {
             // The names in stored key should always be resolved.
             // But if for some reason this happen, the user is notified.
-            throw new IllegalStateException(String.format(
-                    "Unable to get class with name %s from class pool."
-                            + "This was not suppose to happen, please report at https://github.com/javaparser/javaparser/issues",
-                    "module-info"));
+            throw new IllegalStateException(String.format("Unable to get class with name %s from class pool." + "This was not suppose to happen, please report at https://github.com/javaparser/javaparser/issues", "module-info"));
         }
     }
 
-    /**
-     * https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.7.25
-     * @param qualifiedModuleName
-     * @param simpleTypeName
-     * @return
-     */
     @Override
-    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(
-            String qualifiedModuleName, String simpleTypeName) {
-        if (moduleToExportedPackages.isPresent()) {
-            String moduleName = moduleToExportedPackages.get().a;
-            List<String> exportedPackages = moduleToExportedPackages.get().b;
-
-            if (moduleName.equals(qualifiedModuleName)) {
-                for (String packageName : exportedPackages) {
-                    SymbolReference<ResolvedReferenceTypeDeclaration> maybeSolved =
-                            tryToSolveType(packageName + "." + simpleTypeName);
-                    if (maybeSolved.isSolved()) {
-                        return maybeSolved;
-                    }
-                }
-            }
-        }
-        return SymbolReference.unsolved();
+    public SymbolReference<ResolvedReferenceTypeDeclaration> tryToSolveTypeInModule(String qualifiedModuleName, String simpleTypeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

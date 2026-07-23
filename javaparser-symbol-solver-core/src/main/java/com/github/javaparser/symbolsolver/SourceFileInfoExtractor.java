@@ -18,13 +18,11 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver;
 
 import static com.github.javaparser.StaticJavaParser.parse;
 import static com.github.javaparser.resolution.Navigator.demandParentNode;
 import static java.util.Comparator.comparing;
-
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.ImportDeclaration;
@@ -65,11 +63,17 @@ public class SourceFileInfoExtractor {
     private final TypeSolver typeSolver;
 
     private int successes = 0;
+
     private int failures = 0;
+
     private int unsupported = 0;
+
     private boolean printFileName = true;
+
     private PrintStream out = System.out;
+
     private PrintStream err = System.err;
+
     private boolean verbose = false;
 
     public SourceFileInfoExtractor(TypeSolver typeSolver) {
@@ -79,36 +83,35 @@ public class SourceFileInfoExtractor {
     }
 
     public void setVerbose(boolean verbose) {
-        this.verbose = verbose;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPrintFileName(boolean printFileName) {
-        this.printFileName = printFileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOut(PrintStream out) {
-        this.out = out;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErr(PrintStream err) {
-        this.err = err;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getSuccesses() {
-        return successes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getUnsupported() {
-        return unsupported;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getFailures() {
-        return failures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void solveTypeDecl(ClassOrInterfaceDeclaration node) {
-        ResolvedTypeDeclaration typeDeclaration =
-                JavaParserFacade.get(typeSolver).getTypeDeclaration(node);
+        ResolvedTypeDeclaration typeDeclaration = JavaParserFacade.get(typeSolver).getTypeDeclaration(node);
         if (typeDeclaration.isClass()) {
             out.println("\n[ Class " + typeDeclaration.getQualifiedName() + " ]");
             for (ResolvedReferenceType sc : typeDeclaration.asClass().getAllSuperClasses()) {
@@ -125,16 +128,11 @@ public class SourceFileInfoExtractor {
             solveTypeDecl((ClassOrInterfaceDeclaration) node);
         } else if (node instanceof Expression) {
             Node parentNode = demandParentNode(node);
-            if (parentNode instanceof ImportDeclaration
-                    || parentNode instanceof Expression
-                    || parentNode instanceof MethodDeclaration
-                    || parentNode instanceof PackageDeclaration) {
+            if (parentNode instanceof ImportDeclaration || parentNode instanceof Expression || parentNode instanceof MethodDeclaration || parentNode instanceof PackageDeclaration) {
                 // skip
                 return;
             }
-            if (parentNode instanceof Statement
-                    || parentNode instanceof VariableDeclarator
-                    || parentNode instanceof SwitchEntry) {
+            if (parentNode instanceof Statement || parentNode instanceof VariableDeclarator || parentNode instanceof SwitchEntry) {
                 try {
                     ResolvedType ref = JavaParserFacade.get(typeSolver).getType(node);
                     out.println("  Line " + lineNr(node) + ") " + node + " ==> " + ref.describe());
@@ -175,9 +173,7 @@ public class SourceFileInfoExtractor {
 
     private String toString(SymbolReference<ResolvedMethodDeclaration> methodDeclarationSymbolReference) {
         if (methodDeclarationSymbolReference.isSolved()) {
-            return methodDeclarationSymbolReference
-                    .getCorrespondingDeclaration()
-                    .getQualifiedSignature();
+            return methodDeclarationSymbolReference.getCorrespondingDeclaration().getQualifiedSignature();
         }
         return "UNSOLVED";
     }
@@ -190,36 +186,11 @@ public class SourceFileInfoExtractor {
     }
 
     public void solve(Path path) throws IOException {
-        Files.walkFileTree(path, new SimpleFileVisitor<Path>() {
-            @Override
-            public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
-                if (file.toString().endsWith(".java")) {
-                    if (printFileName) {
-                        out.println("- parsing " + file.toAbsolutePath());
-                    }
-                    CompilationUnit cu = parse(file);
-                    List<Node> nodes = collectAllNodes(cu);
-                    nodes.forEach(n -> solve(n));
-                }
-                return FileVisitResult.CONTINUE;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void solveMethodCalls(Path path) throws IOException {
-        Files.walkFileTree(path, new SimpleFileVisitor<Path>() {
-            @Override
-            public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
-                if (file.toString().endsWith(".java")) {
-                    if (printFileName) {
-                        out.println("- parsing " + file.toAbsolutePath());
-                    }
-                    CompilationUnit cu = parse(file);
-                    solveMethodCalls(cu);
-                }
-                return FileVisitResult.CONTINUE;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int lineNr(Node node) {

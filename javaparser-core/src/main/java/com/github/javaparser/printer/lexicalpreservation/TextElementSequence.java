@@ -161,50 +161,20 @@ public interface TextElementSequence {
     boolean noneMatch(Predicate<TextElement> predicate);
 
     // === SEARCH BY ELEMENT ===
-    /**
-     * Finds the first occurrence of the specified element.
-     * Equivalent to {@code findFirst(e -> Objects.equals(e, element))}.
-     *
-     * @param element the element to search for (may be null)
-     * @return the first occurrence index, or -1 if not found
-     */
     default int indexOf(TextElement element) {
-        return findFirst(e -> Objects.equals(e, element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds the last occurrence of the specified element.
-     * Equivalent to {@code findLast(e -> Objects.equals(e, element))}.
-     *
-     * @param element the element to search for (may be null)
-     * @return the last occurrence index, or -1 if not found
-     */
     default int lastIndexOf(TextElement element) {
-        return findLast(e -> Objects.equals(e, element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds the next occurrence of element starting from fromIndex (inclusive).
-     * Equivalent to {@code findNext(fromIndex, e -> Objects.equals(e, element))}.
-     *
-     * @param fromIndex the starting index (inclusive)
-     * @param element the element to search for (may be null)
-     * @return the next occurrence index, or -1 if not found
-     */
     default int indexOf(int fromIndex, TextElement element) {
-        return findNext(fromIndex, e -> Objects.equals(e, element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds the previous occurrence of element before fromIndex (inclusive).
-     * Equivalent to {@code findPrevious(fromIndex, e -> Objects.equals(e, element))}.
-     *
-     * @param fromIndex the starting index (inclusive)
-     * @param element the element to search for (may be null)
-     * @return the previous occurrence index, or -1 if not found
-     */
     default int lastIndexOf(int fromIndex, TextElement element) {
-        return findPrevious(fromIndex, e -> Objects.equals(e, element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // === FILTERING ===
@@ -331,21 +301,11 @@ public interface TextElementSequence {
      */
     TextElementIterator iterator(int fromIndex);
 
-    /**
-     * Returns an iterator starting at index 0.
-     *
-     * @return an iterator from the beginning
-     */
     default TextElementIterator iterator() {
-        return iterator(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a stream of elements for functional operations.
-     *
-     * @return a stream over the elements
-     */
     default Stream<TextElement> stream() {
-        return toList().stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

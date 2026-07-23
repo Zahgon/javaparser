@@ -46,10 +46,7 @@ public enum LineSeparator {
     /**
      * This line ending is set to whatever the host system's line separator is
      */
-    SYSTEM(
-            System.getProperty("line.separator"),
-            "SYSTEM : ("
-                    + System.getProperty("line.separator").replace("\r", "\\r").replace("\n", "\\n") + ")"),
+    SYSTEM(System.getProperty("line.separator"), "SYSTEM : (" + System.getProperty("line.separator").replace("\r", "\\r").replace("\n", "\\n") + ")"),
     /**
      * The ARBITRARY line ending can be used where we do not care about the line separator,
      * only that we use the same one consistently
@@ -89,86 +86,39 @@ public enum LineSeparator {
     }
 
     public static LineSeparator detect(String string) {
-        int countCr = count(string, "\r");
-        int countLf = count(string, "\n");
-        int countCrLf = count(string, "\r\n");
-        return getLineEnding(countCr, countLf, countCrLf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LineSeparator getLineEnding(int countCr, int countLf, int countCrLf) {
-        boolean noLineEndings = countCr == 0 && countLf == 0 && countCrLf == 0;
-        if (noLineEndings) {
-            return NONE;
-        }
-        boolean crOnly = countCr > 0 && countLf == 0 && countCrLf == 0;
-        if (crOnly) {
-            return CR;
-        }
-        boolean lfOnly = countCr == 0 && countLf > 0 && countCrLf == 0;
-        if (lfOnly) {
-            return LF;
-        }
-        // Note that wherever \r\n are found, there will also be an equal number of \r and \n characters found.
-        boolean crLfOnly = countCr == countLf && countLf == countCrLf;
-        if (crLfOnly) {
-            return CRLF;
-        }
-        // Not zero line endings, and not a single line ending, thus is mixed.
-        return MIXED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param ending A string containing ONLY the line separator needle (e.g. {@code \r}, {@code \n}, or {@code \r\n})
-     * @return Where the given ending is a "standard" line separator (i.e. {@code \r}, {@code \n}, or {@code \r\n}),
-     * return that. Otherwise an empty optional.
-     */
     public static Optional<LineSeparator> lookup(String ending) {
-        if (CR.asRawString().equals(ending)) {
-            return Optional.of(CR);
-        }
-        if (LF.asRawString().equals(ending)) {
-            return Optional.of(LF);
-        }
-        if (CRLF.asRawString().equals(ending)) {
-            return Optional.of(CRLF);
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Optional<LineSeparator> lookupEscaped(String ending) {
-        if (CR.asEscapedString().equals(ending)) {
-            return Optional.of(CR);
-        }
-        if (LF.asEscapedString().equals(ending)) {
-            return Optional.of(LF);
-        }
-        if (CRLF.asEscapedString().equals(ending)) {
-            return Optional.of(CRLF);
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String describe() {
-        // TODO: Return a generated description rather than one hardcoded via constructor.
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean equalsString(LineSeparator lineSeparator) {
-        return text.equals(lineSeparator.asRawString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isStandardEol() {
-        // Compare based on the strings to allow for e.g. LineSeparator.SYSTEM
-        return equalsString(LineSeparator.CR) || equalsString(LineSeparator.LF) || equalsString(LineSeparator.CRLF);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String asEscapedString() {
-        String result = text.replace("\r", "\\r").replace("\n", "\\n");
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String asRawString() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    // TODO: Determine if this should be used within TokenTypes.java -- thus leaving this as private for now.
@@ -184,6 +134,6 @@ public enum LineSeparator {
     //    }
     @Override
     public String toString() {
-        return asRawString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

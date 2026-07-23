@@ -18,7 +18,6 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
  */
-
 package com.github.javaparser.symbolsolver.reflectionmodel;
 
 import com.github.javaparser.ast.AccessSpecifier;
@@ -35,7 +34,9 @@ import java.lang.reflect.Modifier;
 public class ReflectionFieldDeclaration implements ResolvedFieldDeclaration {
 
     private Field field;
+
     private TypeSolver typeSolver;
+
     private ResolvedType type;
 
     public ReflectionFieldDeclaration(Field field, TypeSolver typeSolver) {
@@ -52,7 +53,7 @@ public class ReflectionFieldDeclaration implements ResolvedFieldDeclaration {
 
     @Override
     public ResolvedType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ResolvedType calcType() {
@@ -62,45 +63,45 @@ public class ReflectionFieldDeclaration implements ResolvedFieldDeclaration {
 
     @Override
     public String getName() {
-        return field.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStatic() {
-        return Modifier.isStatic(field.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isVolatile() {
-        return Modifier.isVolatile(field.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isField() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResolvedTypeDeclaration declaringType() {
-        return ReflectionFactory.typeDeclarationFor(field.getDeclaringClass(), typeSolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvedFieldDeclaration replaceType(ResolvedType fieldType) {
-        return new ReflectionFieldDeclaration(field, typeSolver, fieldType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isType() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessSpecifier accessSpecifier() {
-        return ReflectionFactory.modifiersToAccessLevel(field.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

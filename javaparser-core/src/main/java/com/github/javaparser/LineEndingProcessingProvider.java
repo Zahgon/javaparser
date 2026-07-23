@@ -68,7 +68,7 @@ public class LineEndingProcessingProvider implements Provider {
 
     @Override
     public void close() throws IOException {
-        _input.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int fillBuffer() throws IOException {
@@ -81,10 +81,7 @@ public class LineEndingProcessingProvider implements Provider {
     }
 
     public LineSeparator getDetectedLineEnding() {
-        return LineSeparator.getLineEnding(
-                eolCounts.getOrDefault(LineSeparator.CR, 0),
-                eolCounts.getOrDefault(LineSeparator.LF, 0),
-                eolCounts.getOrDefault(LineSeparator.CRLF, 0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isBufferEmpty() {
@@ -108,43 +105,6 @@ public class LineEndingProcessingProvider implements Provider {
 
     @Override
     public int read(char[] buffer, final int offset, int len) throws IOException {
-        int pos = offset;
-        int stop = offset + len;
-        LineSeparator previousLineSeparator = null;
-        while (pos < stop) {
-            int ch = nextBufferedChar();
-            if (ch < 0) {
-                if (pos == offset) {
-                    // Nothing read yet, this is the end of the stream.
-                    return EOF;
-                }
-                break;
-            }
-            String str = String.valueOf((char) ch);
-            Optional<LineSeparator> lookup = LineSeparator.lookup(str);
-            if (lookup.isPresent()) {
-                LineSeparator lineSeparator = lookup.get();
-                // Track the number of times this character is found..
-                eolCounts.putIfAbsent(lineSeparator, 0);
-                eolCounts.put(lineSeparator, eolCounts.get(lineSeparator) + 1);
-                // Handle line separators of length two (specifically CRLF)
-                // TODO: Make this more generic than just CRLF (e.g. track the previous char rather than the previous
-                // line separator
-                if (lineSeparator == LineSeparator.LF) {
-                    if (previousLineSeparator == LineSeparator.CR) {
-                        eolCounts.putIfAbsent(LineSeparator.CRLF, 0);
-                        eolCounts.put(LineSeparator.CRLF, eolCounts.get(LineSeparator.CRLF) + 1);
-                    }
-                }
-                // If "this" (current) char <strong>is</strong> a line separator, set the next loop's "previous" to this
-                previousLineSeparator = lineSeparator;
-            } else {
-                // If "this" (current) char <strong>is not</strong> a line separator, set the next loop's "previous" to
-                // null
-                previousLineSeparator = null;
-            }
-            buffer[pos++] = (char) ch;
-        }
-        return pos - offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
